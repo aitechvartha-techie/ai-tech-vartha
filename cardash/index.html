@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05080d">
+<meta name="robots" content="noindex">
+<title>CarDash</title>
+<style>
+:root{--bg:#05080d;--card:#0c121b;--line:#1a2433;--txt:#e8eef7;--dim:#7c8aa0;--acc:#29e0ff;--ok:#3ee08f;--warn:#ffb020;--bad:#ff4d5e;--ml:"Noto Sans Malayalam","Manjari",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden;user-select:none}
+.num{font-variant-numeric:tabular-nums}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
+.logo{font-weight:800;font-size:18px;letter-spacing:.3px}
+.logo b{color:var(--acc)}
+.pill{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.off{background:#4a5568;box-shadow:none}.dot.amber{background:var(--warn);box-shadow:0 0 8px var(--warn);animation:blink 1.2s steps(2) infinite}
+#gpsPill{cursor:pointer}
+.dot.red{background:var(--bad);box-shadow:0 0 8px var(--bad);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.sp{flex:1}
+#clock{font-size:15px;font-weight:700;padding:6px 4px;touch-action:none;-webkit-touch-callout:none}
+main{flex:1;position:relative;min-height:0}
+.page{position:absolute;inset:0;padding:6px 16px 10px;display:none;gap:12px}
+.page.on{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
+.lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+
+/* DRIVE */
+#drive{grid-template-columns:1.05fr 1fr .9fr;grid-template-rows:1fr 1fr}
+.cam{grid-row:1/3;background:#000}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video{display:none}
+.cam.live video{display:block}.cam.live canvas{display:none}
+.rec{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700}
+.camtag{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:8px;font-size:11px;color:#cfe}
+.stamp{position:absolute;bottom:10px;left:10px;font:600 11px ui-monospace,monospace;color:#fff;text-shadow:0 1px 2px #000}
+.gs{position:absolute;top:42px;right:10px;font-size:11px;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:8px;color:var(--ok)}
+.speed{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge{position:relative;width:100%;max-width:330px;aspect-ratio:1}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.speed .gauge{width:min(100%,330px,calc(100vh - 215px))}
+.speed .val b{font-size:clamp(48px,min(9vw,13vh),92px);font-weight:800;line-height:1}
+.odo{margin-top:6px;font:600 11px ui-monospace,monospace;color:var(--dim);background:#070b11;border:1px solid var(--line);border-radius:7px;padding:3px 8px;pointer-events:auto;cursor:pointer}
+.speed .val .odo b{color:var(--txt);font-size:12px;font-weight:700;line-height:1.2;display:inline}
+.speed .val span{font-size:14px;color:var(--dim);font-weight:600;margin-top:4px}
+.gear{margin-top:10px;display:flex;gap:6px}
+.gear i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;font-size:13px;font-weight:700;color:var(--dim);border:1px solid var(--line)}
+.gear i.on{color:#000;background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px var(--acc)}
+.speedfoot{display:flex;gap:18px;white-space:nowrap;margin-top:12px;font-size:12px;color:var(--dim)}
+.speedfoot b{color:var(--txt);font-size:15px;display:block}
+.tiles{grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr 1fr;gap:10px}
+.tile{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .v{font-size:24px;font-weight:800}
+.tile .v small{font-size:12px;color:var(--dim);font-weight:600;margin-left:2px}
+.bar{height:5px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--acc);transition:width .5s}
+.rpm{grid-column:1/3;flex-direction:row;align-items:center;gap:10px}
+.rpm .gauge{width:46%;max-width:150px}
+.rpm .val b{font-size:22px;font-weight:800}
+.rpm .val span{font-size:10px;color:var(--dim)}
+.engine{cursor:pointer}
+.engine svg{width:26px;height:26px;fill:var(--dim);transition:.3s}
+.engine.alert{border-color:var(--warn);box-shadow:0 0 18px rgba(255,176,32,.35) inset}
+.engine.alert svg{fill:var(--warn);filter:drop-shadow(0 0 6px var(--warn))}
+
+
+/* DASHCAM page */
+#dashcam{grid-template-columns:1.6fr 1fr;grid-template-rows:1fr}
+.bigcam{grid-row:1}
+.flash{position:absolute;inset:0;border:4px solid var(--ok);border-radius:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.flash.on{opacity:1}
+.rec.paused .dot{animation:none;background:#666;box-shadow:none}
+.dcside{padding:12px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.dcbtns{display:flex;gap:8px}
+.recbtn,.savebtn{flex:1;border-radius:12px;border:1px solid var(--line);background:#0f1722;color:var(--txt);font:700 13px inherit;padding:10px 6px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.recbtn i{width:14px;height:14px;border-radius:50%;background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.recbtn:not(.on) i{border-radius:3px;background:#888;box-shadow:none}
+.recbtn.on{border-color:rgba(255,77,94,.5)}
+.savebtn{color:var(--warn)}
+.stor small{font-size:11px;color:var(--dim);display:block;margin-top:5px}
+.stor .bar{margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--dim)}
+.seg{display:flex;background:#0f1722;border-radius:10px;padding:2px}
+.seg b{font-size:11px;padding:5px 9px;border-radius:8px;cursor:pointer;color:var(--dim)}
+.seg b.on{background:var(--acc);color:#000}
+.clips{display:flex;flex-direction:column;gap:6px}
+.clip{display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;background:#0f1722;cursor:pointer}
+.clip .th{width:64px;height:38px;border-radius:7px;flex:none;position:relative;overflow:hidden;background:linear-gradient(#0d1b33 0 40%,#2a2d33 40%)}
+.clip .th::after{content:"";position:absolute;left:46%;top:40%;width:8%;height:60%;background:repeating-linear-gradient(#eee 0 5px,transparent 5px 10px)}
+.clip div{flex:1}.clip b{font-size:12px;display:block}.clip small{font-size:10px;color:var(--dim)}
+.clip em{font-style:normal;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
+.clip em.bump{background:rgba(255,176,32,.15);color:var(--warn)}.clip em.man{background:rgba(41,224,255,.12);color:var(--acc)}
+.noclip{font-size:11.5px;color:var(--dim);text-align:center;padding:14px 8px;border:1px dashed var(--line);border-radius:12px;line-height:1.5}
+.clip .th[style]::after{display:none}
+.keep{border:1px solid var(--acc);background:none;color:var(--acc);border-radius:8px;font:700 11px inherit;padding:5px 10px;cursor:pointer;flex:none}
+.clip.new{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.9);background:#173322}}
+.cam:not(.bigcam){cursor:pointer}
+
+#player{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
+#player.on{display:flex}
+#player video{max-width:100%;max-height:calc(100% - 56px);border-radius:12px;background:#000}
+.pvbar{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--dim)}
+#pvClose{border:0;border-radius:10px;background:var(--acc);color:#000;font:700 13px inherit;padding:8px 14px;cursor:pointer}
+.camask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:86%}
+.camask button{border:0;border-radius:14px;background:var(--acc);color:#000;font:700 15px inherit;padding:12px 20px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.camask small{font-size:11px;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:8px;line-height:1.4}
+.cam.live .camask{display:none}
+.aibtn{margin-top:10px;border:0;border-radius:12px;padding:9px 14px;font:700 13px inherit;color:#fff;background:linear-gradient(135deg,#d97757,#b8553a);cursor:pointer;box-shadow:0 4px 16px rgba(217,119,87,.3)}
+.btnrow{display:flex;gap:8px;margin-top:auto}.btnrow .btn{flex:1;margin-top:0;font-size:13px}
+.btn.ai{background:linear-gradient(135deg,#d97757,#b8553a);border:0}
+#aiBox{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:10px}
+#aiBox.on{display:flex;animation:fade .25s}
+.aiin{width:min(960px,100%);height:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.aihead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.aihead b{font-size:15px}.aihead span{font-size:11px;color:var(--dim);flex:1}
+#aiClose{border:0;background:#1a2433;color:var(--txt);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.aibody{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:10px;min-height:0}
+#aiTxt{width:100%;height:100%;resize:none;background:#070b11;color:#bcd;border:1px solid var(--line);border-radius:12px;padding:10px;font:11px/1.45 ui-monospace,monospace}
+.aiside{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.aio{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:10px;font-weight:700;font-size:14px;color:#fff}
+.aio.claude{background:#d97757}.aio.gpt{background:#10a37f}.aio.gem{background:linear-gradient(90deg,#4285f4,#9b72cb)}
+.aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.aigrid button{border:1px solid var(--line);background:#0f1722;color:var(--txt);border-radius:10px;padding:9px 4px;font:700 12px inherit;cursor:pointer}
+.aiside small{font-size:10px;color:var(--dim);line-height:1.4}
+@media (max-height:440px){.aiin{height:100%}.aio{padding:7px;font-size:13px}.aihead{padding:6px 12px}.aiside{gap:6px}}
+/* USED CAR */
+#used{grid-template-columns:1fr}
+.umain{height:100%;min-height:0}
+.ustart,.uscan{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ucar{font-size:40px}.ustart b{font-size:20px}.ustart span{color:var(--dim);font-size:13px;max-width:420px}.ustart small{color:var(--dim);font-size:11px}
+.ubtn{margin-top:6px;border:0;border-radius:14px;background:var(--acc);color:#000;font:800 16px inherit;padding:12px 30px;cursor:pointer;box-shadow:0 0 24px rgba(41,224,255,.35)}
+.uscan{align-items:stretch;max-width:520px;margin:0 auto;text-align:left;width:100%}
+.ustep{display:flex;align-items:center;gap:10px;font-size:13px;color:#4a5a70}
+.ustep i{width:16px;height:16px;border-radius:50%;border:2px solid #2a3647;flex:none}
+.ustep.run{color:var(--txt)}.ustep.run i{border-color:var(--acc);border-top-color:transparent;animation:spin .7s linear infinite}
+.ustep.done{color:var(--dim)}.ustep.done i{background:var(--ok);border-color:var(--ok)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ures{height:100%;display:grid;grid-template-columns:.9fr 1.3fr 1fr;gap:12px;animation:fade .4s}
+.uverd{padding:14px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.ubig{font-size:56px;font-weight:800;line-height:1}.ubig small{font-size:16px;color:var(--dim);margin-left:4px}
+.uverd>b{font-size:15px}.uverd p{font-size:13px;color:#cdd6e2}
+.ubtns{margin-top:auto;display:flex;flex-direction:column;gap:6px}.ubtns .aibtn{margin-top:0}
+.ughost{border:1px solid var(--line);background:none;color:var(--dim);border-radius:12px;padding:8px;font:700 12px inherit;cursor:pointer}
+.uchecks{padding:12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.urow{display:flex;gap:10px;padding:7px 9px;border-radius:12px;background:#0f1722}
+.urow i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;margin-top:1px}
+.urow.ok i{background:rgba(62,224,143,.15);color:var(--ok)}.urow.warn i{background:rgba(255,176,32,.15);color:var(--warn)}.urow.bad i{background:rgba(255,77,94,.15);color:var(--bad)}
+.urow b{font-size:12px;display:block}.urow span{font-size:12px;display:block;font-weight:600}.urow small{font-size:10.5px;color:var(--dim)}
+.urow.bad span{color:var(--bad)}.urow.warn span{color:var(--warn)}
+.uside{padding:12px;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.uodo{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:var(--dim)}
+.uodo input{display:block;width:100%;margin-top:3px;background:#070b11;border:1px solid var(--line);border-radius:9px;color:var(--txt);font:700 15px inherit;padding:6px 8px}
+.uodo b{display:block;color:var(--txt);font-size:15px;margin-top:8px}
+.uok,.ubad{font-size:12px;font-weight:700;padding:6px 9px;border-radius:9px}.uok{color:var(--ok);background:rgba(62,224,143,.1)}.ubad{color:var(--bad);background:rgba(255,77,94,.1)}
+.unote{font-size:10px;color:var(--dim);line-height:1.35}
+.ulist{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#cdd6e2}.ulist li::before{content:"□ ";color:var(--dim)}
+@media (max-height:440px){.ubig{font-size:44px}.uverd,.uchecks,.uside{padding:9px}.ustep{font-size:12px}}
+/* HEALTH */
+#health{grid-template-columns:.8fr 1.3fr 1fr;grid-template-rows:auto 1fr}
+.score{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.score .gauge{max-width:200px}
+.score .val b{font-size:52px;font-weight:800}
+.score .val span{font-size:12px;color:var(--dim)}
+#scoreTxt{margin-top:8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chip{font-size:11px;padding:4px 9px;border-radius:12px;background:#0f1a26;border:1px solid var(--line);color:var(--dim)}
+.chip.ok{color:var(--ok)}.chip.w{color:var(--warn)}
+.err{grid-row:1/3;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.err .code{display:flex;align-items:center;gap:10px}
+.err .code b{font:800 26px ui-monospace,monospace;color:var(--warn)}
+.err .en{font-size:12px;color:var(--dim)}
+.ml{font-family:var(--ml);line-height:1.55}
+.err h4{font-family:var(--ml);font-size:13px;color:var(--acc);margin-top:2px}
+.err p.ml{font-size:14px}
+.badge{display:inline-block;font-family:var(--ml);font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;background:rgba(255,176,32,.12);color:var(--warn);border:1px solid rgba(255,176,32,.35)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px;font:700 14px var(--ml);color:#fff;background:#1fa855;cursor:pointer;margin-top:auto}
+.noerr{margin:auto;text-align:center;color:var(--dim)}
+.noerr b{display:block;color:var(--ok);font-size:20px;margin-bottom:6px}
+.rem{grid-row:1/3;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.ritem{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#0f1722}
+.ritem .ic{font-size:20px}
+.ritem div{flex:1}
+.ritem b{font-size:13px;display:block}
+.ritem small{font-size:11px;color:var(--dim)}
+.ritem em{font-style:normal;font-size:12px;font-weight:700}
+
+/* MONEY */
+#money{grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:1fr}
+.total{padding:16px;display:flex;flex-direction:column;gap:8px}
+.total .big{font-size:44px;font-weight:800}
+.total .sub{font-size:12px;color:var(--dim)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.kpi{background:#0f1722;border-radius:12px;padding:9px 10px}
+.kpi b{font-size:18px;display:block}
+.kpi small{font-size:11px;color:var(--dim)}
+.chart{padding:16px;display:flex;flex-direction:column}
+.bars{flex:1;display:flex;align-items:flex-end;gap:8px;padding-top:12px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars i{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--acc),#1677a8);transition:height 1s cubic-bezier(.2,.9,.3,1)}
+.bars div.cur i{background:linear-gradient(#5ff7c8,var(--ok));box-shadow:0 0 14px rgba(62,224,143,.35)}
+.bars span{font-size:10px;color:var(--dim)}
+.split{display:flex;gap:6px;margin-top:12px;font-size:11px}
+.split span{display:flex;align-items:center;gap:4px;color:var(--dim)}
+.split i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.list{padding:14px;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#0f1722;border-radius:12px}
+.li .ic{font-size:18px}
+.li div{flex:1}.li b{font-size:13px;display:block}.li small{font-size:11px;color:var(--dim)}
+.li em{font-style:normal;font-weight:700;font-size:14px}
+.add{border:1px dashed var(--line);background:none;color:var(--acc);border-radius:12px;padding:9px;font:700 13px inherit;cursor:pointer}
+
+nav{display:flex;gap:6px;padding:6px 16px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:14px;padding:9px 0;font:700 13px inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+nav button.on{color:#000;background:var(--acc);border-color:var(--acc)}
+nav button .n{background:var(--warn);color:#000;border-radius:8px;font-size:10px;padding:1px 6px;display:none}
+nav button .n.show{display:inline}
+
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,calc(-100% - 40px));visibility:hidden;background:#1b1408;border:1px solid var(--warn);color:var(--txt);padding:10px 16px;border-radius:14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;transition:transform .45s cubic-bezier(.2,1.2,.4,1),visibility .45s;z-index:9;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#toast.good{background:#08180f;border-color:var(--ok)}
+#toast .ml{font-size:13px;font-weight:500;color:#ffd58a}
+
+
+#fsBtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+#fsBtn svg{width:20px;height:20px;fill:var(--acc)}
+.fs #fsBtn{opacity:.35}
+#rotate{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+#rotate b{font-size:20px}#rotate span{color:var(--dim);font-size:14px}
+#rotate .ph{width:56px;height:96px;border:4px solid var(--acc);border-radius:12px;margin-bottom:16px;animation:rot 2.2s ease-in-out infinite}
+@keyframes rot{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+#rotate button{margin-top:18px;border:0;border-radius:14px;background:var(--acc);color:#000;font:700 15px inherit;padding:13px 20px;cursor:pointer}
+@media (orientation:portrait){#rotate{display:flex}}
+/* short landscape screens (phones ~360-430px tall) */
+@media (orientation:landscape) and (max-height:440px){
+  header{padding:6px 14px 2px}.logo{font-size:16px}.pill{padding:3px 8px;font-size:10px}
+  .page{padding:4px 14px 6px;gap:8px}.tiles{gap:8px}
+  nav{padding:4px 14px calc(6px + env(safe-area-inset-bottom))} nav button{padding:6px 0;font-size:12px}
+  .tile{padding:7px 10px}.tile .v{font-size:20px}.lbl{font-size:10px}
+  .speedfoot{margin-top:6px;font-size:11px}.speedfoot b{font-size:13px}
+  .gear{margin-top:4px}.gear i{width:22px;height:22px;font-size:11px}
+  .speed .gauge{width:min(100%,330px,calc(100vh - 175px))}
+  .speed .val b{font-size:clamp(34px,10.5vh,56px);margin-top:14px}
+  .score{padding:8px}.score .gauge{max-width:min(200px,calc(100vh - 240px))}.score>.lbl{display:none}.chip{font-size:10px}.score .val b{font-size:40px}#scoreTxt{margin-top:2px}.chips{margin-top:6px}.chip{padding:3px 8px}
+  .dcside{padding:9px;gap:7px}.recbtn,.savebtn{padding:8px 4px;font-size:12px}
+  .err{padding:12px;gap:6px}.err p.ml{font-size:13px}.total .big{font-size:36px}
+}
+/* PORTRAIT (fallback behind the rotate screen) */
+@media (orientation:portrait){
+  html,body{overflow:auto}
+  main{overflow:auto}
+  .page{position:relative;inset:auto;min-height:100%}
+  #drive{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+  .cam{grid-column:1/3;grid-row:auto;aspect-ratio:16/9}
+  .speed{grid-column:1/3;grid-row:auto;padding:4px 0}
+  .speed .gauge{width:100%;max-width:270px}
+  .rpm .gauge{max-width:120px}
+  .tiles{grid-column:1/3;grid-row:auto;grid-template-rows:auto auto auto}
+  .tile{min-height:78px}
+  #health,#money{grid-template-columns:1fr;grid-template-rows:auto}
+  .score,.err,.rem,.total,.chart,.list{grid-row:auto}
+  .chart{min-height:220px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">Car<b>Dash</b></div>
+    <div class="pill"><span class="dot"></span>OBD · ELM327</div>
+    <div class="pill" id="gpsPill"><span class="dot off" id="gpsDot"></span><span id="gpsTxt">GPS · off</span></div>
+    <div class="sp"></div>
+    <div id="clock" class="num">--:--</div>
+  </header>
+
+  <main>
+    <!-- DRIVE -->
+    <section id="drive" class="page on">
+      <div class="card cam" id="cam">
+        <video id="camv" autoplay muted playsinline></video>
+        <canvas id="road"></canvas>
+        <div class="rec"><span class="dot red"></span>REC <span id="recT" class="num">00:00:00</span></div>
+        <div class="camtag">Loop · 3 min</div>
+        <div class="stamp num" id="stamp"></div>
+        <div class="gs">G-sensor ON</div>
+      </div>
+
+      <div class="card speed">
+        <div class="gauge" id="gSpeed"></div>
+        <div class="gear" id="gear"><i>N</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+        <div class="speedfoot">
+          <div>Trip<b class="num" id="trip">0.0 km</b></div>
+          <div>Mileage<b class="num" id="kmpl">15.2 km/l</b></div>
+          <div>Trip cost<b class="num" id="tcost">₹0</b></div>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="card tile rpm">
+          <div class="gauge" id="gRpm"></div>
+          <div style="flex:1">
+            <div class="lbl">Engine RPM</div>
+            <div class="v num" id="rpmV">800</div>
+            <div class="lbl" style="margin-top:6px">Load <span id="load" class="num">22%</span></div>
+          </div>
+        </div>
+        <div class="card tile">
+          <div class="lbl">Coolant</div>
+          <div class="v num"><span id="cool">62</span><small>°C</small></div>
+          <div class="bar"><i id="coolB" style="width:40%"></i></div>
+        </div>
+        <div class="card tile">
+          <div class="lbl">Fuel</div>
+          <div class="v num"><span id="fuel">62</span><small>%</small></div>
+          <div class="bar"><i id="fuelB" style="width:62%;background:var(--ok)"></i></div>
+        </div>
+        <div class="card tile">
+          <div class="lbl">Battery</div>
+          <div class="v num"><span id="volt">14.1</span><small>V</small></div>
+          <div class="bar"><i style="width:82%;background:var(--ok)"></i></div>
+        </div>
+        <div class="card tile engine" id="engTile">
+          <div class="lbl">Engine</div>
+          <svg viewBox="0 0 24 24"><path d="M7 4v2h3v2H7l-2 2v3H3v-3H1v8h2v-3h2v3h3l2 2h8v-4h2v3h3V9h-3v3h-2V8h-6V6h3V4H7z"/></svg>
+          <div style="font-size:12px;font-weight:700" id="engTxt"><span style="color:var(--ok)">All OK</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- DASHCAM -->
+    <section id="dashcam" class="page">
+      <div class="card cam bigcam" id="cam2">
+        <video id="camv2" autoplay muted playsinline></video>
+        <canvas id="road2"></canvas>
+        <div class="rec" id="rec2"><span class="dot red"></span>REC <span id="recT2" class="num">00:00:00</span></div>
+        <div class="camtag" id="resTag">1080p · 30 fps</div>
+        <div class="stamp num" id="stamp2"></div>
+        <div class="gs" id="gs2">G-sensor ON</div>
+        <div class="flash" id="flash"></div>
+        <div class="camask" id="camAsk"><button id="camBtn">📷 Start camera</button><small id="camWhy">Uses the phone's back camera</small></div>
+      </div>
+      <div class="card dcside">
+        <div class="dcbtns">
+          <button class="recbtn on" id="recBtn"><i></i><span>Recording</span></button>
+          <button class="savebtn" id="saveBtn">⭐ Save clip</button>
+        </div>
+        <div class="stor"><div class="lbl">Storage</div><div class="bar"><i id="storB" style="width:0%"></i></div><small class="num" id="storT">Nothing saved yet · clips go to Downloads</small></div>
+        <div class="opts">
+          <div class="opt"><span>Loop length</span><div class="seg" data-k="loop"><b>1 min</b><b class="on">3 min</b><b>5 min</b></div></div>
+          <div class="opt"><span>Quality</span><div class="seg" data-k="res"><b>720p</b><b class="on">1080p</b></div></div>
+          <div class="opt"><span>G-sensor</span><div class="seg" data-k="g"><b>Low</b><b class="on">Mid</b><b>High</b></div></div>
+          <div class="opt"><span>Record audio</span><div class="seg" data-k="aud"><b>Off</b><b class="on">On</b></div></div>
+        </div>
+        <div class="lbl" style="margin-top:4px">Recent loop · not saved</div>
+        <div class="clips" id="recent"></div>
+        <div class="lbl" style="margin-top:4px">Saved clips</div>
+        <div class="clips" id="clips"></div>
+      </div>
+    </section>
+
+    <!-- USED CAR -->
+    <section id="used" class="page"><div id="usedMain" class="umain"></div></section>
+
+    <!-- HEALTH -->
+    <section id="health" class="page">
+      <div class="card score">
+        <div class="lbl">Car health</div>
+        <div class="gauge" id="gScore"></div>
+        <div id="scoreTxt" style="color:var(--ok)">Good</div>
+        <div class="chips">
+          <span class="chip ok">Battery ✓</span><span class="chip ok">Cooling ✓</span>
+          <span class="chip ok">Fuel system ✓</span><span class="chip" id="chipEm">Emission ✓</span>
+        </div>
+        <button class="aibtn aiOpen">🤖 Analyse with AI</button>
+      </div>
+      <div class="card err" id="errCard">
+        <div class="noerr"><b>✓ No error codes</b>Last scan: just now · 0 codes</div>
+      </div>
+      <div class="card rem">
+        <div class="lbl">Reminders</div>
+        <div class="ritem"><span class="ic">🛢️</span><div><b>Oil change</b><small>Due at 48,500 km</small></div><em class="num" style="color:var(--warn)" id="oilKm">640 km</em></div>
+        <div class="ritem"><span class="ic">🛡️</span><div><b>Insurance</b><small id="insD">Renews</small></div><em class="num" id="insLeft">18 days</em></div>
+        <div class="ritem"><span class="ic">🌫️</span><div><b>PUC certificate</b><small id="pucD">Valid till</small></div><em class="num" style="color:var(--bad)" id="pucLeft">4 days</em></div>
+        <div class="ritem"><span class="ic">🛞</span><div><b>Tyre rotation</b><small>Every 10,000 km</small></div><em class="num">2,100 km</em></div>
+        <div class="ritem"><span class="ic">🔋</span><div><b>Battery</b><small>Bought Mar 2024</small></div><em style="color:var(--ok)">Healthy</em></div>
+      </div>
+    </section>
+
+    <!-- MONEY -->
+    <section id="money" class="page">
+      <div class="card total">
+        <div class="lbl">This month · <span id="monName">December</span></div>
+        <div class="big num" id="monTot">₹0</div>
+        <div class="sub">spent on the car · <span style="color:var(--ok)">₹610 less than November</span></div>
+        <div class="kpis">
+          <div class="kpi"><b class="num">₹7.0</b><small>per km</small></div>
+          <div class="kpi"><b class="num">688 km</b><small>driven</small></div>
+          <div class="kpi"><b class="num">15.2</b><small>avg km/l</small></div>
+          <div class="kpi"><b class="num">₹106.8</b><small>petrol / L</small></div>
+        </div>
+      </div>
+      <div class="card chart">
+        <div class="lbl">Last 6 months</div>
+        <div class="bars" id="bars"></div>
+        <div class="split">
+          <span><i style="background:var(--acc)"></i>Fuel ₹3,200</span>
+          <span><i style="background:var(--warn)"></i>Service ₹1,200</span>
+          <span><i style="background:#b38cff"></i>Toll/Parking ₹420</span>
+        </div>
+      </div>
+      <div class="card list">
+        <div class="lbl">Recent</div>
+        <div class="li"><span class="ic">⛽</span><div><b>Petrol · 18.7 L</b><small>Today · HP, Kottayam</small></div><em class="num">₹2,000</em></div>
+        <div class="li"><span class="ic">🔧</span><div><b>Wheel alignment</b><small>2 Dec</small></div><em class="num">₹1,200</em></div>
+        <div class="li"><span class="ic">🅿️</span><div><b>Parking · Lulu</b><small>1 Dec</small></div><em class="num">₹120</em></div>
+        <div class="li"><span class="ic">⛽</span><div><b>Petrol · 11.2 L</b><small>1 Dec</small></div><em class="num">₹1,200</em></div>
+        <div class="li"><span class="ic">🛣️</span><div><b>Toll · Paliyekkara</b><small>30 Nov</small></div><em class="num">₹300</em></div>
+        <button class="add" id="addBtn">+ Add expense</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-p="drive" class="on">🚗 Drive</button>
+    <button data-p="dashcam">📹 Dashcam</button>
+    <button data-p="health">🩺 Health <span class="n" id="hBadge">1</span></button>
+    <button data-p="money">₹ Expenses</button>
+    <button data-p="used">🔍 Used car</button>
+  </nav>
+</div>
+<div id="toast"></div>
+<div id="aiBox"><div class="aiin">
+  <div class="aihead"><b>🤖 Analyse with AI</b><span>Error codes, live readings and the trip log, ready for any AI</span><button id="aiClose">✕</button></div>
+  <div class="aibody">
+    <textarea id="aiTxt" readonly></textarea>
+    <div class="aiside">
+      <div class="opt"><span>Reply in</span><div class="seg" id="aiLang"><b data-l="Malayalam" class="on">മലയാളം</b><b data-l="English">English</b></div></div>
+      <a class="aio claude" id="aiClaude" target="_blank" rel="noopener">Open in Claude</a>
+      <a class="aio gpt" id="aiGpt" target="_blank" rel="noopener">Open in ChatGPT</a>
+      <a class="aio gem" id="aiGem" href="https://gemini.google.com/app" target="_blank" rel="noopener">Copy + open Gemini</a>
+      <div class="aigrid"><button id="aiCopy">📋 Copy</button><button id="aiShare">📤 Share</button><button id="aiSave">💾 Save</button></div>
+      <small>Share sends the report + trip-log CSV to any app (Claude app, WhatsApp…). Nothing is uploaded by CarDash itself.</small>
+    </div>
+  </div>
+</div></div>
+<div id="player"><video id="pv" controls playsinline></video><div class="pvbar"><span id="pvName"></span><button id="pvClose">✕ Close</button></div></div>
+<div id="rotate"><div class="ph"></div><b>Turn your phone sideways</b><span>CarDash works in landscape</span><button id="rotFs"><svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px;margin-right:6px"><path d="M4 9V4h5v2H6v3H4zm10-5h6v5h-2V6h-4V4zM4 15h2v3h3v2H4v-5zm14 3v-3h2v5h-5v-2h3z"/></svg>Full screen + landscape</button></div>
+
+<script>
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const pad = n => String(n).padStart(2,"0");
+let recOn=true, clipN=0, camLive=false;
+let stream=null, rec=null, prevSeg=null, segTimer=null, recMime="", pendingSave=null, motionOn=false, lastBump=0, savedBytes=0;
+// odometer = km the dashboard showed when set + distance added from OBD speed × time
+const TRIP0=23.4; let odoBase=47860, odoSaved=0, odoEditing=false;
+try{ const v=parseFloat(localStorage.getItem("cardash-odo")); if(v>0) odoBase=v; }catch(e){}
+let cv=$("road"), cx=cv.getContext("2d");
+const CVS={drive:$("road"),dashcam:$("road2")};
+
+// gauge: 270° arc
+function gauge(el, {max, ticks=0, color="var(--acc)", width=14, labels=null}){
+  const R=100, C=2*Math.PI*R, L=C*.75;
+  let t="";
+  if (ticks){
+    for (let i=0;i<=ticks;i++){
+      const a=(135+270*i/ticks)*Math.PI/180, r1=R-width/2-6, r2=r1-(i%2?5:10);
+      t+=`<line x1="${120+r1*Math.cos(a)}" y1="${120+r1*Math.sin(a)}" x2="${120+r2*Math.cos(a)}" y2="${120+r2*Math.sin(a)}" stroke="#3a4a60" stroke-width="2"/>`;
+      if (labels && i%2===0){ const r3=r2-12; t+=`<text x="${120+r3*Math.cos(a)}" y="${120+r3*Math.sin(a)+4}" fill="#5d6d84" font-size="11" text-anchor="middle" font-weight="600">${Math.round(max*i/ticks)}</text>`; }
+    }
+  }
+  const gid="g"+Math.random().toString(36).slice(2,7);
+  el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 240 240">
+    <defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1677a8"/><stop offset="1" stop-color="${color}"/></linearGradient>
+    <filter id="${gid}f"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <circle cx="120" cy="120" r="${R}" fill="none" stroke="#141d2a" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="${L} ${C}" transform="rotate(135 120 120)"/>
+    <circle class="glow" cx="120" cy="120" r="${R}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="0 ${C}" transform="rotate(135 120 120)" filter="url(#${gid}f)" opacity=".55"/>
+    <circle class="arc" cx="120" cy="120" r="${R}" fill="none" stroke="url(#${gid})" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="0 ${C}" transform="rotate(135 120 120)"/>
+    ${t}</svg>`);
+  const arcs=el.querySelectorAll(".arc,.glow");
+  return v => { const d=L*clamp(v/max,0,1); arcs.forEach(a=>a.setAttribute("stroke-dasharray",`${d} ${C}`)); };
+}
+
+$("gSpeed").insertAdjacentHTML("beforeend",`<div class="val"><b class="num" id="spdV">0</b><span>km/h</span><div class="odo" id="odoBox">ODO <b class="num" id="odo">47,860 km</b></div></div>`);
+$("gRpm").insertAdjacentHTML("beforeend",`<div class="val"><b class="num" id="rpmK">0.8</b><span>×1000</span></div>`);
+$("gScore").insertAdjacentHTML("beforeend",`<div class="val"><b class="num" id="scoreV">0</b><span>/ 100</span></div>`);
+const setSpeed = gauge($("gSpeed"), {max:180, ticks:18, labels:true, width:16});
+const setRpm   = gauge($("gRpm"),   {max:7000, color:"#ff7a45", width:16});
+const setScore = gauge($("gScore"), {max:100, color:"#3ee08f", width:16});
+
+// ---------- nav ----------
+function show(p){
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on", s.id===p));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.p===p));
+  if (p==="money") growBars();
+  if (p==="health") animScore();
+  if (p==="dashcam"){ setTimeout(sizeCv,30); startCam(); }
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.p));
+
+// ---------- simulated car ----------
+const S = {spd:0, target:0, rpm:800, cool:62, fuel:62, trip:23.4, volt:14.1, err:false, t0:Date.now()-(12*60+41)*1000};
+const KMPL=15.2, PETROL=106.8;
+const GEARS=[[0,2],[2,16],[16,30],[30,46],[46,62],[62,999]];
+let nextT=0;
+function sim(dt, now){
+  const gpsOn = GPS.on && GPS.fresh(now);
+  if (gpsOn){ S.target = GPS.kmh; nextT = now+3000; }
+  else if (GPS.on){ S.target = Math.max(0, S.spd - 2); }   // GPS lost (tunnel): ease the needle down, add no km
+  else if (now>nextT){ S.target=[0,28,42,55,64,72,48,35][Math.floor(Math.random()*8)]; if (S.spd<5 && S.target===0) S.target=35; nextT=now+4000+Math.random()*5000; }
+  const acc = GPS.on ? 25 : (S.target>S.spd ? 6 : 9);
+  S.spd += clamp(S.target-S.spd, -acc*dt, acc*dt) + (GPS.on?0:(Math.random()-.5)*.6*dt*10*(S.spd>3));
+  S.spd = Math.max(0,S.spd);
+  let g=0; GEARS.forEach(([a,b],i)=>{ if(S.spd>=a && S.spd<b) g=i; });
+  const [a,b]=GEARS[g];
+  const rT = g===0 ? 800 : 1300 + (S.spd-a)/(Math.min(b,a+18)-a)*1900;
+  S.rpm += (rT-S.rpm)*Math.min(1,dt*4);
+  S.cool += (91-S.cool)*dt*.03; if (S.cool>90) S.cool=90+Math.sin(now/3000)*1.2;
+  if (!GPS.on) S.trip += S.spd*dt/3600;   // demo mode only; in GPS mode km come from positions
+  S.fuel = Math.max(5, S.fuel - S.spd*dt/3600/KMPL/0.35);
+  S.volt = 14.05 + Math.sin(now/2200)*.08;
+  return g;
+}
+
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(.1,(now-last)/1000); last=now;
+  const g=sim(dt, now);
+  setSpeed(S.spd); $("spdV").textContent=Math.round(S.spd);
+  setRpm(S.rpm); $("rpmK").textContent=(S.rpm/1000).toFixed(1); $("rpmV").textContent=Math.round(S.rpm/10)*10;
+  $("load").textContent=Math.round(18+ (S.rpm-800)/40)+"%";
+  document.querySelectorAll("#gear i").forEach((el,i)=>el.classList.toggle("on", i===g));
+  $("cool").textContent=Math.round(S.cool); $("coolB").style.width=clamp(S.cool/120*100,0,100)+"%";
+  $("fuel").textContent=Math.round(S.fuel); $("fuelB").style.width=S.fuel+"%";
+  $("volt").textContent=S.volt.toFixed(1);
+  $("trip").textContent=S.trip.toFixed(1)+" km";
+  const odo=odoBase+S.trip-TRIP0;
+  if(!odoEditing) $("odo").textContent=Math.floor(odo).toLocaleString("en-IN")+" km";
+  if(now-odoSaved>5000){ odoSaved=now; try{ localStorage.setItem("cardash-odo", odo.toFixed(2)); }catch(e){} }
+  $("oilKm").textContent=Math.max(0,Math.round(48500-odo)).toLocaleString("en-IN")+" km";
+  $("tcost").textContent=inr(S.trip/KMPL*PETROL);
+  drawRoad(dt);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// clock + rec timer + stamp
+function clock(){
+  const d=new Date();
+  $("clock").textContent=pad(d.getHours())+":"+pad(d.getMinutes());
+  const s=Math.floor((Date.now()-S.t0)/1000);
+  const live = camLive && recOn && rec && rec.state==="recording";
+  $("recT").textContent = live ? pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60) : "OFF";
+  document.querySelectorAll(".rec").forEach(r=>r.classList.toggle("paused",!live));
+  $("recT2").textContent=$("recT").textContent;
+  $("stamp2").textContent=$("stamp").textContent=`${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}  ${Math.round(S.spd)} km/h  KL-05`;
+}
+setInterval(clock,500); clock();
+
+// reminder dates
+(function(){
+  const d=new Date(), add=n=>{const x=new Date(d); x.setDate(x.getDate()+n); return x.toLocaleDateString("en-IN",{day:"numeric",month:"short"});};
+  $("insD").textContent="Renews "+add(18); $("pucD").textContent="Valid till "+add(4);
+  $("monName").textContent=d.toLocaleDateString("en-IN",{month:"long"});
+})();
+
+// ---------- dashcam: rear camera if allowed, else drawn road ----------
+
+let off=0, poles=[];
+function sizeCv(){ Object.values(CVS).forEach(c=>{ const r=c.getBoundingClientRect(); if(r.width){ c.width=r.width*devicePixelRatio; c.height=r.height*devicePixelRatio; } }); }
+addEventListener("resize",sizeCv); setTimeout(sizeCv,50);
+for(let i=0;i<6;i++) poles.push({z:i/6, side:i%2?1:-1, kind:Math.random()<.6?"palm":"pole"});
+function drawRoad(dt){
+  const pg=document.querySelector(".page.on").id; if(!CVS[pg] || camLive) return;
+  cv=CVS[pg]; cx=cv.getContext("2d"); if(!cv.width) sizeCv();
+  const W=cv.width, H=cv.height; if(!W) return;
+  const hz=H*.42, mid=W/2;
+  let g=cx.createLinearGradient(0,0,0,hz); g.addColorStop(0,"#0d1b33"); g.addColorStop(1,"#d9774a");
+  cx.fillStyle=g; cx.fillRect(0,0,W,hz);
+  cx.fillStyle="#1b2a1c"; cx.fillRect(0,hz,W,H-hz);
+  // hills
+  cx.fillStyle="#132016"; cx.beginPath(); cx.moveTo(0,hz);
+  for(let x=0;x<=W;x+=W/12) cx.lineTo(x, hz-H*.04-Math.abs(Math.sin(x/W*7))*H*.05); cx.lineTo(W,hz); cx.fill();
+  // road
+  cx.fillStyle="#2a2d33"; cx.beginPath(); cx.moveTo(mid-W*.02,hz); cx.lineTo(mid+W*.02,hz); cx.lineTo(mid+W*.75,H); cx.lineTo(mid-W*.75,H); cx.fill();
+  off=(off+S.spd*dt*.012)%1;
+  const P=z=>{ const s=1/(1-z*.97); return s; };
+  // centre dashes
+  cx.fillStyle="#f1f1e6";
+  for(let i=0;i<10;i++){
+    const z0=((i/10)+off)%1, z1=z0+.04; if(z1>1) continue;
+    const y0=hz+(H-hz)*Math.pow(z0,2.2), y1=hz+(H-hz)*Math.pow(z1,2.2);
+    const w0=W*.004+W*.012*Math.pow(z0,2.2), w1=W*.004+W*.012*Math.pow(z1,2.2);
+    cx.beginPath(); cx.moveTo(mid-w0,y0); cx.lineTo(mid+w0,y0); cx.lineTo(mid+w1,y1); cx.lineTo(mid-w1,y1); cx.fill();
+  }
+  // side objects
+  poles.forEach(p=>{
+    p.z+=S.spd*dt*.0024; if(p.z>1){p.z-=1; p.kind=Math.random()<.6?"palm":"pole";}
+    const k=Math.pow(p.z,2.2), y=hz+(H-hz)*k, x=mid+p.side*(W*.03+W*.9*k), h=H*.05+H*.7*k;
+    if(p.kind==="pole"){ cx.fillStyle="#555b63"; cx.fillRect(x-1-2*k,y-h,2+4*k,h); }
+    else { cx.strokeStyle="#3b2c1c"; cx.lineWidth=2+6*k; cx.beginPath(); cx.moveTo(x,y); cx.quadraticCurveTo(x+p.side*h*.12,y-h*.5,x+p.side*h*.05,y-h); cx.stroke();
+      cx.fillStyle="#0f2a14"; for(let j=0;j<6;j++){ const a=j/6*Math.PI*2; cx.beginPath(); cx.ellipse(x+p.side*h*.05+Math.cos(a)*h*.14,y-h+Math.sin(a)*h*.05,h*.15,h*.035,a,0,7); cx.fill(); } }
+  });
+  // vignette + car bonnet
+  cx.fillStyle="rgba(0,0,0,.85)"; cx.beginPath(); cx.moveTo(0,H); cx.quadraticCurveTo(mid,H*.86,W,H); cx.fill();
+}
+// ---------- real camera + loop recorder (works where the browser allows the camera: the offline file / https) ----------
+const opt=k=>document.querySelector(`.seg[data-k="${k}"] b.on`).textContent;
+const loopMs=()=>parseInt(opt("loop"))*60000;
+async function startCam(){
+  if(camLive) return;
+  const hi=opt("res")==="1080p";
+  if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
+    $("camWhy").textContent="Camera blocked: this page is not opened over https ("+location.protocol+"). Open the https link instead."; return; }
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:hi?1920:1280},height:{ideal:hi?1080:720},frameRate:{ideal:30}},audio:opt("aud")==="On"}); }
+  catch(e){ try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}}); }
+    catch(e2){ $("camWhy").textContent=(e2.name==="NotAllowedError"?"Camera permission denied. Allow it: tap the icon left of the address → Permissions → Camera.":"Camera error: "+e2.name); return; } }
+  $("camv").srcObject=stream; $("camv2").srcObject=stream; camLive=true;
+  $("cam").classList.add("live"); $("cam2").classList.add("live");
+  const st=stream.getVideoTracks()[0].getSettings();
+  $("resTag").textContent=(Math.min(st.width||0,st.height||0)||"")+"p · "+Math.round(st.frameRate||30)+" fps";
+  S.t0=Date.now();
+  if(recOn) startSeg();
+  startMotion(); storText(); renderRecent();
+}
+function stopCam(){
+  clearTimeout(segTimer); if(rec&&rec.state!=="inactive"){ rec.onstop=null; rec.stop(); }
+  stream?.getTracks().forEach(t=>t.stop()); stream=null; camLive=false; prevSeg=null;
+  $("cam").classList.remove("live"); $("cam2").classList.remove("live");
+}
+function pickMime(){ if(!window.MediaRecorder) return null;
+  for(const m of ["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]) if(MediaRecorder.isTypeSupported(m)) return m; return ""; }
+function startSeg(){
+  recMime=pickMime(); if(!stream||recMime===null) return;
+  const chunks=[], start=Date.now();
+  rec=new MediaRecorder(stream, recMime?{mimeType:recMime, videoBitsPerSecond:opt("res")==="1080p"?4e6:2e6}:{});
+  rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+  rec.onstop=()=>onSegDone({blob:new Blob(chunks,{type:recMime||"video/webm"}), start, end:Date.now()});
+  rec.start(1000);
+  clearTimeout(segTimer); segTimer=setTimeout(rollSeg, loopMs());
+}
+// loop: close the current piece, keep it as "previous" (older ones are dropped = overwritten), start a new piece
+function rollSeg(){ if(rec&&rec.state!=="inactive") rec.stop(); if(recOn&&camLive) startSeg(); }
+// the last 3 finished loop pieces stay in memory (shown under "Recent loop"); older ones are dropped = overwritten
+const RECENT=[]; let segId=0;
+function onSegDone(seg){
+  seg.id=++segId; seg.th=thumb();
+  if(pendingSave){ const k=pendingSave; pendingSave=null; saveReal(k, seg, k==="rec"?null:RECENT[0]); }
+  RECENT.unshift(seg); if(RECENT.length>3){ const old=RECENT.pop(); if(old.url) URL.revokeObjectURL(old.url); }
+  renderRecent();
+}
+function hm(t){ const d=new Date(t); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+function renderRecent(){
+  if(!RECENT.length){ $("recent").innerHTML=`<div class="noclip">${camLive?`Each finished ${opt("loop")} loop piece shows here (last 3).`:"Start the camera to record."}</div>`; return; }
+  $("recent").innerHTML=RECENT.map((g,i)=>{ const dur=Math.round((g.end-g.start)/1000);
+    return `<div class="clip rc" data-r="${g.id}"><span class="th"${g.th?` style="background:url(${g.th}) center/cover"`:""}></span><div><b>${hm(g.start)} – ${hm(g.end)}</b><small>${Math.floor(dur/60)}:${pad(dur%60)} · ${(g.blob.size/1048576).toFixed(1)} MB${g.saved?"":i===RECENT.length-1&&RECENT.length===3?" · overwritten next":""}</small></div>${g.saved?`<em class="man">Saved ✓</em>`:`<button class="keep" data-k="${g.id}">Keep</button>`}</div>`; }).join("");
+}
+function thumb(){ try{ const v=$("camv2").videoWidth?$("camv2"):$("camv"), c=document.createElement("canvas"); c.width=128; c.height=72;
+  c.getContext("2d").drawImage(v,0,0,128,72); return c.toDataURL("image/jpeg",.6); }catch(e){ return ""; } }
+function fileName(t,suf){ const d=new Date(t); return `cardash-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}${suf}.${(recMime||"").includes("mp4")?"mp4":"webm"}`; }
+function download(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+function saveReal(kind, cur, prev){
+  const parts=[];
+  if(prev && (cur.end-cur.start)<20000) parts.push([prev,"-before"]);   // short clip: keep the lead-up too
+  parts.push([cur,""]);
+  parts.forEach(([sg,suf])=>{
+    if(sg.saved) return;
+    sg.saved=true; const th=sg.th||thumb();
+    const name=fileName(sg.start,suf); download(sg.blob,name); savedBytes+=sg.blob.size;
+    const dur=Math.round((sg.end-sg.start)/1000), d=new Date(sg.start);
+    CLIPS.unshift({t:kind==="bump"?"Bump detected":kind==="rec"?"Recording":kind==="keep"?"Kept from loop":"Saved by you", when:"Today · "+pad(d.getHours())+":"+pad(d.getMinutes()),
+      kind:kind==="bump"?"bump":"man", dur:Math.floor(dur/60)+":"+pad(dur%60), url:URL.createObjectURL(sg.blob), th, name, mb:(sg.blob.size/1048576).toFixed(1)});
+  });
+  clipN=parts.length; renderClips(); renderRecent(); flash(); storText();
+}
+function saveClip(kind){
+  if(camLive && rec && rec.state!=="inactive"){ pendingSave=kind; rollSeg(); return true; }
+  return false;
+}
+function storText(){ if(camLive) { $("storT").textContent=`Saved this drive: ${(savedBytes/1048576).toFixed(savedBytes<1e7?1:0)} MB · files go to Downloads`; $("storB").style.width=Math.min(100,2+savedBytes/1048576/20)+"%"; } }
+// G-sensor = the phone's motion sensor: a sudden jolt (pothole, hard brake, hit) saves the clip by itself
+function startMotion(){
+  if(motionOn) return; motionOn=true;
+  const go=()=>addEventListener("devicemotion",e=>{
+    let m; const a=e.acceleration;
+    if(a&&a.x!=null) m=Math.hypot(a.x,a.y,a.z); else { const g=e.accelerationIncludingGravity; if(!g||g.x==null) return; m=Math.abs(Math.hypot(g.x,g.y,g.z)-9.81); }
+    const th={Low:14,Mid:9,High:6}[opt("g")];
+    if(m>th && Date.now()-lastBump>15000){ lastBump=Date.now(); bump(); }
+  });
+  if(typeof DeviceMotionEvent!=="undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(r=>r==="granted"&&go()).catch(()=>{}); else go();
+}
+$("cam").addEventListener("click", ()=>{ show("dashcam"); });
+if (new URLSearchParams(location.search).has("cam")) startCam();
+$("camBtn").onclick=e=>{ e.stopPropagation(); startCam(); };
+
+// ---------- toast ----------
+let tt;
+function toast(html, good){ const t=$("toast"); t.innerHTML=html; t.classList.toggle("good",!!good); t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),4200); }
+
+// ---------- check engine event ----------
+const ERR_HTML = `
+  <div class="code"><b>P0420</b><span class="badge">ഇപ്പോൾ ഓടിക്കാം</span></div>
+  <div class="en">Catalyst system efficiency below threshold (Bank 1)</div>
+  <h4>എന്താണ് പ്രശ്നം?</h4>
+  <p class="ml">പുകക്കുഴലിലെ കാറ്റലിറ്റിക് കൺവെർട്ടർ ശരിയായി പ്രവർത്തിക്കുന്നില്ല. മിക്കപ്പോഴും O2 സെൻസറാണ് കാരണം.</p>
+  <h4>ഇപ്പോൾ ഓടിക്കാമോ?</h4>
+  <p class="ml">ഓടിക്കാം. പക്ഷേ മൈലേജ് കുറയും, പുക പരിശോധനയിൽ (PUC) തോൽക്കാം. ഒരാഴ്ചയ്ക്കുള്ളിൽ മെക്കാനിക്കിനെ കാണിക്കുക.</p>
+  <h4>ഏകദേശ ചെലവ്</h4>
+  <p class="ml num">₹1,500 (O2 സെൻസർ) – ₹18,000 (കൺവെർട്ടർ മാറ്റൽ)</p>
+  <div class="btnrow"><a class="btn" id="waBtn" target="_blank" rel="noopener" style="text-decoration:none">💬 മെക്കാനിക്കിന് WhatsApp</a><button class="btn ai" id="aiBtn2">🤖 AI-യോട് ചോദിക്കാം</button></div>`;
+function engineError(){
+  if (S.err) return; S.err=true;
+  $("engTile").classList.add("alert");
+  $("engTxt").innerHTML='<span style="color:var(--warn)">P0420 · tap</span>';
+  $("errCard").innerHTML=ERR_HTML;
+  $("chipEm").className="chip w"; $("chipEm").textContent="Emission ⚠";
+  $("hBadge").classList.add("show");
+  scoreTarget=78;
+  $("waBtn").href="https://wa.me/?text="+encodeURIComponent("ചേട്ടാ, കാറിൽ P0420 എന്ന എഞ്ചിൻ കോഡ് കാണിക്കുന്നു (Catalyst efficiency below threshold). O2 സെൻസർ ഒന്ന് നോക്കാമോ? എപ്പോൾ കൊണ്ടുവരാം?");
+  toast('⚠️ <div>Check engine · P0420<div class="ml">ഇപ്പോൾ ഓടിക്കാം · വിശദമായി കാണാൻ തൊടുക</div></div>');
+  $("toast").onclick=()=>{ show("health"); $("toast").classList.remove("show"); };
+}
+$("engTile").onclick=()=> S.err ? show("health") : toast("✓ Engine OK · no error codes", true);
+// no automatic warning: it appears only when triggered for filming
+// hidden trigger = press and hold the clock (top right) for 1 s; keyboard: e
+let holdT;
+$("clock").addEventListener("pointerdown",()=>{ holdT=setTimeout(()=>{ if(document.querySelector(".page.on").id==="used"){ usedTrap=!usedTrap; if(navigator.vibrate) navigator.vibrate(30); } else engineError(); },1000); });
+["pointerup","pointerleave","pointercancel"].forEach(ev=>$("clock").addEventListener(ev,()=>clearTimeout(holdT)));
+$("clock").addEventListener("contextmenu",e=>e.preventDefault());
+
+// ---------- score animation ----------
+let scoreTarget=92, scoreCur=0;
+function animScore(){
+  scoreCur=0; const t0=performance.now();
+  (function f(n){ const p=Math.min(1,(n-t0)/1200), e=1-Math.pow(1-p,3), v=scoreTarget*e;
+    setScore(v); $("scoreV").textContent=Math.round(v);
+    const c = scoreTarget>=85?["Good","var(--ok)"]:["Needs a check","var(--warn)"];
+    $("scoreTxt").textContent=c[0]; $("scoreTxt").style.color=c[1];
+    if(p<1) requestAnimationFrame(f); })(t0);
+}
+
+// ---------- money ----------
+const MONTHS=[["Jul",4210],["Aug",5890],["Sep",4630],["Oct",7120],["Nov",5430],["Dec",4820]];
+(function(){
+  const now=new Date(), names=[]; for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(), now.getMonth()-i, 1); names.push(d.toLocaleDateString("en-IN",{month:"short"})); }
+  $("bars").innerHTML=MONTHS.map((m,i)=>`<div class="${i===5?'cur':''}"><span class="num">${inr(m[1])}</span><i style="height:0"></i><span>${names[i]}</span></div>`).join("");
+})();
+function growBars(){
+  const max=8000; const bars=[...document.querySelectorAll("#bars i")];
+  bars.forEach(b=>b.style.height="0");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach((b,i)=>b.style.height=(MONTHS[i][1]/max*100)+"%")));
+  const t0=performance.now(), tot=4820;
+  (function f(n){ const p=Math.min(1,(n-t0)/1100); $("monTot").textContent=inr(tot*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); })(t0);
+}
+$("addBtn").onclick=()=>toast("⛽ Petrol ₹2,000 added · this month "+inr(4820), true);
+
+
+
+// ---------- dashcam page ----------
+const CLIPS=[];   // only real recordings
+function renderClips(){ $("clips").innerHTML=CLIPS.length?"":`<div class="noclip">No saved clips yet.<br>Tap ⭐ Save clip, or a G-sensor bump saves one by itself.</div>`; if(!CLIPS.length) return; $("clips").innerHTML=CLIPS.map((c,i)=>`<div class="clip${i<clipN?' new':''}" data-i="${i}"><span class="th"${c.th?` style="background:url(${c.th}) center/cover"`:""}></span><div><b>${c.t}</b><small>${c.when} · ${c.dur}${c.mb?` · ${c.mb} MB`:""}</small></div><em class="${c.kind}">${c.kind==="bump"?"G-sensor":"Saved"}</em></div>`).join(""); }
+renderClips(); renderRecent();
+function flash(){ $("flash").classList.add("on"); setTimeout(()=>$("flash").classList.remove("on"),600); }
+$("recBtn").onclick=()=>{
+  recOn=!recOn; $("recBtn").classList.toggle("on",recOn); $("recBtn").querySelector("span").textContent=recOn?"Recording":"Paused";
+  [$("rec2"),document.querySelector("#cam .rec")].forEach(r=>r.classList.toggle("paused",!recOn));
+  if(camLive){ if(recOn){ S.t0=Date.now(); startSeg(); toast("⏺ Recording", true); }
+               else { clearTimeout(segTimer); if(rec&&rec.state!=="inactive"){ pendingSave="rec"; rec.stop(); } toast("⏹ Stopped · video saved to Downloads", true); } }
+  else toast(recOn?"⏺ Recording":"⏸ Recording paused", true);
+};
+$("saveBtn").onclick=()=>{ if(saveClip("man")) toast("⭐ Clip saved to Downloads", true); else toast(camLive?"Recording is paused · tap Recording first":"📷 Start the camera first", true); };
+document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{ const b=e.target.closest("b"); if(!b) return;
+  sg.querySelectorAll("b").forEach(x=>x.classList.toggle("on",x===b));
+  const k=sg.dataset.k;
+  if(k==="g") $("gs2").textContent="G-sensor "+b.textContent;
+  if(k==="res" && !camLive) $("resTag").textContent=b.textContent+" · 30 fps";
+  if((k==="res"||k==="aud") && camLive){ stopCam(); startCam(); }
+  if(k==="loop" && camLive && rec){ clearTimeout(segTimer); segTimer=setTimeout(rollSeg, loopMs()); }
+}));
+document.addEventListener("click",e=>{
+  const kb=e.target.closest(".keep"); if(kb){ const g=RECENT.find(x=>x.id==kb.dataset.k); if(g){ saveReal("keep", g, null); toast("✓ Kept · saved to Downloads", true); } return; }
+  const rc=e.target.closest(".rc"); if(rc){ const g=RECENT.find(x=>x.id==rc.dataset.r); if(!g) return; if(!g.url) g.url=URL.createObjectURL(g.blob);
+    $("pv").src=g.url; $("pvName").textContent=`Loop ${hm(g.start)} – ${hm(g.end)} · not saved`; $("player").classList.add("on"); $("pv").play().catch(()=>{}); return; }
+});
+document.addEventListener("click",e=>{ const el=e.target.closest(".clip:not(.rc)"); if(!el) return; const c=CLIPS[+el.dataset.i];
+  if(c.url){ $("pv").src=c.url; $("pvName").textContent=c.name+" · in Downloads"; $("player").classList.add("on"); $("pv").play().catch(()=>{}); }
+  else toast("▶ Playing clip · "+c.t, true); });
+$("pvClose").onclick=()=>{ $("pv").pause(); $("player").classList.remove("on"); };
+// ---------- Analyse with AI: OBD data → prompt for Claude / ChatGPT / Gemini / any app ----------
+const LOG=[];   // one sample every 2 s, last 30 min
+setInterval(()=>{ LOG.push({t:Date.now(),spd:S.spd,rpm:S.rpm,cool:S.cool,volt:S.volt,fuel:S.fuel,load:18+(S.rpm-800)/40}); if(LOG.length>900) LOG.shift(); },2000);
+let aiLang="Malayalam";
+function stat(k,d=0){ if(!LOG.length) return "-"; const v=LOG.map(x=>x[k]); return `min ${Math.min(...v).toFixed(d)} · avg ${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(d)} · max ${Math.max(...v).toFixed(d)}`; }
+function aiPrompt(){
+  if(aiMode==="used") return usedPrompt();
+  const d=new Date(), mins=Math.round(LOG.length*2/60);
+  const codes = S.err ? "P0420: Catalyst system efficiency below threshold (Bank 1) · status: confirmed, check-engine light ON" : "None (0 stored, 0 pending)";
+  return `You are an experienced car mechanic in India. Below is OBD-II data from my car, read with an ELM327 adapter by the CarDash app.
+Please answer in simple ${aiLang}:
+1. What each error code means and the most likely causes, most likely first
+2. Is it safe to keep driving? How urgent is it?
+3. What should be checked first, and a rough repair cost in India (₹)
+4. Anything unusual in the live readings or the trip log
+5. A short message I can send to my mechanic
+
+CAR: Petrol hatchback · odometer 47,860 km · reg KL-05
+SCAN TIME: ${d.toLocaleString("en-IN")}
+
+ERROR CODES (DTC): ${codes}
+
+LIVE NOW: speed ${Math.round(S.spd)} km/h · RPM ${Math.round(S.rpm)} · coolant ${Math.round(S.cool)} °C · engine load ${Math.round(18+(S.rpm-800)/40)}% · battery ${S.volt.toFixed(1)} V · fuel ${Math.round(S.fuel)}%
+
+TRIP LOG (last ${mins} min, sample every 2 s):
+- speed km/h: ${stat("spd")}
+- RPM: ${stat("rpm")}
+- coolant °C: ${stat("cool")}
+- battery V: ${stat("volt",2)}
+- engine load %: ${stat("load")}
+- trip ${S.trip.toFixed(1)} km · mileage 15.2 km/l · trip fuel cost ₹${Math.round(S.trip/15.2*106.8)}
+
+SERVICE: oil change due in 640 km · PUC expires in 4 days · insurance renews in 18 days · battery bought Mar 2024`;
+}
+function csv(){ return "time,speed_kmh,rpm,coolant_c,battery_v,fuel_pct,load_pct\n"+LOG.map(x=>[new Date(x.t).toLocaleTimeString("en-IN",{hour12:false}),x.spd.toFixed(1),Math.round(x.rpm),x.cool.toFixed(1),x.volt.toFixed(2),x.fuel.toFixed(1),Math.round(x.load)].join(",")).join("\n"); }
+function aiFill(){
+  const p=aiPrompt(); $("aiTxt").value=p;
+  $("aiClaude").href="https://claude.ai/new?q="+encodeURIComponent(p);
+  $("aiGpt").href="https://chatgpt.com/?q="+encodeURIComponent(p);
+}
+let aiMode="car";
+function openAI(m){ aiMode=m==="used"?"used":"car"; aiFill(); $("aiBox").classList.add("on"); }
+async function copyTxt(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const a=$("aiTxt"); a.select(); try{ return document.execCommand("copy"); }catch(e2){ return false; } } }
+document.querySelectorAll(".aiOpen").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); openAI("car"); }));
+document.addEventListener("click",e=>{ if(e.target.closest("#aiBtn2")) openAI("car"); });
+$("aiClose").onclick=()=>$("aiBox").classList.remove("on");
+document.querySelectorAll("#aiLang b").forEach(b=>b.onclick=()=>{ document.querySelectorAll("#aiLang b").forEach(x=>x.classList.toggle("on",x===b)); aiLang=b.dataset.l; aiFill(); });
+$("aiCopy").onclick=async()=>toast((await copyTxt($("aiTxt").value))?"📋 Copied · paste it into any AI":"Select the text and copy it", true);
+$("aiGem").onclick=async()=>{ await copyTxt($("aiTxt").value); toast("📋 Copied · paste it in Gemini", true); };
+$("aiShare").onclick=async()=>{
+  const text=$("aiTxt").value;
+  try{
+    const f=new File([csv()],"cardash-trip-log.csv",{type:"text/csv"});
+    if(navigator.canShare?.({files:[f]})) await navigator.share({title:"CarDash OBD report",text,files:[f]});
+    else if(navigator.share) await navigator.share({title:"CarDash OBD report",text});
+    else { await copyTxt(text); toast("📋 Sharing not available here · copied instead", true); }
+  }catch(e){ if(e.name!=="AbortError"){ await copyTxt(text); toast("📋 Copied instead", true); } }
+};
+$("aiSave").onclick=()=>{ const d=new Date(), tag=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+  download(new Blob([$("aiTxt").value],{type:"text/plain"}),`cardash-report-${tag}.txt`);
+  download(new Blob([csv()],{type:"text/csv"}),`cardash-trip-log-${tag}.csv`); toast("💾 Report + trip log saved to Downloads", true); };
+// ---------- Used car check (OBD checks that catch hidden problems) ----------
+let usedTrap=false, usedRes=null, usedScanning=false;
+const USED={
+  clean:{score:94, verdict:"Looks healthy", col:"var(--ok)", ecuKm:61240,
+    ml:"വലിയ പ്രശ്നങ്ങൾ ഒന്നും കാണുന്നില്ല. എന്നാലും വാങ്ങുന്നതിന് മുൻപ് ഒരു മെക്കാനിക്കിനെക്കൊണ്ട് നോക്കിക്കുക.",
+    rows:[
+      ["ok","Error codes","0 stored · 0 pending · 0 permanent","No faults saved in the engine computer"],
+      ["ok","Readiness monitors","7 / 7 complete","All self-tests finished, codes were not cleared recently"],
+      ["ok","Since codes last cleared","4,812 km · 312 engine starts","Normal: nobody wiped the memory before the sale"],
+      ["ok","Driven with check-engine ON","0 km","The warning light was never ignored"],
+      ["ok","VIN (chassis number)","MA3••••••••••4821","Match this with the RC book"],
+      ["ok","Battery","12.6 V off · 14.2 V running","Battery and alternator OK"],
+      ["ok","Idle & fuel trims","780 rpm steady · trims +3% / +2%","Engine runs smoothly, no air leak signs"],
+      ["ok","Warm-up","Coolant reached 90 °C in 6 min","Cooling system OK"]]},
+  trap:{score:41, verdict:"Caution: get a mechanic check", col:"var(--bad)", ecuKm:112480,
+    ml:"ശ്രദ്ധിക്കുക: എറർ കോഡുകൾ ഈയിടെ മായ്ച്ചിട്ടുണ്ട്, മീറ്ററിലും സംശയമുണ്ട്. വാങ്ങുന്നതിന് മുൻപ് മെക്കാനിക്കിനെ കാണിക്കുക.",
+    rows:[
+      ["bad","Permanent code","P0300 · random misfire","Can't be erased by a scanner: the fault came back after clearing"],
+      ["bad","Readiness monitors","3 / 7 not ready","Codes were cleared recently, the car hasn't finished its self-tests"],
+      ["bad","Since codes last cleared","38 km · 2 engine starts","Memory was wiped just before the sale"],
+      ["warn","Driven with check-engine ON","1,140 km (before clearing)","The light was on for a long time"],
+      ["ok","VIN (chassis number)","MA3••••••••••7314","Match this with the RC book"],
+      ["ok","Battery","12.4 V off · 14.0 V running","Battery a bit weak, alternator OK"],
+      ["warn","Idle & fuel trims","720–860 rpm uneven · long trim +14%","Possible air leak or injector issue"],
+      ["ok","Warm-up","Coolant reached 89 °C in 7 min","Cooling system OK"]]}
+};
+const STEPS=["Connecting to the car (ELM327)","Reading VIN","Reading error codes (stored · pending · permanent)","Checking readiness monitors","Reading 'since codes cleared' counters","Reading ECU odometer","Live engine test: idle, trims, battery"];
+function usedIdle(){
+  $("usedMain").innerHTML=`<div class="ustart"><div class="ucar">🔍🚗</div><b>Check a used car before you buy</b>
+    <span>Plug the adapter into the car you are buying, start the engine, then scan.</span>
+    <button class="ubtn" id="uScan">Start scan</button><small>Takes about 1 minute · nothing is changed in the car</small></div>`;
+}
+function usedScan(){
+  if(usedScanning) return; usedScanning=true;
+  $("usedMain").innerHTML=`<div class="uscan"><div class="lbl">Scanning…</div>${STEPS.map((s,i)=>`<div class="ustep" id="us${i}"><i></i>${s}</div>`).join("")}<div class="bar" style="margin-top:8px"><i id="uProg" style="width:0"></i></div></div>`;
+  let i=0; const next=()=>{ if(i>0) $("us"+(i-1)).className="ustep done"; if(i===STEPS.length){ usedScanning=false; usedResult(); return; }
+    $("us"+i).className="ustep run"; $("uProg").style.width=((i+1)/STEPS.length*100)+"%"; i++; setTimeout(next, 650+Math.random()*450); };
+  next();
+}
+function usedResult(){
+  usedRes=usedTrap?USED.trap:USED.clean; const R=usedRes, ic={ok:"✓",warn:"!",bad:"✕"};
+  $("usedMain").innerHTML=`<div class="ures">
+    <div class="card uverd"><div class="lbl">Used car score</div><div class="ubig num" style="color:${R.col}">${R.score}<small>/100</small></div>
+      <b style="color:${R.col}">${R.verdict}</b><p class="ml">${R.ml}</p>
+      <div class="ubtns"><button class="aibtn" id="uAI">🤖 Analyse with AI</button><button class="ughost" id="uAgain">↻ Scan again</button></div></div>
+    <div class="card uchecks"><div class="lbl">OBD checks</div>${R.rows.map(r=>`<div class="urow ${r[0]}"><i>${ic[r[0]]}</i><div><b>${r[1]}</b><span>${r[2]}</span><small>${r[3]}</small></div></div>`).join("")}</div>
+    <div class="card uside"><div class="lbl">Odometer check</div>
+      <div class="uodo"><label>Dashboard shows<input id="uDash" inputmode="numeric" value="61240"></label><div>ECU memory<b class="num">${R.ecuKm.toLocaleString("en-IN")} km</b></div></div>
+      <div id="uOdoRes"></div>
+      <small class="unote">ECU odometer is readable on many newer cars (mostly 2020+); on older cars only the dashboard reading exists.</small>
+      <div class="lbl" style="margin-top:6px">Also check (OBD can't see)</div>
+      <ul class="ulist"><li>Service history & bills</li><li>RC: chassis no. = VIN above</li><li>Insurance claim history</li><li>Flood signs: rust, smell, mud under seats</li><li>Tyre wear, repainted panels</li><li>Test drive: AC, brakes, gears</li></ul></div></div>`;
+  const odo=()=>{ const d=parseInt(($("uDash").value||"").replace(/\D/g,""))||0, diff=R.ecuKm-d;
+    $("uOdoRes").innerHTML = Math.abs(diff)<500 ? `<div class="uok">✓ Matches (difference ${Math.abs(diff).toLocaleString("en-IN")} km)</div>`
+      : `<div class="ubad">✕ ${Math.abs(diff).toLocaleString("en-IN")} km ${diff>0?"more in ECU memory: meter may be rolled back":"difference: check again"}</div>`; };
+  $("uDash").addEventListener("input",odo); odo();
+  $("uAI").onclick=e=>{ e.stopPropagation(); openAI("used"); };
+  $("uAgain").onclick=()=>{ usedIdle(); };
+}
+function usedPrompt(){
+  const R=usedRes||USED.clean, dash=parseInt(($("uDash")?.value||"61240").replace(/\D/g,""))||0;
+  return `You are an experienced used-car inspector in India. I am thinking of buying this used car. Below is an OBD-II scan done with an ELM327 adapter by the CarDash app.
+Please answer in simple ${aiLang}:
+1. Is anything here a red flag? Explain each in plain words
+2. Were error codes cleared recently to hide a problem? How sure can we be?
+3. Does the odometer look tampered?
+4. What to ask the seller, and what a mechanic should check before I pay
+5. Your verdict: buy / negotiate (how much off, roughly, in ₹) / walk away
+
+SCAN TIME: ${new Date().toLocaleString("en-IN")}
+CARDASH SCORE: ${R.score}/100 (${R.verdict})
+
+OBD CHECKS:
+${R.rows.map(r=>`- ${r[1]}: ${r[2]}`).join("\n")}
+
+ODOMETER: dashboard shows ${dash.toLocaleString("en-IN")} km · ECU memory ${R.ecuKm.toLocaleString("en-IN")} km`;
+}
+document.addEventListener("click",e=>{ if(e.target.closest("#uScan")) usedScan(); });
+usedIdle();
+// tap ODO to type the dashboard reading once
+$("odoBox").addEventListener("click",e=>{
+  e.stopPropagation(); if(odoEditing) return; odoEditing=true;
+  const b=$("odo"), cur=Math.floor(odoBase+S.trip-TRIP0);
+  b.innerHTML=`<input id="odoIn" inputmode="numeric" value="${cur}" style="width:92px;background:#070b11;border:1px solid var(--acc);border-radius:7px;color:var(--txt);font:700 14px inherit;padding:2px 5px">`;
+  const inp=$("odoIn"); inp.focus(); inp.select();
+  const done=()=>{ const v=parseInt(inp.value.replace(/\D/g,"")); if(v>0){ odoBase=v-(S.trip-TRIP0); try{ localStorage.setItem("cardash-odo",v); }catch(e){} toast("✓ Odometer set · CarDash adds km from speed", true); } odoEditing=false; };
+  inp.addEventListener("blur",done); inp.addEventListener("keydown",k=>{ if(k.key==="Enter") inp.blur(); });
+});
+// ---------- GPS mode: speed, trip and odometer from the phone's GPS (no car sensor needed) ----------
+const GPS={on:false, kmh:0, last:null, lastFix:0, id:null, acc:null,
+  fresh(now){ return performance.now()-this.lastFix < 5000; }};
+function hav(a,b){ const R=6371000, r=Math.PI/180, dLa=(b.lat-a.lat)*r, dLo=(b.lon-a.lon)*r;
+  const h=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function gpsUI(state){ const d=$("gpsDot"), t=$("gpsTxt"); GPS.ui=state;
+  d.className="dot"+(state==="ok"?"":(state==="wait"||state==="lost")?" amber":" off");
+  t.textContent = state==="ok" ? `GPS · ±${Math.round(GPS.acc)} m` : state==="wait" ? "GPS · searching" : state==="lost" ? "GPS · lost" : state==="denied" ? "GPS · blocked" : "GPS · off"; }
+function onFix(p){
+  const c=p.coords, now=performance.now(), pt={lat:c.latitude, lon:c.longitude, t:p.timestamp||Date.now()};
+  GPS.acc=c.accuracy;
+  if (c.accuracy>30){ gpsUI("wait"); return; }           // too vague (indoors, flyover): ignore
+  GPS.lastFix=now; gpsUI("ok");
+  if (!GPS.last){ GPS.last=pt; GPS.kmh=(c.speed>0?c.speed*3.6:0); return; }
+  const d=hav(GPS.last,pt), dt=Math.max(.5,(pt.t-GPS.last.t)/1000), v=d/dt;
+  const hasSp = c.speed!=null && c.speed>=0;
+  const sp = hasSp ? c.speed : v;                            // m/s, the phone's own Doppler speed is best
+  if (v>60) return;                                          // jump of >216 km/h: a bad fix, skip it
+  // standing still, GPS wanders a few metres: count km only when really moving away from the last point
+  const moving = (hasSp && c.speed>1.2 && d>2) || d>Math.max(12, c.accuracy*1.5);
+  if (moving){ S.trip += d/1000; GPS.last=pt; GPS.kmh = GPS.kmh*.4 + sp*3.6*.6; }
+  else { GPS.kmh = GPS.kmh*.5; if (GPS.kmh<1) GPS.kmh=0; }
+}
+function gpsStart(){
+  if (GPS.on) return;
+  if (!window.isSecureContext || !navigator.geolocation){ gpsUI("denied"); toast("GPS needs the https link", true); return; }
+  GPS.on=true; GPS.last=null; gpsUI("wait");
+  GPS.id=navigator.geolocation.watchPosition(onFix, e=>{ if(e.code===1){ gpsStop(); gpsUI("denied"); toast("Location blocked: allow it in the browser's site settings", true); } else gpsUI("wait"); },
+    {enableHighAccuracy:true, maximumAge:0, timeout:15000});
+}
+function gpsStop(){ if(GPS.id!=null) navigator.geolocation.clearWatch(GPS.id); GPS.id=null; GPS.on=false; GPS.last=null; gpsUI("off"); }
+setInterval(()=>{ if(GPS.on && GPS.lastFix && !GPS.fresh() && GPS.ui==='ok') gpsUI('lost'); },1000);
+$("gpsPill").addEventListener("click",e=>{ e.stopPropagation(); if(GPS.on){ gpsStop(); toast("GPS off · demo data", true); } else { gpsStart(); toast("📍 GPS on · speed and km from the phone", true); } });
+navigator.permissions?.query({name:"geolocation"}).then(r=>{ if(r.state==="granted") gpsStart(); }).catch(()=>{});
+// ---------- full screen + landscape ----------
+async function goFull(){
+  try{ await document.documentElement.requestFullscreen({navigationUI:"hide"}); }catch(e){}
+  try{ await screen.orientation.lock("landscape"); }catch(e){}
+}
+function fsState(){ document.body.classList.toggle("fs", !!document.fullscreenElement); }
+document.addEventListener("fullscreenchange", fsState);
+$("rotFs").onclick=goFull;
+// any tap re-enters full screen (Android leaves full screen for permission prompts and the back gesture)
+document.addEventListener("click", e=>{ if(!document.fullscreenElement && !e.target.closest("#camBtn")) goFull(); }, {capture:true});
+let fsHintT=0;
+document.addEventListener("fullscreenchange", ()=>{ if(!document.fullscreenElement && Date.now()-fsHintT>8000){ fsHintT=Date.now(); setTimeout(()=>{ if(!document.fullscreenElement) toast("⛶ Tap anywhere for full screen", true); }, 1200); } });
+// camera already allowed before → start it without asking
+navigator.permissions?.query({name:"camera"}).then(r=>{ if(r.state==="granted") startCam(); }).catch(()=>{});
+// ---------- filming helpers ----------
+// keys: 1-4 = pages, e = engine alert, b = bump clip saved, f = fullscreen
+addEventListener("keydown", e=>{
+  if(e.key==="1") show("drive"); if(e.key==="2") show("dashcam"); if(e.key==="3") show("health"); if(e.key==="4") show("money"); if(e.key==="5") show("used"); if(e.key==="t") usedTrap=!usedTrap;
+  if(e.key==="e") engineError(); if(e.key==="b") bump(); if(e.key==="f") goFull();
+});
+function bump(){ if(saveClip("bump")) toast("📹 Bump detected · clip saved to Downloads", true); }
+document.querySelector("header .logo").addEventListener("dblclick",()=>document.documentElement.requestFullscreen?.());
+// keep the screen on
+if ("wakeLock" in navigator) { const wl=()=>navigator.wakeLock.request("screen").catch(()=>{}); wl(); document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&wl()); }
+</script>
+<!-- Cloudflare Web Analytics (anonymous page-view count only) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db277b74e1fa44b182773f4f4db353a1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
