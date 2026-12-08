@@ -1,0 +1,8 @@
+{
+  "latest": "0.1.19",
+  "minSupported": "0.1.0",
+  "apkUrl": "https://github.com/aitechvartha-techie/ai-tech-vartha/releases/download/ente-vandi-v0.1.19/ente-vandi-0.1.19.apk",
+  "notesMl": "പുതിയ version: BLE adapter, background-ൽ connection നിലനിൽക്കും, live km/l, engine checks.",
+  "notesEn": "New version: BLE adapters, connection stays on in the background, live km/l, engine checks.",
+  "betaEndsOn": ""
+}
