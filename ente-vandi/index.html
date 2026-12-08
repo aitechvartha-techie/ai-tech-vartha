@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ente Vandi · Download (beta)</title>
+<meta name="description" content="Ente Vandi: AI car health app for Android. Download the beta APK.">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0b0f17;color:#e6ebf3;font:16px/1.6 system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 18px 50px;text-align:center}
+img.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 0 30px #38d6ff44}
+h1{font-size:28px;margin:12px 0 2px}h1 span{color:#38d6ff}
+.sub{color:#8b97ab;margin:0 0 18px}
+a.btn,button.btn{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:14px;font-size:18px;font-weight:800;text-decoration:none;border:0;margin:10px 0;cursor:pointer}
+.main{background:#38d6ff;color:#06222c}.alt{background:#1a2333;color:#e6ebf3;border:1px solid #2a3850 !important}
+.warn{display:none;background:#3a2c0a;border:1px solid #e0a800;color:#ffe6a3;border-radius:12px;padding:12px;text-align:left;margin:8px 0 14px}
+.card{background:#121a27;border-radius:14px;padding:14px 16px;text-align:left;margin-top:18px}
+.card h2{font-size:16px;color:#38d6ff;margin:0 0 6px}
+ol{padding-left:20px;margin:6px 0}li{margin:5px 0}
+.en{color:#8b97ab;font-size:13px}
+small{color:#8b97ab}
+a{color:#38d6ff}
+</style></head><body><main>
+<img class="icon" src="../assets/ente-vandi-icon.png" alt="Ente Vandi icon">
+<h1><span>Ente</span> Vandi</h1>
+<p class="sub">AI car health · Android beta 0.1.19</p>
+
+<div class="warn" id="inapp">
+<b>Instagram / app browser-ൽ download ആകില്ല.</b> താഴെയുള്ള "Chrome-ൽ download ചെയ്യുക" അമർത്തുക, അല്ലെങ്കിൽ മുകളിലെ ⋮ → "Open in Chrome / external browser".
+<div class="en">Downloads don't work inside Instagram's browser. Tap "Download in Chrome" below, or use ⋮ at the top → "Open in external browser".</div>
+</div>
+<a class="btn main" id="chrome" href="#" style="display:none">Chrome-ൽ download ചെയ്യുക · Download in Chrome</a>
+<a class="btn main" id="dl" href="https://github.com/aitechvartha-techie/ai-tech-vartha/releases/download/ente-vandi-v0.1.19/ente-vandi-0.1.19.apk">⬇ Download APK (101 MB)</a>
+<button class="btn alt" id="copy">Link copy ചെയ്യുക · Copy link</button>
+<small>Android only · free · beta</small>
+
+<div class="card"><h2>Install ചെയ്യാൻ</h2>
+<ol>
+<li>Download പൂർത്തിയായാൽ file തുറക്കുക.</li>
+<li>"Install unknown apps" / "unknown app" എന്ന് ചോദിച്ചാൽ <b>Allow</b> കൊടുക്കുക.</li>
+<li>Play Protect warning വന്നാൽ <b>More details → Install anyway</b>.</li>
+</ol>
+<div class="en">Open the file when the download finishes · tap Allow for "install unknown apps" · if Play Protect warns, More details → Install anyway (normal for apps outside the Play Store).</div>
+</div>
+
+<div class="card"><h2>Scanner connect ചെയ്യാൻ</h2>
+<ol>
+<li>Adapter OBD port-ൽ (steering-ന് താഴെ) കുത്തി engine on ആക്കുക.</li>
+<li>Phone Bluetooth-ൽ <b>OBDII / OBD2</b> pair ചെയ്യുക (PIN 1234 / 0000), അല്ലെങ്കിൽ app-ൽ "Find a BLE adapter".</li>
+<li>Ente Vandi → <b>Connect adapter</b>.</li>
+</ol>
+<div class="en">Plug the adapter in, engine on · pair OBDII/OBD2 in Bluetooth (PIN 1234/0000), or use "Find a BLE adapter" in the app · then Connect adapter. Works best with cars from about 2012 onwards.</div>
+</div>
+
+<p style="margin-top:18px"><small>Google Play version ഉടൻ. · <a href="../cardash-app/privacy.html">Privacy</a> · <a href="../cardash-app/terms.html">Terms</a> · <a href="../">AI Tech Vartha apps</a></small></p>
+</main>
+<script>
+const url = location.href.split('#')[0];
+const ua = navigator.userAgent || '';
+const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|wv\)/i.test(ua);
+const android = /Android/i.test(ua);
+if (inApp) {
+  document.getElementById('inapp').style.display = 'block';
+  if (android) {
+    const c = document.getElementById('chrome');
+    // straight to the APK in Chrome, so the download starts there
+    const apk = document.getElementById('dl').href;
+    c.href = 'intent://' + apk.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(apk) + ';end';
+    c.style.display = 'block';
+    document.getElementById('dl').className = 'btn alt';
+  }
+}
+document.getElementById('copy').onclick = async (e) => {
+  try { await navigator.clipboard.writeText(url); e.target.textContent = 'Copied ✓ · Chrome-ൽ paste ചെയ്യുക'; }
+  catch { prompt('Copy this link', url); }
+};
+</script>
+<!-- Cloudflare Web Analytics (anonymous page-view count only) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db277b74e1fa44b182773f4f4db353a1"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
