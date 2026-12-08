@@ -33,7 +33,7 @@
 <ul>
   <li>Expenses: amounts, dates, litres, odometer, notes, and the CSV you export.</li>
   <li>SMS: when you share or paste an SMS (or, in the separate beta APK only, switch on the optional automatic reading), the message is read on the phone. Only fuel and toll payments are picked up. The text is never sent anywhere. The Google Play version cannot read your SMS inbox.</li>
-  <li>Your car number (registration), your car details (model, year, fuel) and reminders.</li>
+  <li>Your car number (registration), your car details (model, year, fuel) and reminders. (If you agree to share usage data, only the model, year and fuel go with the adapter results below.)</li>
   <li>GPS location, speed and trips (used for the speedometer and odometer).</li>
   <li>Dashcam recordings: saved to your phone; nothing is uploaded.</li>
   <li>Data read from your car through the OBD adapter, including the VIN.</li>
@@ -46,7 +46,9 @@
   <tr><th>Sent</th><th>Why</th></tr>
   <tr><td>Phone brand, model, Android version, memory size, app version</td><td>To find problems that happen only on some phones</td></tr>
   <tr><td>Screens opened and time spent; buttons used (for example "expense added: fuel", "dashcam started", "SMS shared"), without amounts or text</td><td>To see which features are useful and where people get stuck</td></tr>
-  <tr><td>Adapter results: connected or failed, error type, the car's OBD protocol, trouble codes (such as P0420), used-car scan score</td><td>To make the adapter work on more cars</td></tr>
+  <tr><td>Adapter results: connected or failed, error type, the car's OBD protocol, the adapter's chip version, how many commands it answered or failed, trouble codes (such as P0420, and which ones our built-in list could not explain), used-car scan score</td><td>To make the adapter work on more cars, and to know which adapters to recommend</td></tr>
+  <tr><td>Which readings your car can report (a yes/no list, no values), with the car model, year and fuel if you entered them</td><td>To know what each car model supports and show honest results</td></tr>
+  <tr><td>Your answer to "Was this report useful?" after an AI report, with the report types and language (not the question or the answer)</td><td>To improve the AI report templates</td></tr>
   <tr><td>Crash and error messages</td><td>To fix bugs</td></tr>
 </table>
 <p class="no">Never sent: expense amounts or notes, SMS text, car number, location, trips, videos, VIN, reminder dates or the titles you type.</p>
