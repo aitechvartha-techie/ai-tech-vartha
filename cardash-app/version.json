@@ -4,5 +4,10 @@
   "apkUrl": "https://github.com/aitechvartha-techie/ai-tech-vartha/releases/download/ente-vandi-v0.1.19/ente-vandi-0.1.19.apk",
   "notesMl": "പുതിയ version: BLE adapter, background-ൽ connection നിലനിൽക്കും, live km/l, engine checks.",
   "notesEn": "New version: BLE adapters, connection stays on in the background, live km/l, engine checks.",
-  "betaEndsOn": ""
+  "betaEndsOn": "",
+  "playInvite": {
+    "url": "https://aitechvartha-techie.github.io/ai-tech-vartha/ente-vandi/join.html",
+    "noteMl": "Play Store testing open ആയി! ആദ്യത്തെ 2,000 പേർക്ക് join ചെയ്യാം. Play Store version-ന് updates തനിയെ കിട്ടും.",
+    "noteEn": "Play Store testing is open! The first 2,000 people can join. The Play Store version updates by itself."
+  }
 }
