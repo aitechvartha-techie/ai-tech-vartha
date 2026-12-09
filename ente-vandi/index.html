@@ -43,6 +43,8 @@ a{color:#0a6fa8}
 .ticks li::before{content:"✓";position:absolute;left:4px;color:#0a9fd6;font-weight:900}
 .ticks span{display:block;color:#667386;font-size:12.5px}
 .langs{font-size:14px;margin:12px 0 0}
+.ios{display:none;background:#fff;border:1px solid #d6e4ec;border-left:4px solid #0a9fd6;border-radius:12px;padding:12px 14px;text-align:left;margin:8px 0 14px}
+.ios-dim{opacity:.45;pointer-events:none}
 .buy{background:#f3f9fc;border:1px solid #d6e4ec;border-radius:12px;padding:10px 12px;margin:12px 0 4px}
 .disc{display:block;margin-top:8px;font-size:12px;color:#8a95a5}
 </style></head><body><main>
@@ -54,6 +56,8 @@ a{color:#0a6fa8}
 <b>Instagram / app browser-ൽ download ആകില്ല.</b> താഴെയുള്ള "Chrome-ൽ download ചെയ്യുക" അമർത്തുക, അല്ലെങ്കിൽ മുകളിലെ ⋮ → "Open in Chrome / external browser".
 <div class="en">Downloads don't work inside Instagram's browser. Tap "Chrome-ൽ download" below, or use ⋮ at the top → "Open in external browser".</div>
 </div>
+<div class="ios" id="ios">📱 <b>ഇപ്പോൾ Android-ൽ മാത്രമേ ഉള്ളൂ.</b> iPhone version പിന്നീട് വരും. Ready ആകുമ്പോൾ ഞങ്ങളുടെ <a href="https://www.instagram.com/channel/S4d_b0wu9y2vaFDt/">Instagram channel</a>-ൽ അറിയിക്കാം.
+<div class="en">Ente Vandi is Android only for now. The APK below won't install on an iPhone. An iPhone version will come later; we'll announce it in our Instagram channel.</div></div>
 <a class="btn play" href="join.html">▶ Google Play-ൽ നിന്ന് install ചെയ്യാം<span class="en2">Get it on Google Play (beta) · step-by-step guide</span></a>
 <small>Android only · free · beta</small>
 
@@ -173,6 +177,13 @@ if (inApp) {
     c.style.display = 'block';
     
   }
+}
+const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+if (ios) {
+  document.getElementById('ios').style.display = 'block';
+  document.querySelector('a.btn.play').classList.add('ios-dim');
+  document.querySelector('.apkbox').classList.add('ios-dim');
+  document.getElementById('inapp').style.display = 'none';
 }
 document.getElementById('copy').onclick = async (e) => { e.preventDefault();
   try { await navigator.clipboard.writeText(url); e.target.textContent = 'Copied ✓ · Chrome-ൽ paste ചെയ്യുക'; }
