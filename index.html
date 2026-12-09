@@ -10,41 +10,32 @@
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#e7f0f5">
 <style>
 :root{
-  --bg:#f6f8f7; --card:#ffffff; --ink:#10201d; --mute:#5b6b67; --line:#e1e8e6;
-  --brand:#0f766e; --brand2:#14b8a6; --chip:#e7f5f2; --new:#f59e0b;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c1413; --card:#13201e; --ink:#e7f0ee; --mute:#9db0ab; --line:#22332f;
-    --brand:#2dd4bf; --brand2:#14b8a6; --chip:#163330; --new:#fbbf24;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0c1413; --card:#13201e; --ink:#e7f0ee; --mute:#9db0ab; --line:#22332f;
-  --brand:#2dd4bf; --brand2:#14b8a6; --chip:#163330; --new:#fbbf24;
+  --bg:#e7f0f5; --card:#fff8ec; --ink:#1c2533; --mute:#667386; --line:#f1e3c6;
+  --brand:#0a9fd6; --brand2:#2cc8f2; --chip:#e7f0f5; --new:#0a9fd6;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam","Manjari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{max-width:560px;margin:0 auto;padding:28px 16px 40px}
 header{text-align:center}
-.logo{width:76px;height:76px;border-radius:50%;box-shadow:0 4px 18px rgba(15,118,110,.25)}
-h1{font-size:22px;margin:10px 0 2px}
+.logo{width:76px;height:76px;border-radius:50%;box-shadow:0 4px 18px rgba(10,159,214,.25)}
+h1{font-size:22px;margin:10px 0 2px;color:#0b1a2e}
 .sub{color:var(--mute);margin:0;font-size:15px}
 .lang{position:absolute;top:14px;right:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:28px 4px 10px;font-weight:600}
 .list{display:flex;flex-direction:column;gap:10px}
-a.app{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+a.app{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(11,26,46,.05);color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
 a.app:hover{border-color:var(--brand);transform:translateY(-1px)}
 a.app:active{transform:scale(.99)}
 .ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:26px}
 .txt{flex:1;min-width:0}
 .t{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .d{color:var(--mute);font-size:14px;margin-top:2px}
-.badge{font-size:11px;font-weight:700;color:#fff;background:var(--new);border-radius:999px;padding:1px 8px}
+.badge{font-size:11px;font-weight:700;color:#fff;background:linear-gradient(180deg,var(--brand2),var(--brand));border-radius:999px;padding:1px 8px}
 .go{flex:none;color:var(--brand);font-size:20px}
 .note{margin:22px 4px 0;color:var(--mute);font-size:13px;text-align:center}
 footer{margin-top:30px;text-align:center}
@@ -71,14 +62,14 @@ footer{margin-top:30px;text-align:center}
       <span class="txt"><span class="t"><span data-t="evT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="evD"></span></span>
       <span class="go">›</span>
     </a>
-    <a class="app" href="starship/">
-      <span class="ico">🚀</span>
-      <span class="txt"><span class="t"><span data-t="shipT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="shipD"></span></span>
-      <span class="go">›</span>
-    </a>
     <a class="app" href="kuri/">
       <span class="ico">🪙</span>
       <span class="txt"><span class="t" data-t="kuriT"></span><span class="d" data-t="kuriD"></span></span>
+      <span class="go">›</span>
+    </a>
+    <a class="app" href="starship/">
+      <span class="ico">🚀</span>
+      <span class="txt"><span class="t"><span data-t="shipT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="shipD"></span></span>
       <span class="go">›</span>
     </a>
     <a class="app" href="https://aitechvartha-pdf.pages.dev">
@@ -149,7 +140,7 @@ const T = {
   ml: {
     sub: 'ഫ്രീ ആപ്പുകളും ടൂളുകളും · ലോഗിൻ വേണ്ട',
     apps: 'ആപ്പുകൾ', packs: 'ഫ്രീ പാക്കുകൾ', new: 'പുതിയത്',
-    evT: 'Ente Vandi (beta)', evD: 'കാറിന്റെ engine പ്രശ്നം മലയാളത്തിൽ, AI car reports, used car scan. Android APK',
+    evT: 'Ente Vandi (beta)', evD: 'കാറിന്റെ engine പ്രശ്നം മലയാളത്തിൽ, AI car reports, used car scan. Play Store beta (Android)',
     shipT: 'Starship-നെ പിടിക്കാമോ? (game)', shipD: 'SpaceX Starship Flight 15 എങ്ങനെ നടന്നു എന്ന് കണ്ട്, അവസാനം ആ catch നിങ്ങൾ തന്നെ ചെയ്യൂ',
     kuriT: 'കുറി കാൽക്കുലേറ്റർ', kuriD: 'ചിട്ടി ഏത് മാസം വിളിക്കണം? ലോണിനെക്കാളും FD-യെക്കാളും ലാഭമാണോ എന്ന് രൂപയിൽ കാണാം',
     pdfT: 'PDF ടൂളുകൾ', pdfD: 'PDF ചേർക്കാം, മുറിക്കാം, ചെറുതാക്കാം. ഫയൽ നിങ്ങളുടെ ഫോണിൽ നിന്ന് പുറത്തുപോകില്ല',
@@ -168,7 +159,7 @@ const T = {
   en: {
     sub: 'Free apps and tools · no login',
     apps: 'Apps', packs: 'Free packs', new: 'New',
-    evT: 'Ente Vandi (beta)', evD: 'Car health in Malayalam, AI car reports, used-car scan. Android APK',
+    evT: 'Ente Vandi (beta)', evD: 'Car health in Malayalam, AI car reports, used-car scan. Play Store beta (Android)',
     shipT: 'Catch the Starship (game)', shipD: 'Watch how SpaceX Starship Flight 15 happened, then make the catch yourself',
     kuriT: 'Kuri Calculator', kuriD: 'Which month should you take your chitty? See in rupees if it beats a loan or an FD',
     pdfT: 'PDF Tools', pdfD: 'Merge, split and compress PDFs. Your files never leave your device',
