@@ -1,9 +1,9 @@
 {
-  "latest": "0.1.19",
+  "latest": "0.1.20",
   "minSupported": "0.1.0",
-  "apkUrl": "https://github.com/aitechvartha-techie/ai-tech-vartha/releases/download/ente-vandi-v0.1.19/ente-vandi-0.1.19.apk",
-  "notesMl": "പുതിയ version: BLE adapter, background-ൽ connection നിലനിൽക്കും, live km/l, engine checks.",
-  "notesEn": "New version: BLE adapters, connection stays on in the background, live km/l, engine checks.",
+  "apkUrl": "https://github.com/aitechvartha-techie/ai-tech-vartha/releases/download/ente-vandi-v0.1.20/ente-vandi-0.1.20.apk",
+  "notesMl": "പുതിയ version: Group trip (കൂട്ടുകാരുമായി ഒരുമിച്ച് യാത്ര, map, alerts, bill split), Advanced diagnostics + PDF report, ഓരോ കാറിന്റെയും history, മെച്ചപ്പെട്ട AI reports.",
+  "notesEn": "New version: group trips (ride together: map, alerts, split bills), Advanced diagnostics + PDF reports, history per car, better AI reports.",
   "betaEndsOn": "",
   "playInvite": {
     "url": "https://aitechvartha-techie.github.io/ai-tech-vartha/ente-vandi/join.html",
