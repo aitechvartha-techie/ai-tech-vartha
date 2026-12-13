@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ente Vandi · Download (beta)</title>
-<meta name="description" content="Ente Vandi: AI car health app for Android. Download the beta APK.">
+<meta name="description" content="Ente Vandi: AI car health app for Android. Join the Google Play beta.">
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#e7f0f5;color:#1c2533;font:16px/1.6 system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
@@ -53,18 +53,17 @@ a{color:#0a6fa8}
 <p class="sub">AI car health · Android beta 0.1.20</p>
 
 <div class="warn" id="inapp">
-<b>Instagram / app browser-ൽ download ആകില്ല.</b> താഴെയുള്ള "Chrome-ൽ download ചെയ്യുക" അമർത്തുക, അല്ലെങ്കിൽ മുകളിലെ ⋮ → "Open in Chrome / external browser".
-<div class="en">Downloads don't work inside Instagram's browser. Tap "Chrome-ൽ download" below, or use ⋮ at the top → "Open in external browser".</div>
+<b>Instagram / app browser-ൽ Play Store ശരിയായി തുറക്കില്ല.</b> താഴെയുള്ള "Chrome-ൽ തുറക്കുക" അമർത്തുക, അല്ലെങ്കിൽ മുകളിലെ ⋮ → "Open in Chrome / external browser".
+<div class="en">The Play Store may not open from Instagram's browser. Tap "Chrome-ൽ തുറക്കുക" below, or use ⋮ at the top → "Open in external browser".</div>
 </div>
 <div class="ios" id="ios">📱 <b>ഇപ്പോൾ Android-ൽ മാത്രമേ ഉള്ളൂ.</b> iPhone version പിന്നീട് വരും. Ready ആകുമ്പോൾ ഞങ്ങളുടെ <a href="https://www.instagram.com/channel/S4d_b0wu9y2vaFDt/">Instagram channel</a>-ൽ അറിയിക്കാം.
-<div class="en">Ente Vandi is Android only for now. The APK below won't install on an iPhone. An iPhone version will come later; we'll announce it in our Instagram channel.</div></div>
+<div class="en">Ente Vandi is Android only for now. It won't install on an iPhone. An iPhone version will come later; we'll announce it in our Instagram channel.</div></div>
 <a class="btn play" href="join.html">▶ Google Play-ൽ നിന്ന് install ചെയ്യാം<span class="en2">Get it on Google Play (beta) · step-by-step guide</span></a>
 <small>Android only · free · beta</small>
 
 <div class="apkbox">
-Play Store ഉപയോഗിക്കാൻ പറ്റുന്നില്ലെങ്കിൽ മാത്രം: <a id="dl" class="apk" href="https://github.com/aitechvartha-techie/ai-tech-vartha/releases/download/ente-vandi-v0.1.20/ente-vandi-0.1.20.apk">APK download (146 MB)</a>
-<a id="chrome" class="apk" href="#" style="display:none"> · Chrome-ൽ download</a> · <a href="#" id="copy" class="apk">link copy</a>
-<div class="en">Only if you can't use the Play Store: download the APK directly.</div>
+<a id="chrome" class="apk" href="#" style="display:none">Chrome-ൽ തുറക്കുക</a> <a href="#" id="copy" class="apk">link copy</a>
+</div>
 </div>
 
 <section class="feat">
@@ -137,15 +136,6 @@ Play Store ഉപയോഗിക്കാൻ പറ്റുന്നില്�
 <div class="shots"><img src="img/f-e6.jpg" alt="Expenses overview" loading="lazy"><img src="img/f-e7.jpg" alt="Reminders and Parivahan shortcuts" loading="lazy"></div></div>
 </section>
 
-<div class="card"><h2>APK install ചെയ്യാൻ (APK മാത്രം)</h2>
-<ol>
-<li>Download പൂർത്തിയായാൽ file തുറക്കുക.</li>
-<li>"Install unknown apps" / "unknown app" എന്ന് ചോദിച്ചാൽ <b>Allow</b> കൊടുക്കുക.</li>
-<li>Play Protect warning വന്നാൽ <b>More details → Install anyway</b>.</li>
-</ol>
-<div class="en">Open the file when the download finishes · tap Allow for "install unknown apps" · if Play Protect warns, More details → Install anyway (normal for apps outside the Play Store).</div>
-</div>
-
 <div class="card"><h2>Scanner connect ചെയ്യാൻ</h2>
 <ol>
 <li>Adapter OBD port-ൽ (steering-ന് താഴെ) കുത്തി engine on ആക്കുക.</li>
@@ -171,8 +161,8 @@ if (inApp) {
   document.getElementById('inapp').style.display = 'block';
   if (android) {
     const c = document.getElementById('chrome');
-    // straight to the APK in Chrome, so the download starts there
-    const apk = document.getElementById('dl').href;
+    // open this page in Chrome (the Play join guide works there)
+    const apk = new URL('join.html', url).href;
     c.href = 'intent://' + apk.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(apk) + ';end';
     c.style.display = 'block';
     
