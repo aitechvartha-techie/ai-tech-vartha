@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ente Vandi · Play Store test-ൽ join ചെയ്യാം</title>
-<meta name="description" content="How to join the Ente Vandi closed test on Google Play, step by step with pictures.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="joinTitle">Ente Vandi · Join the Play Store test</title>
+<meta name="description" data-i18n="joinDescription" content="How to join the Ente Vandi closed test on Google Play, step by step with pictures.">
 <style>
 :root{color-scheme:light}
-body{margin:0;background:#e7f0f5;color:#1c2533;font:16px/1.6 system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
+body{margin:0;background:#e7f0f5;color:#1c2533;font:16px/1.6 system-ui,-apple-system,"Noto Sans Malayalam","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Bengali","Noto Sans Gujarati",sans-serif}
 main{max-width:560px;margin:0 auto;padding:24px 18px 60px}
 header{text-align:center}
 img.icon{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 20px #0b1a2e33}
@@ -21,7 +21,7 @@ a{color:#0a6fa8}
 .num{flex:none;width:32px;height:32px;border-radius:50%;background:#0a9fd6;color:#fff;font-weight:900;display:grid;place-items:center}
 a.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-size:17px;font-weight:800;text-decoration:none;background:linear-gradient(180deg,#2cc8f2,#0a9fd6);color:#fff;margin:12px 0 4px;box-shadow:0 4px 14px #0a9fd645}
 /* phone illustrations */
-.phone{width:250px;margin:14px auto 4px;border:9px solid #1f2733;border-radius:30px;background:#fff;color:#202124;overflow:hidden;font:13px/1.4 Roboto,Arial,sans-serif;box-shadow:0 8px 30px #0008}
+.phone{width:250px;margin:14px auto 4px;border:9px solid #1f2733;border-radius:30px;background:#fff;color:#202124;overflow:hidden;font:13px/1.4 Roboto,Arial,system-ui,-apple-system,"Noto Sans Malayalam","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Bengali","Noto Sans Gujarati",sans-serif;box-shadow:0 8px 30px #0008}
 .phone .bar{height:16px;background:#f1f3f4}
 .phone .url{background:#f1f3f4;padding:4px 10px 8px;font-size:11px;color:#5f6368;border-bottom:1px solid #ddd}
 .phone .body{padding:14px 14px 18px;min-height:170px}
@@ -47,97 +47,923 @@ details[open] summary{border-bottom:1px solid #e3eef4;background:#f6fafc}
 details p{margin:0;padding:10px 14px 12px}
 .help{margin:14px 0 2px;font-size:13px;font-weight:700;color:#667386}
 footer{color:#667386;font-size:13px;text-align:center;margin-top:30px}
+main{position:relative;overflow-wrap:anywhere}
+.picker{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:4px;padding:4px 8px;background:#fff;border:1px solid #d6e4ec;border-radius:18px;font-size:13px}
+.picker select{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;field-sizing:content}
+@media(max-width:480px){main{padding-top:52px}}
+.phone,img.shot{max-width:calc(100% - 18px)}
 </style></head><body><main>
-
+<label class="picker"><span aria-hidden="true">🌐</span>
+<select id="language" aria-label="Language" data-i18n="language">
+<option lang="en" value="en" data-i18n="en">English</option>
+<option lang="ml" value="ml" data-i18n="ml">മലയാളം</option>
+<option lang="hi" value="hi" data-i18n="hi">हिन्दी</option>
+<option lang="ta" value="ta" data-i18n="ta">தமிழ்</option>
+<option lang="te" value="te" data-i18n="te">తెలుగు</option>
+<option lang="kn" value="kn" data-i18n="kn">ಕನ್ನಡ</option>
+<option lang="mr" value="mr" data-i18n="mr">मराठी</option>
+<option lang="bn" value="bn" data-i18n="bn">বাংলা</option>
+<option lang="gu" value="gu" data-i18n="gu">ગુજરાતી</option>
+<option lang="es" value="es" data-i18n="es">Español</option>
+<option lang="pt" value="pt" data-i18n="pt">Português (Brasil)</option>
+</select></label>
 <header>
-<img class="icon" src="img/icon.png" alt="Ente Vandi icon">
-<h1><span>Ente Vandi</span> Play Store test-ൽ join ചെയ്യാം</h1>
-<p class="sub">4 steps · 2 മിനിറ്റ്<span class="en">How to join the Google Play test · 4 steps · 2 minutes</span></p>
+<img class="icon" src="img/icon.png" data-i18n="icon" alt="Ente Vandi icon">
+<h1 data-i18n="heading">Join the <span>Ente Vandi</span> test on Play Store</h1>
+<p class="sub" data-i18n="duration">4 steps · 2 minutes</p>
 </header>
-
-<div class="note"><b>തുടങ്ങുന്നതിന് മുൻപ്</b>
+<div class="note"><b data-i18n="before">Before you start</b>
 <ul style="margin:6px 0;padding-left:20px">
-<li>ഫോണിലെ <b>Play Store-ൽ ഉള്ള അതേ Gmail</b> കൊണ്ട് തന്നെ join ചെയ്യുക.<span class="en">Use the same Gmail account that your phone's Play Store uses.</span></li>
-<li>നേരത്തെ Ente Vandi <b>APK</b> install ചെയ്തിട്ടുണ്ടെങ്കിൽ ആദ്യം അത് <b>uninstall</b> ചെയ്യുക (അതിലെ data പോകും).<span class="en">If you installed the Ente Vandi APK earlier, uninstall it first (its data will be lost).</span></li>
-<li>Android ഫോൺ മാത്രം.<span class="en">Android phones only.</span></li>
+<li data-i18n="gmail">Use the <b>same Gmail account</b> as Play Store on your phone.</li><li data-i18n="apk">If you installed the Ente Vandi <b>APK</b> earlier, <b>uninstall it first</b>. You’ll lose its data.</li><li data-i18n="android">Android phones only.</li>
 </ul></div>
-
-<!-- STEP 1 -->
 <section class="step">
-<h2><span class="num">1</span> Testers group-ൽ join ചെയ്യുക</h2>
-<span class="en">Join the testers group</span>
-<p>താഴെയുള്ള button അമർത്തി <b>Join group</b> അമർത്തുക. Confirm ചോദിച്ചാൽ വീണ്ടും <b>Join group</b>.<span class="en">Tap the button below, then tap "Join group". If it asks again to confirm, tap "Join group" again.</span></p>
-<a class="btn" href="https://groups.google.com/g/entevandi-testers">1 · Group തുറക്കുക · Open the group</a>
-<div class="phone"><div class="bar"></div><div class="url">groups.google.com</div><div class="body">
-<div class="muted">Groups</div>
-<div class="t">Ente Vandi testers</div>
+<h2><span class="num" data-i18n="one">1</span><span data-i18n="group">Join the testers group</span></h2>
+<p data-i18n="groupInfo">Tap the button below, then <b>Join group</b>. If asked to confirm, tap <b>Join group</b> again.</p>
+<a class="btn" href="https://groups.google.com/g/entevandi-testers" data-i18n="openGroup">1 · Open the group</a>
+<div class="phone"><div class="bar"></div><div class="url" data-i18n="groupsUrl">groups.google.com</div><div class="body">
+<div class="muted" data-i18n="groups">Groups</div>
+<div class="t" data-i18n="testers">Ente Vandi testers</div>
 <div style="height:14px"></div>
-<span class="gbtn blue tap">Join group</span>
+<span class="gbtn blue tap" data-i18n="joinGroup">Join group</span>
 </div></div>
-<div class="cap">ചിത്രം: ഏകദേശം ഇങ്ങനെ കാണും · Illustration: roughly what you'll see</div>
+<div class="cap" data-i18n="example">Your screen will look something like this</div>
 </section>
-
-<!-- STEP 2 -->
 <section class="step">
-<h2><span class="num">2</span> "No permission" page വന്നാൽ പേടിക്കേണ്ട</h2>
-<span class="en">A "no permission" page is fine</span>
-<p>Join ചെയ്ത ശേഷം ഈ page കാണും. ഇത് <b>ശരിയാണ്</b>: group-ലെ മറ്റുള്ളവരുടെ email ആരും കാണാതിരിക്കാൻ ആണ് ഇങ്ങനെ.<span class="en">After joining you may see this page. That's normal: the group is private so nobody can see other members' emails. You have joined.</span></p>
-<img class="shot" src="img/no-permission.jpg" alt="You don't have permission to access this content page" loading="lazy">
-<div class="ok">✅ ഇത് കണ്ടാൽ join ആയി. നേരെ Step 3-ലേക്ക് പോകൂ.<span class="en">If you see this, you're in. Go straight to step 3.</span></div>
+<h2><span class="num" data-i18n="two">2</span><span data-i18n="permission">A “No permission” page is normal</span></h2>
+<p data-i18n="private">You may see this after joining. The group is private to protect members’ email addresses.</p>
+<img class="shot" src="img/no-permission.jpg" data-i18n="permissionAlt" alt="Page saying you don’t have permission to view this content" loading="lazy">
+<div class="ok" data-i18n="next">✅ You’re in. Go straight to step 3.</div>
 </section>
-
-<!-- STEP 3 -->
 <section class="step">
-<h2><span class="num">3</span> "Become a tester" അമർത്തുക</h2>
-<span class="en">Tap "Become a tester"</span>
-<p>ഈ link തുറന്ന് <b>Become a tester</b> അമർത്തുക. "You're now a tester" എന്ന് വന്നാൽ ശരിയായി.<span class="en">Open this link and tap "Become a tester". When it says you're a tester, it worked.</span></p>
-<a class="btn" href="https://play.google.com/apps/testing/in.aitechvartha.cardash">3 · Tester ആകുക · Become a tester</a>
-<div class="phone"><div class="bar"></div><div class="url">play.google.com/apps/testing</div><div class="body">
-<div class="muted">Google Play</div>
-<div class="t">Become a tester</div>
-<div class="muted" style="margin-bottom:22px">You've been invited to test Ente Vandi. Join to get early updates.</div>
-<span class="gbtn blue tap">Become a tester</span>
+<h2><span class="num" data-i18n="three">3</span><span data-i18n="tap">Tap “Become a tester”</span></h2>
+<p data-i18n="tapInfo">Open the link and tap <b>Become a tester</b>. When it says you’re a tester, you’re all set.</p>
+<a class="btn" href="https://play.google.com/apps/testing/in.aitechvartha.cardash" data-i18n="testBtn">3 · Become a tester</a>
+<div class="phone"><div class="bar"></div><div class="url" data-i18n="testUrl">play.google.com/apps/testing</div><div class="body">
+<div class="muted" data-i18n="play">Google Play</div>
+<div class="t" data-i18n="tester">Become a tester</div>
+<div class="muted" style="margin-bottom:22px" data-i18n="invite">You’re invited to test Ente Vandi. Join to get early updates.</div>
+<span class="gbtn blue tap" data-i18n="tester">Become a tester</span>
 </div></div>
-<div class="cap">ചിത്രം · Illustration</div>
-<div class="help">പ്രശ്നം ഉണ്ടോ? · Having trouble?</div>
-<details><summary>"App not available" / page തുറക്കുന്നില്ല?</summary>
-<p>Step 1-ൽ join ചെയ്ത അതേ Gmail ആണോ എന്ന് നോക്കുക (മുകളിൽ വലത് profile photo അമർത്തി account മാറ്റാം). Join ചെയ്ത ഉടനെ ആണെങ്കിൽ 5–10 മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും നോക്കുക.<span class="en">Check you're signed in with the same Gmail you used in step 1 (tap the profile photo at the top right to switch). If you just joined, wait 5–10 minutes and try again.</span></p></details>
+<div class="cap" data-i18n="illustration">Illustration</div>
+<div class="help" data-i18n="help">Having trouble?</div>
+<details><summary data-i18n="unavailable">App unavailable or page won’t open?</summary><p data-i18n="switch">Check that you’re using the Gmail account from step 1. Tap the profile photo at the top right to switch. If you just joined, wait 5–10 minutes and try again.</p></details>
 </section>
-
-<!-- STEP 4 -->
 <section class="step">
-<h2><span class="num">4</span> Play Store-ൽ നിന്ന് install ചെയ്യുക</h2>
-<span class="en">Install from the Play Store</span>
-<p>ഈ link Play Store-ൽ തുറക്കും. <b>Install</b> അമർത്തുക. പേര് "in.aitechvartha.cardash (unreviewed)" എന്നോ "Ente Vandi" എന്നോ കാണാം, രണ്ടും ശരിയാണ്.<span class="en">This opens the Play Store. Tap Install. The name may show as "in.aitechvartha.cardash (unreviewed)" or "Ente Vandi"; both are correct.</span></p>
-<a class="btn" href="https://play.google.com/store/apps/details?id=in.aitechvartha.cardash">4 · Play Store-ൽ install · Install</a>
-<div class="phone"><div class="bar"></div><div class="url">Play Store</div><div class="body">
-<div class="row"><div class="appicon"></div><div><b style="font-size:15px">Ente Vandi: AI Car Health</b><div class="muted">AI Tech Vartha · Early access</div></div></div>
-<div style="margin:18px 0 10px"><span class="gbtn green tap" style="display:block;text-align:center;padding:9px">Install</span></div>
-<div class="muted">You're a beta tester for this app.</div>
+<h2><span class="num" data-i18n="four">4</span><span data-i18n="store">Install from Play Store</span></h2>
+<p data-i18n="installInfo">The link opens Play Store. Tap <b>Install</b>. Both “in.aitechvartha.cardash (unreviewed)” and “Ente Vandi” are correct names.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=in.aitechvartha.cardash" data-i18n="storeBtn">4 · Install from Play Store</a>
+<div class="phone"><div class="bar"></div><div class="url" data-i18n="playStore">Play Store</div><div class="body">
+<div class="row"><div class="appicon"></div><div><b style="font-size:15px" data-i18n="appName">Ente Vandi · AI Car Health</b><div class="muted" data-i18n="early">AI Tech Vartha · Early access</div></div></div>
+<div style="margin:18px 0 10px"><span class="gbtn green tap" style="display:block;text-align:center;padding:9px" data-i18n="installBtn">Install</span></div>
+<div class="muted" data-i18n="joined">You’re a beta tester for this app.</div>
 </div></div>
-<div class="cap">ചിത്രം · Illustration</div>
-<div class="help">പ്രശ്നം ഉണ്ടോ? · Having trouble?</div>
-<div class="warnbox">
-<b>ഈ "Item not found" page വന്നാൽ പേടിക്കേണ്ട</b><span class="en">Seeing "Item not found"? Don't worry</span>
-<img class="shot" src="img/item-not-found.jpg" alt="Play Store page saying Item not found with a Try again button" loading="lazy">
-<p>Group-ൽ join ചെയ്ത് tester ആയാലും Play Store-ന് ഇത് update ആകാൻ <b>10–15 മിനിറ്റ്</b> എടുക്കും. അതുവരെ ഈ page വരാം.<span class="en">Even after joining the group and becoming a tester, the Play Store can take 10–15 minutes to catch up. Until then you may see this page.</span></p>
-<ol>
-<li><b>10 മിനിറ്റ്</b> കഴിഞ്ഞ് മുകളിലെ "4 · Play Store-ൽ install" button വീണ്ടും അമർത്തുക.<span class="en">Wait 10 minutes, then tap the step 4 button above again.</span></li>
-<li>Play Store-ൽ മുകളിൽ വലത് profile photo അമർത്തി, Step 1-ലും 3-ലും ഉപയോഗിച്ച <b>അതേ Gmail</b> ആണോ എന്ന് നോക്കുക.<span class="en">In the Play Store, tap the profile photo at the top right and check it's the same Gmail you used in steps 1 and 3.</span></li>
-<li>എന്നിട്ടും വന്നാൽ Step 3-ലെ "Become a tester" ഒന്നുകൂടി തുറന്ന് "You're a tester" എന്ന് ഉണ്ടോ എന്ന് നോക്കുക, പിന്നെ 10 മിനിറ്റ് കൂടി.<span class="en">Still there? Open step 3 again, check it says you're a tester, then give it another 10 minutes.</span></li>
-</ol>
+<div class="cap" data-i18n="illustration">Illustration</div>
+<div class="help" data-i18n="help">Having trouble?</div>
+<div class="warnbox"><b data-i18n="missing">Seeing “Item not found”? Don’t worry.</b>
+<img class="shot" src="img/item-not-found.jpg" data-i18n="missingAlt" alt="Play Store shows “Item not found” and a “Try again” button" loading="lazy">
+<p data-i18n="delay">After you join the group and become a tester, Play Store may take <b>10–15 minutes</b> to update. You may see this page until then.</p>
+<ol><li data-i18n="retry">Wait <b>10 minutes</b>, then tap the step 4 button above again.</li><li data-i18n="account">In Play Store, tap the top right profile photo and check it’s the <b>same Gmail</b> as in steps 1 and 3.</li><li data-i18n="again">Still stuck? Reopen step 3, check that you’re a tester and wait another 10 minutes.</li></ol>
 </div>
-<details><summary>"App not installed" / conflict?</summary>
-<p>പഴയ Ente Vandi APK ഫോണിൽ ഉണ്ടാകും. അത് uninstall ചെയ്ത് വീണ്ടും Install അമർത്തുക.<span class="en">The old Ente Vandi APK is still on the phone. Uninstall it and tap Install again.</span></p></details>
+<details><summary data-i18n="conflict">App not installed or a conflict?</summary><p data-i18n="remove">Uninstall the old Ente Vandi APK from your phone and tap Install again.</p></details>
 </section>
-
 <section class="step">
-<h2><span class="num">✓</span> ഒരു ചെറിയ request</h2>
-<span class="en">One small request</span>
-<p>App <b>14 ദിവസം uninstall ചെയ്യാതെ</b> വെക്കണേ. Play Store-ൽ എല്ലാവർക്കും വേണ്ടി publish ചെയ്യാൻ Google-ന് 14 ദിവസം testers വേണം. പ്രശ്നം കണ്ടാൽ app-ലെ <b>Help &amp; feedback</b> വഴി അറിയിക്കൂ.<span class="en">Please keep the app installed for 14 days: Google needs testers for 14 days before we can publish it for everyone. If something goes wrong, tell us through Help &amp; feedback in the app.</span></p>
+<h2><span class="num" data-i18n="tick">✓</span><span data-i18n="favor">One small request</span></h2>
+<p data-i18n="keep">Please <b>keep the app installed for 14 days</b>. Google needs 14 days of testing before we can release it to everyone. Report problems through <b>Help &amp; feedback</b> in the app.</p>
 </section>
-
-<footer>Ente Vandi · read-only car health app · <a href="./">Ente Vandi</a> · <a href="../cardash-app/privacy.html">Privacy</a></footer>
+<footer><span data-i18n="footer">Ente Vandi · Read-only car health app</span> · <a href="./" data-local data-i18n="brand">Ente Vandi</a> · <a href="../cardash-app/privacy.html" data-i18n="privacy">Privacy</a></footer>
 </main>
+<script>
+const messages = {
+  "en": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "Language",
+    "icon": "Ente Vandi icon",
+    "privacy": "Privacy",
+    "joinTitle": "Ente Vandi · Join the Play Store test",
+    "joinDescription": "How to join the Ente Vandi closed test on Google Play, step by step with pictures.",
+    "heading": "Join the <span>Ente Vandi</span> test on Play Store",
+    "duration": "4 steps · 2 minutes",
+    "before": "Before you start",
+    "gmail": "Use the <b>same Gmail account</b> as Play Store on your phone.",
+    "apk": "If you installed the Ente Vandi <b>APK</b> earlier, <b>uninstall it first</b>. You’ll lose its data.",
+    "android": "Android phones only.",
+    "group": "Join the testers group",
+    "groupInfo": "Tap the button below, then <b>Join group</b>. If asked to confirm, tap <b>Join group</b> again.",
+    "openGroup": "1 · Open the group",
+    "groups": "Groups",
+    "testers": "Ente Vandi testers",
+    "joinGroup": "Join group",
+    "example": "Your screen will look something like this",
+    "permission": "A “No permission” page is normal",
+    "private": "You may see this after joining. The group is private to protect members’ email addresses.",
+    "permissionAlt": "Page saying you don’t have permission to view this content",
+    "next": "✅ You’re in. Go straight to step 3.",
+    "tap": "Tap “Become a tester”",
+    "tapInfo": "Open the link and tap <b>Become a tester</b>. When it says you’re a tester, you’re all set.",
+    "tester": "Become a tester",
+    "invite": "You’re invited to test Ente Vandi. Join to get early updates.",
+    "illustration": "Illustration",
+    "help": "Having trouble?",
+    "unavailable": "App unavailable or page won’t open?",
+    "switch": "Check that you’re using the Gmail account from step 1. Tap the profile photo at the top right to switch. If you just joined, wait 5–10 minutes and try again.",
+    "store": "Install from Play Store",
+    "installInfo": "The link opens Play Store. Tap <b>Install</b>. Both “in.aitechvartha.cardash (unreviewed)” and “Ente Vandi” are correct names.",
+    "early": "AI Tech Vartha · Early access",
+    "installBtn": "Install",
+    "joined": "You’re a beta tester for this app.",
+    "missing": "Seeing “Item not found”? Don’t worry.",
+    "missingAlt": "Play Store shows “Item not found” and a “Try again” button",
+    "delay": "After you join the group and become a tester, Play Store may take <b>10–15 minutes</b> to update. You may see this page until then.",
+    "retry": "Wait <b>10 minutes</b>, then tap the step 4 button above again.",
+    "account": "In Play Store, tap the top right profile photo and check it’s the <b>same Gmail</b> as in steps 1 and 3.",
+    "again": "Still stuck? Reopen step 3, check that you’re a tester and wait another 10 minutes.",
+    "conflict": "App not installed or a conflict?",
+    "remove": "Uninstall the old Ente Vandi APK from your phone and tap Install again.",
+    "favor": "One small request",
+    "keep": "Please <b>keep the app installed for 14 days</b>. Google needs 14 days of testing before we can release it to everyone. Report problems through <b>Help & feedback</b> in the app.",
+    "footer": "Ente Vandi · Read-only car health app",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI Car Health",
+    "testBtn": "3 · Become a tester",
+    "storeBtn": "4 · Install from Play Store"
+  },
+  "ml": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "ഭാഷ",
+    "icon": "Ente Vandi ഐക്കൺ",
+    "privacy": "സ്വകാര്യത",
+    "joinTitle": "Ente Vandi · Play Store ടെസ്റ്റിൽ ചേരാം",
+    "joinDescription": "ചിത്രങ്ങൾ നോക്കി Google Play-ലെ Ente Vandi സ്വകാര്യ ടെസ്റ്റിൽ എങ്ങനെ ചേരാമെന്ന് പഠിക്കാം.",
+    "heading": "<span>Ente Vandi</span> Play Store ടെസ്റ്റിൽ ചേരാം",
+    "duration": "4 ഘട്ടം · 2 മിനിറ്റ്",
+    "before": "തുടങ്ങും മുൻപ്",
+    "gmail": "ഫോണിലെ Play Store-ൽ ഉള്ള <b>അതേ Gmail അക്കൗണ്ട്</b> ഉപയോഗിക്കൂ.",
+    "apk": "നേരത്തേ Ente Vandi <b>APK</b> ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെങ്കിൽ <b>ആദ്യം അത് അൺഇൻസ്റ്റാൾ ചെയ്യൂ</b>. അതിലെ ഡാറ്റ പോകും.",
+    "android": "Android ഫോൺ മാത്രം.",
+    "group": "ടെസ്റ്റർമാരുടെ ഗ്രൂപ്പിൽ ചേരൂ",
+    "groupInfo": "താഴെയുള്ള ബട്ടൺ അമർത്തി <b>ഗ്രൂപ്പിൽ ചേരുക</b> അമർത്തൂ. ഉറപ്പാക്കാൻ ചോദിച്ചാൽ അതൊന്നുകൂടി അമർത്തൂ.",
+    "openGroup": "1 · ഗ്രൂപ്പ് തുറക്കുക",
+    "groups": "ഗ്രൂപ്പുകൾ",
+    "testers": "Ente Vandi ടെസ്റ്റർമാർ",
+    "joinGroup": "ഗ്രൂപ്പിൽ ചേരുക",
+    "example": "ഏകദേശം ഇങ്ങനെയായിരിക്കും കാണുക",
+    "permission": "“അനുമതിയില്ല” എന്ന് കണ്ടാൽ പേടിക്കേണ്ട",
+    "private": "ചേർന്ന ശേഷം ഇങ്ങനെ കണ്ടേക്കാം. അംഗങ്ങളുടെ ഇമെയിൽ വിലാസം മറ്റുള്ളവർ കാണാതിരിക്കാനാണ് ഗ്രൂപ്പ് സ്വകാര്യമാക്കിയത്.",
+    "permissionAlt": "ഇത് കാണാൻ അനുമതിയില്ലെന്ന് പറയുന്ന പേജ്",
+    "next": "✅ ചേർന്നു കഴിഞ്ഞു. നേരെ ഘട്ടം 3-ലേക്ക് പോകൂ.",
+    "tap": "“ടെസ്റ്ററാകുക” അമർത്തൂ",
+    "tapInfo": "ലിങ്ക് തുറന്ന് <b>ടെസ്റ്ററാകുക</b> അമർത്തൂ. നിങ്ങൾ ടെസ്റ്ററായി എന്ന് വന്നാൽ ശരിയായി.",
+    "tester": "ടെസ്റ്ററാകുക",
+    "invite": "Ente Vandi പരീക്ഷിക്കാൻ ക്ഷണമുണ്ട്. അപ്ഡേറ്റുകൾ നേരത്തേ കിട്ടാൻ ചേരൂ.",
+    "illustration": "മാതൃക",
+    "help": "എന്തെങ്കിലും പ്രശ്നമുണ്ടോ?",
+    "unavailable": "ആപ്പ് ലഭ്യമല്ലെന്നാണോ? പേജ് തുറക്കുന്നില്ലേ?",
+    "switch": "ഘട്ടം 1-ലെ അതേ Gmail ആണോ എന്ന് നോക്കൂ. മാറ്റാൻ മുകളിൽ വലതുവശത്തെ പ്രൊഫൈൽ ഫോട്ടോ അമർത്തൂ. ഇപ്പോഴാണ് ചേർന്നതെങ്കിൽ 5–10 മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും നോക്കൂ.",
+    "store": "Play Store വഴി ഇൻസ്റ്റാൾ ചെയ്യൂ",
+    "installInfo": "ലിങ്ക് Play Store-ൽ തുറക്കും. <b>ഇൻസ്റ്റാൾ ചെയ്യുക</b> അമർത്തൂ. “in.aitechvartha.cardash (unreviewed)” എന്നോ “Ente Vandi” എന്നോ കാണാം. രണ്ടും ശരിയാണ്.",
+    "early": "AI Tech Vartha · നേരത്തേ ഉപയോഗിക്കാം",
+    "installBtn": "ഇൻസ്റ്റാൾ ചെയ്യുക",
+    "joined": "നിങ്ങൾ ഈ ആപ്പിന്റെ ബീറ്റ ടെസ്റ്ററാണ്.",
+    "missing": "“ഇനം കണ്ടെത്തിയില്ല” എന്ന് വന്നാൽ പേടിക്കേണ്ട.",
+    "missingAlt": "ഇനം കണ്ടെത്തിയില്ലെന്നും വീണ്ടും ശ്രമിക്കാമെന്നും കാണിക്കുന്ന Play Store പേജ്",
+    "delay": "ഗ്രൂപ്പിൽ ചേർന്ന് ടെസ്റ്ററായാലും Play Store പുതുക്കാൻ <b>10–15 മിനിറ്റ്</b> എടുത്തേക്കാം. അതുവരെ ഈ പേജ് കണ്ടേക്കാം.",
+    "retry": "<b>10 മിനിറ്റ്</b> കഴിഞ്ഞ് മുകളിലെ ഘട്ടം 4-ലെ ബട്ടൺ വീണ്ടും അമർത്തൂ.",
+    "account": "Play Store-ൽ മുകളിൽ വലത്തെ പ്രൊഫൈൽ ഫോട്ടോ അമർത്തി ഘട്ടം 1-ലും 3-ലും ഉപയോഗിച്ച <b>അതേ Gmail</b> ആണോ എന്ന് നോക്കൂ.",
+    "again": "ഇപ്പോഴും ശരിയായില്ലേ? ഘട്ടം 3 വീണ്ടും തുറന്ന് ടെസ്റ്ററാണെന്ന് ഉറപ്പാക്കി 10 മിനിറ്റ് കൂടി കാത്തിരിക്കൂ.",
+    "conflict": "ഇൻസ്റ്റാൾ ആയില്ലേ? പഴയ ആപ്പുമായി പ്രശ്നമുണ്ടോ?",
+    "remove": "ഫോണിലെ പഴയ Ente Vandi APK അൺഇൻസ്റ്റാൾ ചെയ്ത് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക അമർത്തൂ.",
+    "favor": "ഒരു ചെറിയ അപേക്ഷ",
+    "keep": "ആപ്പ് <b>14 ദിവസം കളയാതെ ഫോണിൽ വെക്കണേ</b>. എല്ലാവർക്കും കൊടുക്കാൻ Google 14 ദിവസത്തെ ടെസ്റ്റ് ആവശ്യപ്പെടുന്നുണ്ട്. പ്രശ്നം കണ്ടാൽ ആപ്പിലെ <b>സഹായവും അഭിപ്രായവും</b> വഴി അറിയിക്കൂ.",
+    "footer": "Ente Vandi · കാറിന്റെ വിവരങ്ങൾ വായിക്കാൻ മാത്രമുള്ള ആപ്പ്",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI വഴി കാറിന്റെ അവസ്ഥ",
+    "testBtn": "3 · ടെസ്റ്ററാകുക",
+    "storeBtn": "4 · Play Store വഴി ഇൻസ്റ്റാൾ ചെയ്യൂ"
+  },
+  "hi": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "भाषा",
+    "icon": "Ente Vandi का आइकन",
+    "privacy": "गोपनीयता",
+    "joinTitle": "Ente Vandi · Play Store टेस्ट से जुड़ें",
+    "joinDescription": "तस्वीरों की मदद से Google Play पर Ente Vandi के निजी टेस्ट से जुड़ना सीखें।",
+    "heading": "Play Store पर <span>Ente Vandi</span> के टेस्ट से जुड़ें",
+    "duration": "4 कदम · 2 मिनट",
+    "before": "शुरू करने से पहले",
+    "gmail": "फ़ोन के Play Store वाला <b>वही Gmail खाता</b> इस्तेमाल करें।",
+    "apk": "पहले Ente Vandi <b>APK</b> लगाया था तो <b>पहले उसे हटाएँ</b>। उसका डेटा मिट जाएगा।",
+    "android": "सिर्फ़ Android फ़ोन।",
+    "group": "टेस्टर समूह से जुड़ें",
+    "groupInfo": "नीचे का बटन दबाएँ, फिर <b>समूह से जुड़ें</b> दबाएँ। पुष्टि माँगे तो दोबारा दबाएँ।",
+    "openGroup": "1 · समूह खोलें",
+    "groups": "समूह",
+    "testers": "Ente Vandi टेस्टर",
+    "joinGroup": "समूह से जुड़ें",
+    "example": "स्क्रीन कुछ ऐसी दिखेगी",
+    "permission": "“अनुमति नहीं है” दिखना सामान्य है",
+    "private": "जुड़ने के बाद यह दिख सकता है। सदस्यों के ईमेल छिपाने के लिए समूह निजी है।",
+    "permissionAlt": "सामग्री देखने की अनुमति नहीं होने का संदेश",
+    "next": "✅ आप जुड़ गए हैं। सीधे कदम 3 पर जाएँ।",
+    "tap": "“टेस्टर बनें” दबाएँ",
+    "tapInfo": "लिंक खोलकर <b>टेस्टर बनें</b> दबाएँ। टेस्टर बनने का संदेश आए तो काम हो गया।",
+    "tester": "टेस्टर बनें",
+    "invite": "Ente Vandi आज़माने का न्योता है। अपडेट जल्दी पाने के लिए जुड़ें।",
+    "illustration": "उदाहरण",
+    "help": "दिक्कत है?",
+    "unavailable": "ऐप उपलब्ध नहीं या पेज नहीं खुलता?",
+    "switch": "कदम 1 वाला Gmail जाँचें। बदलने के लिए ऊपर दाईं ओर प्रोफ़ाइल फ़ोटो दबाएँ। अभी जुड़े हैं तो 5–10 मिनट बाद फिर कोशिश करें।",
+    "store": "Play Store से इंस्टॉल करें",
+    "installInfo": "लिंक Play Store खोलेगा। <b>इंस्टॉल करें</b> दबाएँ। “in.aitechvartha.cardash (unreviewed)” और “Ente Vandi” दोनों नाम सही हैं।",
+    "early": "AI Tech Vartha · जल्दी ऐक्सेस",
+    "installBtn": "इंस्टॉल करें",
+    "joined": "आप इस ऐप के बीटा टेस्टर हैं।",
+    "missing": "“आइटम नहीं मिला” दिखे तो घबराएँ नहीं।",
+    "missingAlt": "Play Store पर आइटम नहीं मिला और फिर कोशिश करने का बटन",
+    "delay": "समूह से जुड़कर टेस्टर बनने के बाद Play Store को अपडेट होने में <b>10–15 मिनट</b> लग सकते हैं। तब तक यह दिख सकता है।",
+    "retry": "<b>10 मिनट</b> बाद ऊपर कदम 4 का बटन फिर दबाएँ।",
+    "account": "Play Store में ऊपर दाईं प्रोफ़ाइल फ़ोटो दबाएँ और देखें कि कदम 1 और 3 वाला <b>वही Gmail</b> है।",
+    "again": "अब भी दिक्कत है? कदम 3 खोलकर टेस्टर होने की पुष्टि करें और 10 मिनट और रुकें।",
+    "conflict": "ऐप इंस्टॉल नहीं हुआ या टकराव है?",
+    "remove": "पुराना Ente Vandi APK हटाकर फिर इंस्टॉल करें दबाएँ।",
+    "favor": "एक छोटी सी विनती",
+    "keep": "ऐप <b>14 दिन तक फ़ोन में रखें</b>। सबके लिए जारी करने से पहले Google को 14 दिन की टेस्टिंग चाहिए। दिक्कत हो तो ऐप में <b>मदद और सुझाव</b> से बताएँ।",
+    "footer": "Ente Vandi · कार की हालत जानने वाला ऐप जो सिर्फ़ डेटा पढ़ता है",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI से कार की जाँच",
+    "testBtn": "3 · टेस्टर बनें",
+    "storeBtn": "4 · Play Store से इंस्टॉल करें"
+  },
+  "ta": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "மொழி",
+    "icon": "Ente Vandi சின்னம்",
+    "privacy": "தனியுரிமை",
+    "joinTitle": "Ente Vandi · Play Store சோதனையில் சேருங்கள்",
+    "joinDescription": "Google Play இல் Ente Vandi தனிப்பட்ட சோதனையில் சேர படங்களுடன் வழிகாட்டி.",
+    "heading": "<span>Ente Vandi</span> Play Store சோதனையில் சேருங்கள்",
+    "duration": "4 படிகள் · 2 நிமிடங்கள்",
+    "before": "தொடங்கும் முன்",
+    "gmail": "போனின் Play Store இல் உள்ள <b>அதே Gmail கணக்கைப்</b> பயன்படுத்துங்கள்.",
+    "apk": "ஏற்கெனவே Ente Vandi <b>APK</b> நிறுவியிருந்தால் <b>முதலில் அதை நீக்குங்கள்</b>. அதன் தரவு அழியும்.",
+    "android": "Android போன் மட்டும்.",
+    "group": "சோதனைக் குழுவில் சேருங்கள்",
+    "groupInfo": "கீழே உள்ள பொத்தானைத் தட்டி <b>குழுவில் சேர்</b> என்பதைத் தட்டுங்கள். உறுதிப்படுத்தக் கேட்டால் மீண்டும் தட்டுங்கள்.",
+    "openGroup": "1 · குழுவைத் திற",
+    "groups": "குழுக்கள்",
+    "testers": "Ente Vandi சோதனையாளர்கள்",
+    "joinGroup": "குழுவில் சேர்",
+    "example": "திரை இதுபோல் இருக்கும்",
+    "permission": "“அனுமதி இல்லை” என்று வருவது இயல்பு",
+    "private": "சேர்ந்த பின் இது தெரியலாம். உறுப்பினர்களின் மின்னஞ்சலைப் பாதுகாக்கக் குழு தனிப்பட்டதாக உள்ளது.",
+    "permissionAlt": "இதைப் பார்க்க அனுமதி இல்லை என்ற செய்தி",
+    "next": "✅ சேர்ந்துவிட்டீர்கள். நேராகப் படி 3 செல்லுங்கள்.",
+    "tap": "“சோதனையாளர் ஆகு” என்பதைத் தட்டுங்கள்",
+    "tapInfo": "இணைப்பைத் திறந்து <b>சோதனையாளர் ஆகு</b> என்பதைத் தட்டுங்கள். சோதனையாளர் ஆனதாக வந்தால் சரி.",
+    "tester": "சோதனையாளர் ஆகு",
+    "invite": "Ente Vandi சோதனைக்கு அழைக்கப்பட்டுள்ளீர்கள். புதுப்பிப்புகளை முன்பே பெறச் சேருங்கள்.",
+    "illustration": "மாதிரி",
+    "help": "சிக்கலா?",
+    "unavailable": "செயலி கிடைக்கவில்லையா அல்லது பக்கம் திறக்கவில்லையா?",
+    "switch": "படி 1 இல் பயன்படுத்திய Gmail தானா பாருங்கள். மாற்ற மேலே வலது சுயவிவரப் படத்தைத் தட்டுங்கள். இப்போதுதான் சேர்ந்தால் 5–10 நிமிடங்கள் கழித்து முயலுங்கள்.",
+    "store": "Play Store மூலம் நிறுவுங்கள்",
+    "installInfo": "இணைப்பு Play Store திறக்கும். <b>நிறுவு</b> என்பதைத் தட்டுங்கள். “in.aitechvartha.cardash (unreviewed)” அல்லது “Ente Vandi” இரண்டுமே சரி.",
+    "early": "AI Tech Vartha · முன்கூட்டிய அணுகல்",
+    "installBtn": "நிறுவு",
+    "joined": "நீங்கள் இந்தச் செயலியின் பீட்டா சோதனையாளர்.",
+    "missing": "“கிடைக்கவில்லை” என்றால் கவலை வேண்டாம்.",
+    "missingAlt": "கிடைக்கவில்லை என்ற செய்தியும் மீண்டும் முயலும் பொத்தானும் உள்ள Play Store திரை",
+    "delay": "குழுவில் சேர்ந்து சோதனையாளர் ஆன பிறகு Play Store புதுப்பிக்க <b>10–15 நிமிடங்கள்</b> ஆகலாம். அதுவரை இது தெரியலாம்.",
+    "retry": "<b>10 நிமிடங்கள்</b> கழித்து மேலே படி 4 பொத்தானை மீண்டும் தட்டுங்கள்.",
+    "account": "Play Store இல் மேலே வலது சுயவிவரப் படத்தைத் தட்டி படிகள் 1, 3 இல் உள்ள <b>அதே Gmail</b> தானா பாருங்கள்.",
+    "again": "இன்னும் சிக்கலா? படி 3 திறந்து சோதனையாளர் என்பதை உறுதிசெய்து மேலும் 10 நிமிடங்கள் காத்திருங்கள்.",
+    "conflict": "நிறுவ முடியவில்லையா அல்லது முரண்பாடா?",
+    "remove": "பழைய Ente Vandi APK நீக்கி மீண்டும் நிறுவு என்பதைத் தட்டுங்கள்.",
+    "favor": "ஒரு சிறிய வேண்டுகோள்",
+    "keep": "செயலியை <b>14 நாட்கள் நீக்காதீர்கள்</b>. அனைவருக்கும் வெளியிட Google 14 நாட்கள் சோதனை கேட்கிறது. சிக்கல்களைச் செயலியின் <b>உதவியும் கருத்துகளும்</b> வழியாகத் தெரிவியுங்கள்.",
+    "footer": "Ente Vandi · கார் தகவல்களைப் படிக்கும் செயலி",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI கார் பரிசோதனை",
+    "testBtn": "3 · சோதனையாளர் ஆகு",
+    "storeBtn": "4 · Play Store மூலம் நிறுவுங்கள்"
+  },
+  "te": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "భాష",
+    "icon": "Ente Vandi చిహ్నం",
+    "privacy": "గోప్యత",
+    "joinTitle": "Ente Vandi · Play Store పరీక్షలో చేరండి",
+    "joinDescription": "Google Playలో Ente Vandi ప్రైవేట్ పరీక్షలో చేరేందుకు చిత్రాలతో సూచనలు.",
+    "heading": "<span>Ente Vandi</span> Play Store పరీక్షలో చేరండి",
+    "duration": "4 దశలు · 2 నిమిషాలు",
+    "before": "ముందుగా",
+    "gmail": "ఫోన్ Play Storeలోని <b>అదే Gmail ఖాతా</b> వాడండి.",
+    "apk": "ఇంతకుముందు Ente Vandi <b>APK</b> ఉంటే <b>ముందు తీసేయండి</b>. దాని డేటా పోతుంది.",
+    "android": "Android ఫోన్లు మాత్రమే.",
+    "group": "టెస్టర్ల గ్రూపులో చేరండి",
+    "groupInfo": "కింది బటన్ నొక్కి <b>గ్రూపులో చేరండి</b> నొక్కండి. నిర్ధారణ అడిగితే మళ్లీ నొక్కండి.",
+    "openGroup": "1 · గ్రూపు తెరవండి",
+    "groups": "గ్రూపులు",
+    "testers": "Ente Vandi టెస్టర్లు",
+    "joinGroup": "గ్రూపులో చేరండి",
+    "example": "స్క్రీన్ ఇలా ఉంటుంది",
+    "permission": "“అనుమతి లేదు” అని రావడం సహజమే",
+    "private": "చేరాక ఇలా కనిపించవచ్చు. సభ్యుల ఈమెయిళ్లు కనిపించకుండా గ్రూపు ప్రైవేట్‌గా ఉంది.",
+    "permissionAlt": "చూడటానికి అనుమతి లేదనే పేజీ",
+    "next": "✅ మీరు చేరారు. నేరుగా దశ 3కి వెళ్లండి.",
+    "tap": "“టెస్టర్ అవ్వండి” నొక్కండి",
+    "tapInfo": "లింక్ తెరిచి <b>టెస్టర్ అవ్వండి</b> నొక్కండి. టెస్టర్ అయ్యారని వస్తే సరే.",
+    "tester": "టెస్టర్ అవ్వండి",
+    "invite": "Ente Vandi పరీక్షకు ఆహ్వానం. అప్‌డేట్లు ముందే పొందడానికి చేరండి.",
+    "illustration": "నమూనా",
+    "help": "ఇబ్బందా?",
+    "unavailable": "యాప్ అందుబాటులో లేదా? పేజీ తెరుచుకోలేదా?",
+    "switch": "దశ 1లోని Gmail తనిఖీ చేయండి. మార్చడానికి పైన కుడి ప్రొఫైల్ ఫోటో నొక్కండి. ఇప్పుడే చేరితే 5–10 నిమిషాల తర్వాత ప్రయత్నించండి.",
+    "store": "Play Store నుంచి ఇన్‌స్టాల్ చేయండి",
+    "installInfo": "లింక్ Play Store తెరుస్తుంది. <b>ఇన్‌స్టాల్ చేయండి</b> నొక్కండి. “in.aitechvartha.cardash (unreviewed)” లేదా “Ente Vandi” రెండూ సరైనవే.",
+    "early": "AI Tech Vartha · ముందస్తు అవకాశం",
+    "installBtn": "ఇన్‌స్టాల్ చేయండి",
+    "joined": "మీరు ఈ యాప్ బీటా టెస్టర్.",
+    "missing": "“అంశం కనిపించలేదు” అంటే కంగారు వద్దు.",
+    "missingAlt": "అంశం కనిపించలేదని మళ్లీ ప్రయత్నించమనే Play Store బటన్",
+    "delay": "గ్రూపులో చేరి టెస్టర్ అయ్యాక Play Store మారడానికి <b>10–15 నిమిషాలు</b> పట్టవచ్చు. అప్పటివరకు ఇలా కనిపించవచ్చు.",
+    "retry": "<b>10 నిమిషాలు</b> ఆగి పైన దశ 4 బటన్ మళ్లీ నొక్కండి.",
+    "account": "Play Storeలో పైన కుడి ప్రొఫైల్ ఫోటో నొక్కి దశలు 1, 3లోని <b>అదే Gmail</b> అని చూసుకోండి.",
+    "again": "ఇంకా సమస్యా? దశ 3 తెరిచి టెస్టర్ అని చూసుకుని మరో 10 నిమిషాలు ఆగండి.",
+    "conflict": "యాప్ ఇన్‌స్టాల్ కాలేదా లేదా వైరుధ్యమా?",
+    "remove": "పాత Ente Vandi APK తీసేసి మళ్లీ ఇన్‌స్టాల్ చేయండి నొక్కండి.",
+    "favor": "చిన్న మనవి",
+    "keep": "యాప్‌ను <b>14 రోజులు తీసేయకండి</b>. అందరికీ విడుదల చేయడానికి Googleకు 14 రోజుల పరీక్ష అవసరం. సమస్యలు యాప్‌లో <b>సహాయం, అభిప్రాయం</b> ద్వారా చెప్పండి.",
+    "footer": "Ente Vandi · కారు వివరాలు చదివే యాప్",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI కారు తనిఖీ",
+    "testBtn": "3 · టెస్టర్ అవ్వండి",
+    "storeBtn": "4 · Play Store నుంచి ఇన్‌స్టాల్ చేయండి"
+  },
+  "kn": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "ಭಾಷೆ",
+    "icon": "Ente Vandi ಐಕಾನ್",
+    "privacy": "ಗೌಪ್ಯತೆ",
+    "joinTitle": "Ente Vandi · Play Store ಪರೀಕ್ಷೆ ಸೇರಿ",
+    "joinDescription": "Google Play ನಲ್ಲಿ Ente Vandi ಖಾಸಗಿ ಪರೀಕ್ಷೆ ಸೇರಲು ಚಿತ್ರಗಳೊಂದಿಗೆ ಸೂಚನೆಗಳು.",
+    "heading": "<span>Ente Vandi</span> Play Store ಪರೀಕ್ಷೆ ಸೇರಿ",
+    "duration": "4 ಹಂತಗಳು · 2 ನಿಮಿಷ",
+    "before": "ಆರಂಭಿಸುವ ಮೊದಲು",
+    "gmail": "ಫೋನಿನ Play Store ನಲ್ಲಿರುವ <b>ಅದೇ Gmail ಖಾತೆ</b> ಬಳಸಿ.",
+    "apk": "ಹಿಂದೆ Ente Vandi <b>APK</b> ಹಾಕಿದ್ದರೆ <b>ಮೊದಲು ತೆಗೆಯಿರಿ</b>. ಅದರ ಮಾಹಿತಿ ಅಳಿಯುತ್ತದೆ.",
+    "android": "Android ಫೋನ್ ಮಾತ್ರ.",
+    "group": "ಪರೀಕ್ಷಕರ ಗುಂಪು ಸೇರಿ",
+    "groupInfo": "ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ನಂತರ <b>ಗುಂಪು ಸೇರಿ</b> ಒತ್ತಿ. ಖಚಿತಪಡಿಸಲು ಕೇಳಿದರೆ ಮತ್ತೆ ಒತ್ತಿ.",
+    "openGroup": "1 · ಗುಂಪು ತೆರೆಯಿರಿ",
+    "groups": "ಗುಂಪುಗಳು",
+    "testers": "Ente Vandi ಪರೀಕ್ಷಕರು",
+    "joinGroup": "ಗುಂಪು ಸೇರಿ",
+    "example": "ಪರದೆ ಸುಮಾರು ಹೀಗಿರುತ್ತದೆ",
+    "permission": "“ಅನುಮತಿ ಇಲ್ಲ” ಎಂದು ಬರುವುದು ಸಹಜ",
+    "private": "ಸೇರಿದ ನಂತರ ಹೀಗೆ ಕಾಣಬಹುದು. ಸದಸ್ಯರ ಇಮೇಲ್ ಮರೆಮಾಡಲು ಗುಂಪು ಖಾಸಗಿಯಾಗಿದೆ.",
+    "permissionAlt": "ನೋಡಲು ಅನುಮತಿ ಇಲ್ಲ ಎಂಬ ಪುಟ",
+    "next": "✅ ಸೇರಿದ್ದೀರಿ. ನೇರವಾಗಿ ಹಂತ 3ಕ್ಕೆ ಹೋಗಿ.",
+    "tap": "“ಪರೀಕ್ಷಕರಾಗಿ” ಒತ್ತಿ",
+    "tapInfo": "ಲಿಂಕ್ ತೆರೆದು <b>ಪರೀಕ್ಷಕರಾಗಿ</b> ಒತ್ತಿ. ನೀವು ಪರೀಕ್ಷಕರಾಗಿದ್ದೀರಿ ಎಂದು ಬಂದರೆ ಸಾಕು.",
+    "tester": "ಪರೀಕ್ಷಕರಾಗಿ",
+    "invite": "Ente Vandi ಪರೀಕ್ಷೆಗೆ ಆಹ್ವಾನ. ನವೀಕರಣ ಬೇಗ ಪಡೆಯಲು ಸೇರಿ.",
+    "illustration": "ಮಾದರಿ",
+    "help": "ತೊಂದರೆಯೇ?",
+    "unavailable": "ಆ್ಯಪ್ ಸಿಗುತ್ತಿಲ್ಲವೇ ಅಥವಾ ಪುಟ ತೆರೆಯುತ್ತಿಲ್ಲವೇ?",
+    "switch": "ಹಂತ 1ರ Gmail ಪರಿಶೀಲಿಸಿ. ಬದಲಿಸಲು ಮೇಲೆ ಬಲಗಡೆಯ ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಒತ್ತಿ. ಈಗಷ್ಟೇ ಸೇರಿದ್ದರೆ 5–10 ನಿಮಿಷ ಬಿಟ್ಟು ಪ್ರಯತ್ನಿಸಿ.",
+    "store": "Play Store ಮೂಲಕ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+    "installInfo": "ಲಿಂಕ್ Play Store ತೆರೆಯುತ್ತದೆ. <b>ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</b> ಒತ್ತಿ. “in.aitechvartha.cardash (unreviewed)” ಮತ್ತು “Ente Vandi” ಎರಡೂ ಸರಿ.",
+    "early": "AI Tech Vartha · ಮುಂಚಿತ ಪ್ರವೇಶ",
+    "installBtn": "ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+    "joined": "ನೀವು ಈ ಆ್ಯಪ್‌ನ ಬೀಟಾ ಪರೀಕ್ಷಕರು.",
+    "missing": "“ಐಟಂ ಸಿಗಲಿಲ್ಲ” ಎಂದರೆ ಚಿಂತಿಸಬೇಡಿ.",
+    "missingAlt": "ಐಟಂ ಸಿಗಲಿಲ್ಲ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಬಟನ್ ಇರುವ Play Store ಪುಟ",
+    "delay": "ಗುಂಪು ಸೇರಿ ಪರೀಕ್ಷಕರಾದ ಮೇಲೆ Play Store ನವೀಕರಣಕ್ಕೆ <b>10–15 ನಿಮಿಷ</b> ಬೇಕಾಗಬಹುದು. ಅಲ್ಲಿಯವರೆಗೆ ಹೀಗೆ ಕಾಣಬಹುದು.",
+    "retry": "<b>10 ನಿಮಿಷ</b> ಬಿಟ್ಟು ಮೇಲಿನ ಹಂತ 4ರ ಬಟನ್ ಮತ್ತೆ ಒತ್ತಿ.",
+    "account": "Play Store ನಲ್ಲಿ ಮೇಲೆ ಬಲಗಡೆಯ ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಒತ್ತಿ ಹಂತ 1 ಮತ್ತು 3ರ <b>ಅದೇ Gmail</b> ಎಂದು ನೋಡಿ.",
+    "again": "ಇನ್ನೂ ತೊಂದರೆಯೇ? ಹಂತ 3 ತೆರೆದು ಪರೀಕ್ಷಕರೆಂದು ಖಚಿತಪಡಿಸಿ ಇನ್ನೂ 10 ನಿಮಿಷ ಕಾಯಿರಿ.",
+    "conflict": "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲವೇ ಅಥವಾ ಸಂಘರ್ಷವೇ?",
+    "remove": "ಹಳೆಯ Ente Vandi APK ತೆಗೆದು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಒತ್ತಿ.",
+    "favor": "ಒಂದು ಸಣ್ಣ ವಿನಂತಿ",
+    "keep": "ಆ್ಯಪ್ ಅನ್ನು <b>14 ದಿನ ತೆಗೆಯಬೇಡಿ</b>. ಎಲ್ಲರಿಗೂ ಬಿಡುಗಡೆ ಮಾಡಲು Google ಗೆ 14 ದಿನ ಪರೀಕ್ಷೆ ಬೇಕು. ಸಮಸ್ಯೆಗಳನ್ನು ಆ್ಯಪ್‌ನ <b>ಸಹಾಯ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ</b> ಮೂಲಕ ತಿಳಿಸಿ.",
+    "footer": "Ente Vandi · ಕಾರಿನ ಮಾಹಿತಿ ಮಾತ್ರ ಓದುವ ಆ್ಯಪ್",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI ಕಾರು ತಪಾಸಣೆ",
+    "testBtn": "3 · ಪರೀಕ್ಷಕರಾಗಿ",
+    "storeBtn": "4 · Play Store ಮೂಲಕ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ"
+  },
+  "mr": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "भाषा",
+    "icon": "Ente Vandi चे चिन्ह",
+    "privacy": "गोपनीयता",
+    "joinTitle": "Ente Vandi · Play Store चाचणीत सहभागी व्हा",
+    "joinDescription": "Google Play वरील Ente Vandi च्या खासगी चाचणीत सहभागी होण्यासाठी चित्रांसह मार्गदर्शन.",
+    "heading": "Play Store वर <span>Ente Vandi</span> च्या चाचणीत सहभागी व्हा",
+    "duration": "4 टप्पे · 2 मिनिटं",
+    "before": "सुरू करण्यापूर्वी",
+    "gmail": "फोनच्या Play Store मधलं <b>तेच Gmail खातं</b> वापरा.",
+    "apk": "आधी Ente Vandi <b>APK</b> टाकलं असेल तर <b>आधी ते काढा</b>. त्याचा डेटा जाईल.",
+    "android": "फक्त Android फोन.",
+    "group": "चाचणी गटात सामील व्हा",
+    "groupInfo": "खालील बटण दाबा, मग <b>गटात सामील व्हा</b> दाबा. खात्री विचारली तर परत दाबा.",
+    "openGroup": "1 · गट उघडा",
+    "groups": "गट",
+    "testers": "Ente Vandi परीक्षक",
+    "joinGroup": "गटात सामील व्हा",
+    "example": "स्क्रीन साधारण अशी दिसेल",
+    "permission": "“परवानगी नाही” दिसलं तरी चालेल",
+    "private": "सामील झाल्यावर असं दिसू शकतं. सदस्यांचे ईमेल सुरक्षित ठेवण्यासाठी गट खासगी आहे.",
+    "permissionAlt": "मजकूर पाहण्याची परवानगी नाही असा संदेश",
+    "next": "✅ तुम्ही सामील झालात. थेट टप्पा 3 वर जा.",
+    "tap": "“परीक्षक व्हा” दाबा",
+    "tapInfo": "लिंक उघडा आणि <b>परीक्षक व्हा</b> दाबा. परीक्षक झाल्याचा संदेश आला की झालं.",
+    "tester": "परीक्षक व्हा",
+    "invite": "Ente Vandi वापरून पाहण्याचं आमंत्रण. अपडेट लवकर मिळवायला सामील व्हा.",
+    "illustration": "नमुना",
+    "help": "अडचण आहे?",
+    "unavailable": "ॲप उपलब्ध नाही किंवा पान उघडत नाही?",
+    "switch": "टप्पा 1 मधलं Gmail तपासा. बदलायला वर उजवीकडे प्रोफाइल फोटो दाबा. नुकतेच सामील झाला असाल तर 5–10 मिनिटांनी पुन्हा प्रयत्न करा.",
+    "store": "Play Store वरून इंस्टॉल करा",
+    "installInfo": "लिंक Play Store उघडेल. <b>इंस्टॉल करा</b> दाबा. “in.aitechvartha.cardash (unreviewed)” किंवा “Ente Vandi” दोन्ही नावं बरोबर आहेत.",
+    "early": "AI Tech Vartha · लवकर प्रवेश",
+    "installBtn": "इंस्टॉल करा",
+    "joined": "तुम्ही या ॲपचे बीटा परीक्षक आहात.",
+    "missing": "“आयटम सापडला नाही” दिसलं तर घाबरू नका.",
+    "missingAlt": "Play Store वर आयटम सापडला नाही आणि पुन्हा प्रयत्न करण्याचं बटण",
+    "delay": "गटात सामील होऊन परीक्षक झाल्यावर Play Store अपडेट व्हायला <b>10–15 मिनिटं</b> लागू शकतात. तोपर्यंत असं दिसेल.",
+    "retry": "<b>10 मिनिटांनी</b> वर टप्पा 4 चं बटण पुन्हा दाबा.",
+    "account": "Play Store मध्ये वर उजवीकडे प्रोफाइल फोटो दाबा आणि टप्पा 1 आणि 3 मधलं <b>तेच Gmail</b> आहे का पाहा.",
+    "again": "अजून अडचण आहे? टप्पा 3 उघडून परीक्षक असल्याची खात्री करा आणि अजून 10 मिनिटं थांबा.",
+    "conflict": "ॲप इंस्टॉल झालं नाही की जुन्या आवृत्तीची अडचण आहे?",
+    "remove": "जुनं Ente Vandi APK काढून पुन्हा इंस्टॉल करा दाबा.",
+    "favor": "एक छोटी विनंती",
+    "keep": "ॲप <b>14 दिवस फोनवर ठेवा</b>. सर्वांसाठी उपलब्ध करण्याआधी Google ला 14 दिवसांची चाचणी हवी आहे. अडचण ॲपमधून <b>मदत आणि अभिप्राय</b> येथे कळवा.",
+    "footer": "Ente Vandi · गाडीची माहिती फक्त वाचणारं ॲप",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI ने गाडीची तपासणी",
+    "testBtn": "3 · परीक्षक व्हा",
+    "storeBtn": "4 · Play Store वरून इंस्टॉल करा"
+  },
+  "bn": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "ভাষা",
+    "icon": "Ente Vandi আইকন",
+    "privacy": "গোপনীয়তা",
+    "joinTitle": "Ente Vandi · Play Store পরীক্ষায় যোগ দিন",
+    "joinDescription": "Google Play-তে Ente Vandi-র সীমিত পরীক্ষায় যোগ দেওয়ার ছবি সহ নির্দেশনা।",
+    "heading": "Play Store-এ <span>Ente Vandi</span> পরীক্ষায় যোগ দিন",
+    "duration": "4 ধাপ · 2 মিনিট",
+    "before": "শুরুর আগে",
+    "gmail": "ফোনের Play Store-এর <b>একই Gmail অ্যাকাউন্ট</b> ব্যবহার করুন।",
+    "apk": "আগে Ente Vandi <b>APK</b> ইনস্টল করে থাকলে <b>আগে সরিয়ে দিন</b>। সেটার তথ্য মুছে যাবে।",
+    "android": "শুধু Android ফোন।",
+    "group": "পরীক্ষকদের গ্রুপে যোগ দিন",
+    "groupInfo": "নিচের বোতাম টিপে <b>গ্রুপে যোগ দিন</b> চাপুন। নিশ্চিত করতে বললে আবার চাপুন।",
+    "openGroup": "1 · গ্রুপ খুলুন",
+    "groups": "গ্রুপ",
+    "testers": "Ente Vandi পরীক্ষকরা",
+    "joinGroup": "গ্রুপে যোগ দিন",
+    "example": "স্ক্রিন এমন দেখাবে",
+    "permission": "“অনুমতি নেই” দেখানো স্বাভাবিক",
+    "private": "যোগ দেওয়ার পর এটা দেখতে পারেন। সদস্যদের ইমেল গোপন রাখতে গ্রুপটি ব্যক্তিগত।",
+    "permissionAlt": "এই পাতা দেখার অনুমতি নেই বার্তা",
+    "next": "✅ যোগ দিয়েছেন। সরাসরি ধাপ 3-এ যান।",
+    "tap": "“পরীক্ষক হন” চাপুন",
+    "tapInfo": "লিঙ্ক খুলে <b>পরীক্ষক হন</b> চাপুন। পরীক্ষক হয়েছেন দেখালে কাজ শেষ।",
+    "tester": "পরীক্ষক হন",
+    "invite": "Ente Vandi পরীক্ষার আমন্ত্রণ। আগে আপডেট পেতে যোগ দিন।",
+    "illustration": "নমুনা",
+    "help": "সমস্যা হচ্ছে?",
+    "unavailable": "অ্যাপ পাওয়া যাচ্ছে না বা পাতা খুলছে না?",
+    "switch": "ধাপ 1-এর Gmail দেখুন। বদলাতে উপরে ডানদিকে প্রোফাইল ছবি চাপুন। সদ্য যোগ দিলে 5–10 মিনিট পরে চেষ্টা করুন।",
+    "store": "Play Store থেকে ইনস্টল করুন",
+    "installInfo": "লিঙ্কে Play Store খুলবে। <b>ইনস্টল করুন</b> চাপুন। “in.aitechvartha.cardash (unreviewed)” বা “Ente Vandi” দুটোই ঠিক।",
+    "early": "AI Tech Vartha · আগাম সুযোগ",
+    "installBtn": "ইনস্টল করুন",
+    "joined": "আপনি এই অ্যাপের বিটা পরীক্ষক।",
+    "missing": "“আইটেম পাওয়া যায়নি” দেখলে চিন্তা নেই।",
+    "missingAlt": "Play Store-এ আইটেম পাওয়া যায়নি ও আবার চেষ্টার বোতাম",
+    "delay": "গ্রুপে যোগ দিয়ে পরীক্ষক হওয়ার পর Play Store আপডেট হতে <b>10–15 মিনিট</b> লাগতে পারে। ততক্ষণ এটা দেখাতে পারে।",
+    "retry": "<b>10 মিনিট</b> পরে উপরের ধাপ 4-এর বোতাম আবার চাপুন।",
+    "account": "Play Store-এ উপরে ডানদিকে প্রোফাইল ছবি চেপে ধাপ 1 ও 3-এর <b>একই Gmail</b> আছে কিনা দেখুন।",
+    "again": "এখনও সমস্যা? ধাপ 3 খুলে পরীক্ষক হয়েছেন দেখে আরও 10 মিনিট অপেক্ষা করুন।",
+    "conflict": "ইনস্টল হয়নি বা পুরনো অ্যাপের সমস্যা?",
+    "remove": "পুরনো Ente Vandi APK সরিয়ে আবার ইনস্টল করুন চাপুন।",
+    "favor": "ছোট্ট অনুরোধ",
+    "keep": "অ্যাপটা <b>14 দিন ফোনে রাখুন</b>। সবার জন্য ছাড়ার আগে Google 14 দিন পরীক্ষা চায়। সমস্যা হলে অ্যাপের <b>সহায়তা ও মতামত</b> দিয়ে জানান।",
+    "footer": "Ente Vandi · গাড়ির তথ্য শুধু পড়ার অ্যাপ",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI দিয়ে গাড়ি পরীক্ষা",
+    "testBtn": "3 · পরীক্ষক হন",
+    "storeBtn": "4 · Play Store থেকে ইনস্টল করুন"
+  },
+  "gu": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "ભાષા",
+    "icon": "Ente Vandi નું ચિહ્ન",
+    "privacy": "ગોપનીયતા",
+    "joinTitle": "Ente Vandi · Play Store ટેસ્ટમાં જોડાઓ",
+    "joinDescription": "Google Play પર Ente Vandi ના ખાનગી ટેસ્ટમાં જોડાવા ચિત્રો સાથે માર્ગદર્શન.",
+    "heading": "Play Store પર <span>Ente Vandi</span> ના ટેસ્ટમાં જોડાઓ",
+    "duration": "4 પગલાં · 2 મિનિટ",
+    "before": "શરૂ કરતાં પહેલાં",
+    "gmail": "ફોનના Play Store વાળું <b>એ જ Gmail ખાતું</b> વાપરો.",
+    "apk": "અગાઉ Ente Vandi <b>APK</b> ઇન્સ્ટૉલ કર્યું હોય તો <b>પહેલાં કાઢો</b>. તેનો ડેટા જતો રહેશે.",
+    "android": "ફક્ત Android ફોન.",
+    "group": "ટેસ્ટરના ગ્રૂપમાં જોડાઓ",
+    "groupInfo": "નીચેનું બટન દબાવી <b>ગ્રૂપમાં જોડાઓ</b> દબાવો. ખાતરી પૂછે તો ફરી દબાવો.",
+    "openGroup": "1 · ગ્રૂપ ખોલો",
+    "groups": "ગ્રૂપ",
+    "testers": "Ente Vandi ટેસ્ટર",
+    "joinGroup": "ગ્રૂપમાં જોડાઓ",
+    "example": "સ્ક્રીન આવી દેખાશે",
+    "permission": "“પરવાનગી નથી” દેખાય તો સામાન્ય છે",
+    "private": "જોડાયા પછી આ દેખાઈ શકે. સભ્યોના ઇમેઇલ છુપાવવા ગ્રૂપ ખાનગી છે.",
+    "permissionAlt": "જોવાની પરવાનગી નથી એવો સંદેશ",
+    "next": "✅ તમે જોડાઈ ગયા. સીધા પગલા 3 પર જાઓ.",
+    "tap": "“ટેસ્ટર બનો” દબાવો",
+    "tapInfo": "લિંક ખોલી <b>ટેસ્ટર બનો</b> દબાવો. ટેસ્ટર બન્યાનો સંદેશ આવે એટલે થઈ ગયું.",
+    "tester": "ટેસ્ટર બનો",
+    "invite": "Ente Vandi અજમાવવાનું આમંત્રણ છે. વહેલા અપડેટ માટે જોડાઓ.",
+    "illustration": "નમૂનો",
+    "help": "મુશ્કેલી છે?",
+    "unavailable": "ઍપ મળતી નથી કે પાનું ખૂલતું નથી?",
+    "switch": "પગલા 1નું Gmail તપાસો. બદલવા ઉપર જમણી બાજુ પ્રોફાઇલ ફોટો દબાવો. હમણાં જોડાયા હો તો 5–10 મિનિટ પછી ફરી પ્રયાસ કરો.",
+    "store": "Play Store પરથી ઇન્સ્ટૉલ કરો",
+    "installInfo": "લિંક Play Store ખોલશે. <b>ઇન્સ્ટૉલ કરો</b> દબાવો. “in.aitechvartha.cardash (unreviewed)” અને “Ente Vandi” બંને નામ સાચાં છે.",
+    "early": "AI Tech Vartha · વહેલો પ્રવેશ",
+    "installBtn": "ઇન્સ્ટૉલ કરો",
+    "joined": "તમે આ ઍપના બીટા ટેસ્ટર છો.",
+    "missing": "“આઇટમ ન મળી” દેખાય તો ચિંતા નહીં.",
+    "missingAlt": "Play Store પર આઇટમ ન મળી અને ફરી પ્રયાસનું બટન",
+    "delay": "ગ્રૂપમાં જોડાઈ ટેસ્ટર બન્યા પછી Play Store અપડેટ થવામાં <b>10–15 મિનિટ</b> લાગી શકે. ત્યાં સુધી આ દેખાશે.",
+    "retry": "<b>10 મિનિટ</b> પછી ઉપર પગલા 4નું બટન ફરી દબાવો.",
+    "account": "Play Store માં ઉપર જમણી બાજુ પ્રોફાઇલ ફોટો દબાવી પગલાં 1 અને 3નું <b>એ જ Gmail</b> છે કે નહીં જુઓ.",
+    "again": "હજુ મુશ્કેલી છે? પગલું 3 ખોલી ટેસ્ટર છો એ તપાસો અને બીજી 10 મિનિટ રાહ જુઓ.",
+    "conflict": "ઇન્સ્ટૉલ ન થયું કે જૂની ઍપ નડે છે?",
+    "remove": "જૂનું Ente Vandi APK કાઢીને ફરી ઇન્સ્ટૉલ કરો દબાવો.",
+    "favor": "નાની વિનંતી",
+    "keep": "ઍપ <b>14 દિવસ ફોનમાં રાખજો</b>. બધા માટે બહાર પાડતાં પહેલાં Google ને 14 દિવસનું પરીક્ષણ જોઈએ છે. સમસ્યા ઍપમાં <b>મદદ અને પ્રતિસાદ</b> દ્વારા જણાવો.",
+    "footer": "Ente Vandi · કારની માહિતી માત્ર વાંચતી ઍપ",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · AI વડે કારની તપાસ",
+    "testBtn": "3 · ટેસ્ટર બનો",
+    "storeBtn": "4 · Play Store પરથી ઇન્સ્ટૉલ કરો"
+  },
+  "es": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "Idioma",
+    "icon": "Icono de Ente Vandi",
+    "privacy": "Privacidad",
+    "joinTitle": "Ente Vandi · Únete a la prueba de Play Store",
+    "joinDescription": "Guía con imágenes para unirte a la prueba cerrada de Ente Vandi en Google Play.",
+    "heading": "Únete a la prueba de <span>Ente Vandi</span> en Play Store",
+    "duration": "4 pasos · 2 minutos",
+    "before": "Antes de empezar",
+    "gmail": "Usa la <b>misma cuenta de Gmail</b> que en Play Store en tu móvil.",
+    "apk": "Si ya instalaste el <b>APK</b> de Ente Vandi, <b>desinstálalo primero</b>. Perderás sus datos.",
+    "android": "Solo móviles Android.",
+    "group": "Únete al grupo de pruebas",
+    "groupInfo": "Pulsa el botón de abajo y luego <b>Unirme al grupo</b>. Si te pide confirmación, vuelve a pulsarlo.",
+    "openGroup": "1 · Abrir el grupo",
+    "groups": "Grupos",
+    "testers": "Grupo de pruebas de Ente Vandi",
+    "joinGroup": "Unirme al grupo",
+    "example": "Verás algo parecido a esto",
+    "permission": "Es normal ver «Sin permiso»",
+    "private": "Puede aparecer después de unirte. El grupo es privado para proteger las direcciones de correo de sus miembros.",
+    "permissionAlt": "Página que indica que no tienes permiso para ver el contenido",
+    "next": "✅ Ya estás dentro. Ve al paso 3.",
+    "tap": "Pulsa «Ser tester»",
+    "tapInfo": "Abre el enlace y pulsa <b>Ser tester</b>. Si te dice que ya eres tester, ha funcionado.",
+    "tester": "Ser tester",
+    "invite": "Te invitamos a probar Ente Vandi. Únete para recibir novedades antes.",
+    "illustration": "Ejemplo",
+    "help": "¿Tienes problemas?",
+    "unavailable": "¿La app no está disponible o no se abre la página?",
+    "switch": "Comprueba que usas el Gmail del paso 1. Pulsa la foto de perfil arriba a la derecha para cambiar. Si acabas de unirte, espera 5–10 minutos y vuelve a intentarlo.",
+    "store": "Instala desde Play Store",
+    "installInfo": "El enlace abre Play Store. Pulsa <b>Instalar</b>. Tanto «in.aitechvartha.cardash (unreviewed)» como «Ente Vandi» son nombres correctos.",
+    "early": "AI Tech Vartha · Acceso anticipado",
+    "installBtn": "Instalar",
+    "joined": "Eres tester de la beta de esta app.",
+    "missing": "¿Ves «Elemento no encontrado»? No te preocupes.",
+    "missingAlt": "Play Store con el aviso de elemento no encontrado y el botón de reintento",
+    "delay": "Tras unirte al grupo y hacerte tester, Play Store puede tardar <b>10–15 minutos</b> en actualizarse. Mientras tanto, puede aparecer esta página.",
+    "retry": "Espera <b>10 minutos</b> y vuelve a pulsar el botón del paso 4.",
+    "account": "En Play Store, pulsa la foto de perfil arriba a la derecha y comprueba que usas el <b>mismo Gmail</b> de los pasos 1 y 3.",
+    "again": "¿Sigue igual? Abre el paso 3, comprueba que eres tester y espera otros 10 minutos.",
+    "conflict": "¿No se instaló la app o hay un conflicto?",
+    "remove": "Desinstala el APK antiguo de Ente Vandi y pulsa Instalar otra vez.",
+    "favor": "Un pequeño favor",
+    "keep": "<b>Mantén la app instalada durante 14 días</b>. Google pide 14 días de pruebas antes de publicarla para todos. Avísanos de cualquier fallo en <b>Ayuda y comentarios</b> de la app.",
+    "footer": "Ente Vandi · App de solo lectura para revisar el coche",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · Estado del coche con AI",
+    "testBtn": "3 · Ser tester",
+    "storeBtn": "4 · Instala desde Play Store"
+  },
+  "pt": {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "en": "English",
+    "ml": "മലയാളം",
+    "hi": "हिन्दी",
+    "ta": "தமிழ்",
+    "te": "తెలుగు",
+    "kn": "ಕನ್ನಡ",
+    "mr": "मराठी",
+    "bn": "বাংলা",
+    "gu": "ગુજરાતી",
+    "es": "Español",
+    "pt": "Português (Brasil)",
+    "language": "Idioma",
+    "icon": "Ícone do Ente Vandi",
+    "privacy": "Privacidade",
+    "joinTitle": "Ente Vandi · Participe do teste na Play Store",
+    "joinDescription": "Guia com imagens para participar do teste fechado do Ente Vandi no Google Play.",
+    "heading": "Participe do teste do <span>Ente Vandi</span> na Play Store",
+    "duration": "4 etapas · 2 minutos",
+    "before": "Antes de começar",
+    "gmail": "Use a <b>mesma conta do Gmail</b> da Play Store do celular.",
+    "apk": "Se já instalou o <b>APK</b> do Ente Vandi, <b>desinstale primeiro</b>. Os dados dele serão apagados.",
+    "android": "Só celulares Android.",
+    "group": "Entre no grupo de testes",
+    "groupInfo": "Toque no botão abaixo e depois em <b>Participar do grupo</b>. Se pedir confirmação, toque de novo.",
+    "openGroup": "1 · Abrir o grupo",
+    "groups": "Grupos",
+    "testers": "Testadores do Ente Vandi",
+    "joinGroup": "Participar do grupo",
+    "example": "Você verá algo parecido com isto",
+    "permission": "É normal ver “Sem permissão”",
+    "private": "Isso pode aparecer depois que você entrar. O grupo é privado para proteger os e-mails dos membros.",
+    "permissionAlt": "Página informando que você não tem permissão para ver o conteúdo",
+    "next": "✅ Você já entrou. Vá direto para a etapa 3.",
+    "tap": "Toque em “Ser testador”",
+    "tapInfo": "Abra o link e toque em <b>Ser testador</b>. Se aparecer que você é testador, deu certo.",
+    "tester": "Ser testador",
+    "invite": "Você recebeu um convite para testar o Ente Vandi. Participe para receber atualizações antes.",
+    "illustration": "Exemplo",
+    "help": "Alguma dificuldade?",
+    "unavailable": "App indisponível ou página não abre?",
+    "switch": "Confira se está usando o Gmail da etapa 1. Para trocar, toque na foto do perfil no canto superior direito. Se acabou de entrar, espere 5–10 minutos e tente de novo.",
+    "store": "Instale pela Play Store",
+    "installInfo": "O link abre a Play Store. Toque em <b>Instalar</b>. Tanto “in.aitechvartha.cardash (unreviewed)” quanto “Ente Vandi” estão certos.",
+    "early": "AI Tech Vartha · Acesso antecipado",
+    "installBtn": "Instalar",
+    "joined": "Você é testador beta deste app.",
+    "missing": "Apareceu “Item não encontrado”? Não se preocupe.",
+    "missingAlt": "Play Store com aviso de item não encontrado e botão para tentar de novo",
+    "delay": "Depois de entrar no grupo e virar testador, a Play Store pode levar <b>10–15 minutos</b> para atualizar. Até lá, esta página pode aparecer.",
+    "retry": "Espere <b>10 minutos</b> e toque de novo no botão da etapa 4 acima.",
+    "account": "Na Play Store, toque na foto do perfil no canto superior direito e confira se é o <b>mesmo Gmail</b> das etapas 1 e 3.",
+    "again": "Continua assim? Abra a etapa 3, confirme que é testador e espere mais 10 minutos.",
+    "conflict": "O app não foi instalado ou há conflito?",
+    "remove": "Desinstale o APK antigo do Ente Vandi e toque em Instalar novamente.",
+    "favor": "Um pequeno pedido",
+    "keep": "<b>Deixe o app instalado por 14 dias</b>. O Google pede 14 dias de teste antes de liberar para todos. Avise sobre problemas em <b>Ajuda e feedback</b> no app.",
+    "footer": "Ente Vandi · App de saúde do carro que só lê dados",
+    "four": "4",
+    "tick": "✓",
+    "groupsUrl": "groups.google.com",
+    "testUrl": "play.google.com/apps/testing",
+    "play": "Google Play",
+    "playStore": "Play Store",
+    "brand": "Ente Vandi",
+    "appName": "Ente Vandi · Saúde do carro com AI",
+    "testBtn": "3 · Ser testador",
+    "storeBtn": "4 · Instale pela Play Store"
+  }
+};
+
+const picker = document.getElementById('language');
+const page = new URL(location.href);
+const supported = code => Object.prototype.hasOwnProperty.call(messages, code);
+let saved;
+try { saved = localStorage.getItem('ev.lang'); } catch {}
+const preferred = (navigator.languages || [navigator.language || 'en'])
+  .map(tag => tag.toLowerCase().split('-')[0]).find(supported);
+let lang = [page.searchParams.get('lang'), saved, preferred, 'en'].find(supported);
+
+function render(code) {
+  lang = code;
+  document.documentElement.lang = code;
+  picker.value = code;
+  const words = messages[code];
+  for (const node of document.querySelectorAll('[data-i18n]')) {
+    const value = words[node.dataset.i18n];
+    if (node.tagName === 'IMG') node.alt = value;
+    else if (node.tagName === 'META') node.content = value;
+    else if (node === picker) node.setAttribute('aria-label', value);
+    else if (value.includes('<')) node.innerHTML = value; // Only bundled, trusted markup
+    else node.textContent = value;
+  }
+  page.searchParams.set('lang', code);
+  for (const link of document.querySelectorAll('a[data-local]')) {
+    const target = new URL(link.href);
+    target.searchParams.set('lang', code);
+    link.href = target.href;
+  }
+  
+}
+picker.addEventListener('change', () => {
+  render(picker.value);
+  try { localStorage.setItem('ev.lang', lang); } catch {}
+  try { history.replaceState(history.state, '', page.href); } catch {}
+});
+render(lang);
+</script>
 <!-- Cloudflare Web Analytics (anonymous page-view count only) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db277b74e1fa44b182773f4f4db353a1"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
