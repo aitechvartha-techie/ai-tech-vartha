@@ -11,6 +11,7 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-botto
 p{margin:0 0 10px;max-width:68ch}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1180px;margin:auto}
+.paid{border:2px solid #e8a317;background:light-dark(#fff8e6,#2a2410);border-radius:12px;padding:12px 14px;margin:14px 0;max-width:68ch;font-size:15px}.paid b{color:light-dark(#8a5a00,#ffc94d)}.paid a{color:var(--co)}.paid span{display:block;margin-top:6px;font-family:'Noto Sans Malayalam',Inter,sans-serif;color:var(--mut)}
 .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vtabs{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}.vtabs span{color:var(--mut);font-size:14px}.vtabs button{font:600 14px Inter,'Noto Sans Malayalam',system-ui,sans-serif;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.vtabs button.on{background:var(--co);border-color:var(--co);color:#fff}
 .vnote{color:var(--mut);font-size:14px;margin-top:10px}
@@ -52,6 +53,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
  <div>
   <h1>Old phone slow? Let Claude check it.</h1>
   <p class="lead">Plug the phone into a computer and Claude reads what is really slowing it: full RAM, background apps you never opened, hidden junk. Then it turns off what you approve. Nothing is deleted.</p>
+  <div class="paid" role="note"><b>⚠ Needs a paid Claude plan.</b> The Claude steps use Claude Code, which comes only with a paid Claude plan. It is not in the free plan. No paid plan? The <a href="#phone">phone-only steps</a> are free.<span lang="ml">ഇതിന് Claude Code വേണം. അത് paid Claude plan-ൽ മാത്രമേ ഉള്ളൂ, free plan-ൽ കിട്ടില്ല.</span></div>
   <div class="jump"><a href="#claude">Do it with Claude</a><a href="#phone">Phone only, no computer</a></div>
  </div>
  <svg viewBox="0 0 560 400" role="img" aria-label="A phone connected by a USB cable to a laptop showing Claude's check list">
@@ -103,6 +105,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <section class="band pale" id="claude"><div class="in two">
  <div>
   <h2>Do it with Claude</h2>
+  <div class="paid" role="note"><b>⚠ Paid Claude plan needed.</b> Claude Code is not in the free plan.</div>
   <p><b>You need:</b> an Android phone, a USB cable that carries data (not only charging), a computer, and Claude Code (part of a paid Claude plan).</p>
   <ol class="steps" id="stepsA"></ol>
  </div>
