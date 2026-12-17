@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow phone check</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e9ecf7);--mut:light-dark(#4d5466,#a2a9bf);--co:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d9def0,#252c49);--ok:#0b8f5a;--bad:#e2452b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-bottom:18px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.strip{background:var(--co);color:#fff;padding:12px max(5vw,16px);font:600 15px 'Space Grotesk',sans-serif}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--mut);margin-top:14px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--co);color:var(--co)}
+.jump a:first-child{background:var(--co);color:#fff}
+svg{width:100%;height:auto;display:block}
+.pale{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cell b.k{display:block;font:700 13px 'Space Grotesk';color:var(--co);margin-bottom:6px}
+.bars{display:grid;gap:16px}
+.bar .l{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:6px;flex-wrap:wrap}
+.bar .l span{color:var(--mut);font-weight:400}
+.track{display:grid;gap:4px}.track i{display:block;height:14px;border-radius:4px;background:var(--line)}.track i+i{background:var(--co)}
+.small{font-size:14px;color:var(--mut)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font:700 18px 'Space Grotesk'}
+.path{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,48px)}
+.prompt{position:relative;background:#0b0d14;color:#e9ecf7;border-radius:12px;padding:62px 18px 18px;margin-top:8px}
+.prompt pre{margin:0;white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,monospace}
+#copy{position:absolute;top:10px;right:10px;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--co);color:#fff;font:600 15px Inter;cursor:pointer}
+#copy:focus-visible,.jump a:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:8px}
+.never{border-left:4px solid var(--bad);padding:4px 0 4px 14px;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<div class="strip"><a href="../" style="color:#fff;text-decoration:none">‹ AI Tech Vartha</a> · Phone help</div>
+
+<header class="band"><div class="in hero">
+ <div>
+  <h1>Old phone slow? Let Claude check it.</h1>
+  <p class="lead">Plug the phone into a computer and Claude reads what is really slowing it: full RAM, background apps you never opened, hidden junk. Then it turns off what you approve. Nothing is deleted.</p>
+  <div class="jump"><a href="#claude">Do it with Claude</a><a href="#phone">Phone only, no computer</a></div>
+ </div>
+ <svg viewBox="0 0 560 400" role="img" aria-label="A phone connected by a USB cable to a laptop showing Claude's check list">
+  <ellipse cx="300" cy="372" rx="250" ry="14" fill="var(--line)"/>
+  <path d="M150 300 C150 360 250 350 300 330" fill="none" stroke="#7a8199" stroke-width="6" stroke-linecap="round"/>
+  <rect x="190" y="70" width="350" height="230" rx="14" fill="#1b2033"/>
+  <rect x="204" y="84" width="322" height="202" rx="6" fill="#f6f8ff"/>
+  <rect x="204" y="84" width="322" height="30" rx="6" fill="#1240e0"/>
+  <text x="218" y="104" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" fill="#fff">Claude · phone check</text>
+  <g font-family="Inter,sans-serif" font-size="13" fill="#0b0d14">
+   <circle cx="226" cy="135" r="7" fill="#e2452b"/><text x="242" y="140">RAM almost full</text><text x="510" y="140" text-anchor="end" fill="#e2452b" font-weight="600">⚠</text>
+   <circle cx="226" cy="165" r="7" fill="#e2452b"/><text x="242" y="170">45 company apps in background</text>
+   <circle cx="226" cy="195" r="7" fill="#e2452b"/><text x="242" y="200">2.8 GB hidden junk</text>
+   <circle cx="226" cy="225" r="7" fill="#e8a317"/><text x="242" y="230">No security update in 4 years</text>
+   <circle cx="226" cy="255" r="7" fill="#0b8f5a"/><text x="242" y="260">Change nothing until you say OK</text>
+  </g>
+  <path d="M170 300 h390 l-24 22 h-342 z" fill="#2a3150"/>
+  <rect x="46" y="120" width="120" height="226" rx="18" fill="#1b2033"/>
+  <rect x="54" y="138" width="104" height="186" rx="8" fill="#dfe5fb"/>
+  <rect x="68" y="160" width="76" height="10" rx="5" fill="#b9c3ea"/>
+  <rect x="68" y="182" width="56" height="10" rx="5" fill="#b9c3ea"/>
+  <circle cx="106" cy="250" r="26" fill="none" stroke="#1240e0" stroke-width="7" stroke-dasharray="120 60"/>
+  <text x="106" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4d5466">Loading…</text>
+  <rect x="92" y="128" width="28" height="4" rx="2" fill="#3a4266"/>
+ </svg>
+</div></header>
+
+<section class="band pale"><div class="in">
+ <h2>What Claude can check</h2>
+ <div class="grid" id="checks"></div>
+</div></section>
+
+<section class="band"><div class="in two">
+ <div>
+  <h2>Our test: a bit smoother, not new</h2>
+  <p>One old 3 GB phone, measured before and after with the same test. Real numbers from that one phone; yours will differ.</p>
+  <p class="small">Grey = before, blue = after. Longer is better.</p>
+ </div>
+ <div class="bars" id="bars"></div>
+</div></section>
+
+<section class="band pale" id="claude"><div class="in two">
+ <div>
+  <h2>Do it with Claude</h2>
+  <p><b>You need:</b> an Android phone, a USB cable that carries data (not only charging), a computer, and Claude Code (part of a paid Claude plan).</p>
+  <ol class="steps" id="stepsA"></ol>
+ </div>
+ <div>
+  <h3>The message to give Claude</h3>
+  <p class="small">Copy it as it is. It makes Claude check first and ask before changing anything.</p>
+  <div class="prompt"><button id="copy" type="button">Copy</button><pre id="msg">My old Android phone is connected by USB (adb). It is slow.
+1. First only CHECK, change nothing: RAM use, storage, background apps (especially the phone company's own apps), apps that drain the battery, apps that can read SMS or control the phone (accessibility, device admin), and the security update date.
+2. Show me a simple list: what is slowing the phone and what you suggest.
+3. Measure how fast a few apps open, so we can compare later.
+4. Change nothing until I say OK. Only reversible changes: turn apps off, never uninstall or delete my data. Never touch calls, SMS, keyboard, home screen, Play services or security apps. Keep a list of every change with how to undo it.
+5. After the changes, measure again and tell me honestly how much it improved.</pre></div>
+  <p class="never"><b>Undo anytime:</b> Settings → Apps → show disabled apps → the app → Enable. Or ask Claude to turn it back on.</p>
+ </div>
+</div></section>
+
+<section class="band" id="phone"><div class="in two">
+ <div>
+  <h2>Phone only, no computer</h2>
+  <p>You can do part of it yourself. Many of the phone company's own apps are locked (the Disable button is grey), so this reaches fewer apps than Claude can.</p>
+ </div>
+ <ol class="steps" id="stepsB"></ol>
+</div></section>
+
+<section class="band pale"><div class="in two">
+ <div><h2>Before you start</h2></div>
+ <ul class="notes">
+  <li>It helps an old phone feel smoother. It can't add RAM or make old storage fast.</li>
+  <li>A restart alone hardly helps: background apps fill the RAM again within minutes.</li>
+  <li>Turned-off apps are not deleted. You can turn them back on anytime.</li>
+  <li>No security update for years? Don't use that phone for banking.</li>
+  <li>Turn USB debugging off when you're done.</li>
+ </ul>
+</div></section>
+
+<footer class="band"><div class="in">AI Tech Vartha · Follow for more AI and phone tips.</div></footer>
+
+<script>{
+const checks=[
+ ['RAM','How full it is, and which apps take the most.'],
+ ['Background apps','The phone company\'s own apps that run even if you never open them.'],
+ ['Storage','Size of every app, its cache, and hidden junk.'],
+ ['Battery','Which apps drain it and keep the phone awake.'],
+ ['SMS and control access','Apps that can read your SMS or control the screen.'],
+ ['Security update','How old the phone\'s last security update is.'],
+ ['Speed','How long apps take to open, before and after.']];
+document.getElementById('checks').innerHTML=checks.map(([k,t])=>`<div class="cell"><b class="k">${k}</b>${t}</div>`).join('');
+
+const bars=[
+ ['Free storage','3.9 → 7.2 GB',3.9,7.2,8],
+ ['Free RAM','1.07 → 1.39 GB',1.07,1.39,1.6],
+ ['Background company apps (fewer is better)','45 → 35',35,45,50,true],
+ ['Camera opens (faster is better)','1.30 → 0.79 s',0.79,1.30,1.4,true]];
+document.getElementById('bars').innerHTML=bars.map(([n,v,a,b,m,inv])=>{
+ const before=inv?b:a, after=inv?a:b;
+ const w=x=>inv?(m-x)/m*100:x/m*100;
+ return `<div class="bar"><div class="l">${n}<span>${v}</span></div><div class="track"><i style="width:${w(before)}%"></i><i style="width:${w(after)}%"></i></div></div>`}).join('');
+
+const A=[
+ ['Turn on Developer options','Settings → About phone → tap <span class="path">Build number</span> 7 times.'],
+ ['Turn on USB debugging','Developer options → <span class="path">USB debugging</span> ON. If you also see <span class="path">USB debugging (Security settings)</span>, turn it on too.'],
+ ['Set up the computer','Install Claude Code. Ask it to install Google\'s Android platform tools (adb).'],
+ ['Plug in and allow','Unlock the phone. When it asks "Allow USB debugging?", tap <span class="path">Allow</span>.'],
+ ['Give Claude the message','Paste the message on this page. Read its list and say OK only to what you understand.'],
+ ['Switch it off after','Developer options → <span class="path">USB debugging</span> OFF.']];
+const B=[
+ ['Turn off unused apps','Settings → Apps → open an app you never use → <span class="path">Disable</span> or <span class="path">Uninstall</span>, if the button works.'],
+ ['Faster animations','Developer options → Window, Transition and Animator scale → <span class="path">0.5x</span>.'],
+ ['Free up storage','Settings → Storage. Keep at least a fifth of it free.'],
+ ['Stop battery-eating apps','Settings → Battery → app usage → restrict background for apps you rarely use.'],
+ ['Check SMS and control access','Settings → Permissions → SMS, and Accessibility. Remove apps you don\'t recognise.']];
+const li=s=>s.map(([h,t])=>`<li><div><h3>${h}</h3><p>${t}</p></div></li>`).join('');
+document.getElementById('stepsA').innerHTML=li(A);
+document.getElementById('stepsB').innerHTML=li(B);
+
+const btn=document.getElementById('copy');
+btn.onclick=()=>navigator.clipboard.writeText(document.getElementById('msg').textContent).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500)});
+}</script>
+<!-- Cloudflare Web Analytics (anonymous page-view count only) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db277b74e1fa44b182773f4f4db353a1"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
