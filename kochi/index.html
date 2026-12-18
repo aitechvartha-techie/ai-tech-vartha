@@ -855,8 +855,8 @@ function setDiff(i) {
 try { const box = $('diffs'); DIFFS.forEach((D, i) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = D.name; bt.addEventListener('click', () => setDiff(i)); box.appendChild(bt); }); } catch (e) {}
 // graphics: Auto keeps the light phone settings and lowers them if frames drop; Low, Medium and High are fixed
 const GFX = ['Auto', 'Low', 'Medium', 'High'];
-let gfx = 0;
-try { const g = localStorage.getItem('kochiGfx'); if (g !== null && GFX[+g]) gfx = +g; } catch (e) {}
+let gfx = 3; // High by default (user 2026-12-18)
+try { const g = localStorage.getItem('kochiGfx2'); if (g !== null && GFX[+g]) gfx = +g; } catch (e) {}
 function setGfx(i) {
   gfx = i; const dpr = window.devicePixelRatio || 1;
   const ms = i === 3 || (i === 0 && !mobile);
@@ -872,7 +872,7 @@ function setGfx(i) {
   }
   perfDone = i !== 0; perfT = perfN = perfSlow = 0;
   resize();
-  try { localStorage.setItem('kochiGfx', String(i)); } catch (e) {}
+  try { localStorage.setItem('kochiGfx2', String(i)); } catch (e) {}
   const bs = document.querySelectorAll ? document.querySelectorAll('#gfxs button') : [];
   for (let k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
 }
@@ -2736,6 +2736,11 @@ if (TEST) {
 </script>
 <!-- leaderboard add-on: inserted before </body> by patch_game.py -->
 <style>
+#startBar{position:sticky;bottom:calc(-1 * max(22px,env(safe-area-inset-bottom)));z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px -18px 0;padding:14px 18px max(22px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(9,12,28,.98) 70%,rgba(9,12,28,0))}
+#startBar .lbBtn{margin:0!important}
+#startBar{flex-wrap:nowrap;padding-top:22px;background:linear-gradient(0deg,rgba(9,12,28,.97) 82%,rgba(9,12,28,0))}
+#startBar .go{flex:1 1 0;min-width:0;padding:0 10px;font-size:clamp(16px,4.6vw,22px);white-space:nowrap}
+#startBar #btnStart{flex:1.6 1 0}
 /* start/end cards taller than the screen: keep the top reachable (flex-end hid it) */
 .screen{align-items:flex-start!important;padding-top:max(62px,calc(env(safe-area-inset-top) + 52px))!important}
 .screen>.card{margin-top:auto}
@@ -2851,7 +2856,8 @@ $('lbClose').onclick = () => { $('lbOv').hidden = true; };
 $('lbOv').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') $('lbOv').hidden = true; });
 $('lbOpen').onclick = openBoard; lose.onclick = openBoard;
 const startBtn = document.createElement('button'); startBtn.className = 'go alt lbBtn'; startBtn.textContent = 'Leaderboard'; startBtn.style.marginLeft = '10px';
-$('btnStart').after(startBtn); startBtn.onclick = openBoard;
+const bar = document.createElement('div'); bar.id = 'startBar'; $('btnStart').before(bar); bar.append($('btnStart'), startBtn); startBtn.onclick = openBoard;
+startBtn.style.marginLeft = '0';
 
 // ---------- share card ----------
 async function card() {
