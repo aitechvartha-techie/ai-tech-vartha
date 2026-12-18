@@ -2736,6 +2736,12 @@ if (TEST) {
 </script>
 <!-- leaderboard add-on: inserted before </body> by patch_game.py -->
 <style>
+/* start/end cards taller than the screen: keep the top reachable (flex-end hid it) */
+.screen{align-items:flex-start!important;padding-top:max(62px,calc(env(safe-area-inset-top) + 52px))!important}
+.screen>.card{margin-top:auto}
+#fsBtn{position:fixed;z-index:55;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));height:42px;padding:0 14px;border:0;border-radius:10px;background:rgba(20,26,56,.85);color:#fff;font:700 15px Barlow,sans-serif;display:flex;align-items:center;gap:6px}
+#fsBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+#fsBtn[hidden]{display:none}
 #lbBox{margin:0 0 18px;padding:14px;border-radius:14px;background:rgba(255,255,255,.07)}
 #lbBox h3{margin:0 0 8px;font:400 18px "Russo One",sans-serif}
 #lbBox .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -2888,6 +2894,25 @@ $('lbShare').onclick = async () => {
     try { await navigator.clipboard.writeText(text + ' ' + GAME_URL); m.textContent = 'Score card saved, and the link is copied.'; } catch (e) { m.textContent = 'Score card saved.'; }
   } catch (e) { if (e && e.name !== 'AbortError') m.textContent = 'Couldn\'t share here. Try on your phone.'; }
 };
+
+// ---------- full screen ----------
+{
+  const de = document.documentElement;
+  const can = de.requestFullscreen || de.webkitRequestFullscreen;
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const b = document.createElement('button'); b.id = 'fsBtn'; b.type = 'button';
+  const icon = on => on ? '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const upd = () => { const on = !!fsEl(); b.innerHTML = icon(on) + (on ? 'Exit full screen' : 'Full screen'); b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); };
+  // show it only on the start/end screens (it would sit over the game controls while driving)
+  const vis = () => { b.hidden = !can || ($('start').hidden && $('end').hidden); };
+  b.onclick = e => { e.stopPropagation();
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } };
+  document.addEventListener('fullscreenchange', upd); document.addEventListener('webkitfullscreenchange', upd);
+  new MutationObserver(vis).observe($('start'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(vis).observe($('end'), { attributes: true, attributeFilter: ['hidden'] });
+  document.body.appendChild(b); upd(); vis();
+}
 }
 </script>
 <!-- Cloudflare Web Analytics (anonymous page-view count only) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db277b74e1fa44b182773f4f4db353a1"}'></script><!-- End Cloudflare Web Analytics -->
