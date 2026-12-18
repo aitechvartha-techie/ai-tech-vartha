@@ -1790,6 +1790,7 @@ function reset() {
 function startGame() {
   SFX.musGo('chase');
   SFX.init(); SFX.play('click');
+  window.kochiStart && window.kochiStart(diff);
   reset();
   $('start').hidden = true; $('end').hidden = true; $('paused').hidden = true;
   hudOn(false); cine(true); $('skip').textContent = 'Skip intro'; $('skip').hidden = false;
@@ -1975,6 +1976,7 @@ function goLive() { // the takedown is done: keep driving, the win is saved, dri
   const left = Math.max(0, LIFTOFF - stats.crashZ); let rec = false;
   if (!best || stats.t < best) { best = stats.t; rec = true; try { localStorage.setItem(bestKey(), String(best)); } catch (x) {} }
   const won = { t: stats.t, left, rec, side: crash.side, diff: DIFFS[diff].name, hits: stats.hits, d: diff };
+  window.kochiEnd && window.kochiEnd({ t: stats.t, left, hits: stats.hits, diff });
   const v = car.v;
   SFX.musWin = true; SFX.musGo('hero'); SFX.play('finish');
   caption(null); hero = null; state = 'end';
@@ -2753,6 +2755,7 @@ if (TEST) {
 #lbBox input{flex:1 1 180px;min-width:0;font:600 17px Barlow,sans-serif;padding:0 14px;height:48px;border-radius:12px;border:2px solid #2b3a6b;background:#0e1430;color:#fff}
 #lbBox input:focus{outline:none;border-color:var(--or,#ff6a1a)}
 #lbBox .sm{height:48px;font-size:17px;padding:0 18px}
+#lbPriv{margin:8px 0 0;font-size:12px;color:#9a96ab}
 #lbBox p{margin:8px 0 0;font-size:14px;color:var(--soft,#c9c3d6)}
 #lbOv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,22,.8);padding:16px}
 #lbOv[hidden]{display:none}
@@ -2787,6 +2790,28 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 let res = null, lbDiff = 1;
+// ---------- anonymous page stats (no names, no IP; one random id per visit) ----------
+const T = (() => {
+  const sid = Math.random().toString(36).slice(2, 14) + Date.now().toString(36);
+  const send = (ev, d, ms) => { try { const body = JSON.stringify({ page: 'kochi', sid, ev, ms, d }); if (!(navigator.sendBeacon && navigator.sendBeacon(API + '/t', body))) fetch(API + '/t', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch (e) {} };
+  const ua = navigator.userAgent;
+  const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'phone' : 'computer';
+  let ref = 'direct'; try { if (document.referrer) ref = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+  if (/Instagram/i.test(ua)) ref = 'instagram app'; else if (/FBAN|FBAV/i.test(ua)) ref = 'facebook app';
+  const ret = !!ls.get('kochiSeen'); ls.set('kochiSeen', '1');
+  send('open', { dev, ref, ret, lang: (navigator.language || '').slice(0, 5) });
+  // active time: counted only while the tab is in front
+  let act = 0, since = document.hidden ? 0 : Date.now();
+  const now = () => act + (since ? Date.now() - since : 0);
+  const flush = () => send('time', null, now());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (since) { act += Date.now() - since; since = 0; } flush(); } else since = Date.now(); });
+  addEventListener('pagehide', flush);
+  setInterval(() => { if (!document.hidden) flush(); }, 15000);
+  return send;
+})();
+let runOpen = false; // one win/lose per started game (free drive and 'Drift again' end screens are not new games)
+window.kochiStart = d => { runOpen = true; T('start', { diff: DN[d] }); };
+
 
 // typing a name must not drive the car
 const shield = el => ['keydown', 'keyup'].forEach(ev => el.addEventListener(ev, e => e.stopPropagation()));
@@ -2805,6 +2830,7 @@ shield($('lbName'));
 $('lbName').value = ls.get('kochiName');
 
 window.kochiEnd = r => {
+  if (runOpen) { runOpen = false; if (r) T('win', { t: Math.round(r.t * 10) / 10, diff: DN[r.diff] }); else T('lose'); }
   res = r;
   box.hidden = !r; lose.hidden = !!r;
   if (r) {
@@ -2824,7 +2850,7 @@ $('lbSend').onclick = async () => {
     const r = await fetch(API + '/score', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ game: 'kochi', name, t: res.t, diff: res.diff, left: res.left, hits: res.hits }) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok) { $('lbSend').textContent = 'Sent'; m.textContent = `Sent! ${name} will show on the ${DN[res.diff]} board after a quick check.`; }
+    if (r.ok) { T('submit'); $('lbSend').textContent = 'Sent'; m.textContent = `Sent! ${name} will show on the ${DN[res.diff]} board after a quick check.`; }
     else {
       $('lbSend').disabled = false;
       m.textContent = j.error === 'name' ? 'Use only letters, numbers and spaces (2 to 18), no links or phone numbers.'
@@ -2847,6 +2873,7 @@ async function showBoard(d) {
   } catch (e) { L.innerHTML = '<li><span></span><span>Couldn\'t load. Check your connection.</span></li>'; }
 }
 function openBoard() {
+  T('board');
   $('lbOv').hidden = false;
   showBoard(res ? res.diff : (window.kochiDiff ? window.kochiDiff() : 1));
   $('lbClose').focus({ preventScroll: true });
@@ -2856,7 +2883,9 @@ $('lbClose').onclick = () => { $('lbOv').hidden = true; };
 $('lbOv').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') $('lbOv').hidden = true; });
 $('lbOpen').onclick = openBoard; lose.onclick = openBoard;
 const startBtn = document.createElement('button'); startBtn.className = 'go alt lbBtn'; startBtn.textContent = 'Leaderboard'; startBtn.style.marginLeft = '10px';
-const bar = document.createElement('div'); bar.id = 'startBar'; $('btnStart').before(bar); bar.append($('btnStart'), startBtn); startBtn.onclick = openBoard;
+const bar = document.createElement('div'); bar.id = 'startBar'; $('btnStart').before(bar); bar.append($('btnStart'), startBtn);
+const priv = document.createElement('p'); priv.id = 'lbPriv'; priv.textContent = 'We count anonymous play stats (visits, time, plays). No names or IP addresses.'; bar.after(priv);
+$('btnFree').addEventListener('click', () => T('free')); startBtn.onclick = openBoard;
 startBtn.style.marginLeft = '0';
 
 // ---------- share card ----------
@@ -2891,6 +2920,7 @@ async function card() {
 }
 $('lbShare').onclick = async () => {
   if (!res) return;
+  T('share');
   const m = $('lbMsg'), text = `I grounded the stolen jet in ${res.t.toFixed(1)} s (${DN[res.diff]}). Can you beat it?`;
   try {
     const blob = await card(), file = new File([blob], 'kochi-no-take-off-score.png', { type: 'image/png' });
@@ -2913,7 +2943,7 @@ $('lbShare').onclick = async () => {
   const vis = () => { b.hidden = !can || ($('start').hidden && $('end').hidden); };
   b.onclick = e => { e.stopPropagation();
     if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else { const r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } };
+    else { T('fullscreen'); const r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } };
   document.addEventListener('fullscreenchange', upd); document.addEventListener('webkitfullscreenchange', upd);
   new MutationObserver(vis).observe($('start'), { attributes: true, attributeFilter: ['hidden'] });
   new MutationObserver(vis).observe($('end'), { attributes: true, attributeFilter: ['hidden'] });
