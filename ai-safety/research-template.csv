@@ -1,0 +1,2 @@
+id,category,company,product,event_date,publication_date,source_title,source_url,source_type,claim,independent_confirmation,limitations,review_status
+example-1,release,OpenAI,GPT-4o,2024-05-13,2024-05-13,Hello GPT-4o,https://openai.com/index/hello-gpt-4o/,company announcement,GPT-4o announced on 13 May 2024,,Page may have been updated after publication,example
