@@ -1,0 +1,3 @@
+year,reported_incidents,change_from_previous_year_percent,database,source,scope,limitations
+2024,233,,AI Incident Database,https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai,"Documented AI incidents across uses, including harms and near misses; not cyberattacks only","Based on public reporting; English-language and high-visibility cases are better represented; records may be added retrospectively"
+2025,362,55.4,AI Incident Database,https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai,"Documented AI incidents across uses, including harms and near misses; not cyberattacks only","Based on public reporting; English-language and high-visibility cases are better represented; records may be added retrospectively"

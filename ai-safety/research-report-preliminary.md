@@ -7,7 +7,7 @@
 
 > **Editorial review, 20 December 2026.** This working draft covers public information through 19 December. The article review checked selected sources, qualified the summary, compared two definitions of safety work and checked the annual totals against the company rows in §4.4. The full report remains preliminary. The team’s original claim log, event timeline, incident records and review notes are unavailable in this edition. References to these files describe the original research process.
 >
-> The article includes two CSV extracts from §4.4, one for the annual figures and one for company subtotals. The template includes three example records for anyone starting a new review. A company disclosure documents the company’s account. Look for independent evidence before accepting wider claims about causes or impact.
+> The article includes two CSV extracts from §4.4, one for the annual figures and one for company subtotals. The template includes three example records for anyone starting a new review. A company disclosure documents the company’s account. Look for independent evidence before accepting wider claims about causes or impact. The Stanford AI Index 2026 adds a broader AI Incident Database comparison of 233 reported incidents in 2024 and 362 in 2025. These counts cover AI harms and near misses across use cases, including but not limited to cyberattacks. Stanford notes that public-source collection is uneven by language and visibility. This supports an increase in documented incidents, not a precise estimate of the change in underlying harm.
 
 ---
 
@@ -152,6 +152,10 @@ According to the Financial Times, OpenAI gave testers "just days" to evaluate mo
 **Limits.** These count what we could find and check, not complete totals. Recent years are better reported. Anthropic and OpenAI publish many own cases, raising both their incident and guardrail counts; xAI, DeepSeek and Mistral publish almost nothing, so their low counts mean little. Severity is our judgement under a written rule. Many dates are month-level or missing; day medians use only incidents with both dates.
 
 ---
+
+### Broader incident trend added during the 20 December editorial review
+
+The Stanford AI Index 2026 reports 233 AI Incident Database entries for 2024 and 362 for 2025, an increase of 55.4% by calculation. The AI Incident Database is an editor-reviewed public repository of incidents in which AI systems caused or nearly caused harm. This is a broad measure across AI uses, rather than a count of cyberattacks or misuse by the eight companies in scope. Stanford notes its source coverage favours English-language and high-visibility cases, and additions can be slow. Increased public reporting and coverage may contribute to growth. The result supports a rise in documented and reported AI incidents. It cannot by itself estimate the change in actual incidents or attribute it to frontier AI companies. [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai).
 
 ## 5. Misuse in the real world: case studies by mechanism
 

@@ -155,6 +155,26 @@ figcaption { color: var(--ink); font-size: 18px; font-weight: 700; line-height: 
 .chart-source span { margin-right: auto; }
 
 /* Article and reader navigation */
+.incident-lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9px 24px;
+  padding: 18px 21px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+}
+.incident-lead figcaption { grid-column: 1 / -1; font-size: 17px; }
+.incident-bars { display: flex; align-items: end; gap: 16px; height: 83px; padding: 0 4px; border-bottom: 1px solid #99aec3; }
+.incident-bars > div { display: flex; align-items: center; flex-direction: column; justify-content: end; gap: 4px; flex: 1; height: 100%; font-size: 12px; }
+.incident-bar { height: var(--height); width: min(62px, 44%); display: flex; justify-content: center; align-items: start; padding-top: 4px; background: var(--blue); border-radius: 3px 3px 0 0; color: white; font-weight: 800; }
+.incident-bars > div:last-child .incident-bar { background: var(--rust); }
+.incident-lead > p:not(.note) { align-self: center; font-size: 15px; line-height: 1.5; margin: 0; }
+.incident-lead > p:not(.note) strong { color: var(--rust); font-size: 20px; }
+.incident-lead .note { grid-column: 1 / -1; margin-top: 0; }
+.chart-source-link { grid-column: 1 / -1; justify-self: end; font-size: 13px; }
 .story { display: grid; grid-template-columns: 205px minmax(0, 730px); gap: min(7vw, 100px); padding-block: 58px; }
 .contents { align-self: start; position: sticky; top: 28px; }
 .contents p { margin-bottom: 12px; }
@@ -246,6 +266,10 @@ footer .brand { font-size: 17px; }
   .masthead nav, footer.line { font-size: 13px; }
   .masthead nav a:first-child { display: none; }
   .lead { padding-block: 24px; gap: 20px; }
+  .incident-lead { grid-template-columns: 1fr; gap: 8px; padding: 15px; }
+  .incident-lead figcaption, .incident-lead .note, .chart-source-link { grid-column: 1; }
+  .incident-bars { height: 70px; }
+  .chart-source-link { justify-self: start; }
   h1 { font-size: clamp(36px, 10vw, 52px); margin: 11px 0 14px; }
   .eyebrow { font-size: 11px; letter-spacing: .055em; }
   .standfirst { font-size: 17px; line-height: 1.46; }
