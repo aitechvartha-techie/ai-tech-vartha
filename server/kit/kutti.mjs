@@ -48,7 +48,7 @@ async function get(url) {
   return r.text();
 }
 const clean = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")
-  .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+  .replace(/&nbsp;/g, " ").replace(/&#x20b9;|&#8377;/gi, "₹").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 
 // Items on a page: table rows if the page has a table, else link texts. Each item = { text, link }.
 function items(html, base) {
@@ -100,7 +100,9 @@ async function morning() {
   } catch (e) { out.push("🌦️ weather: not available today"); log("weather error:", e.message); }
   if (m.gold) {
     try {
-      const g = clean(await get(m.gold_url)).match(new RegExp(m.gold_pattern));
+      // the first kit pattern matched the site's top ticker (not Kerala's rate): swap it for the Kerala table row
+      const pat = !m.gold_pattern || m.gold_pattern === "22k Gold ₹ ?([\\d,]+)" ? "22K Gold /g ₹ ?([\\d,]+)" : m.gold_pattern;
+      const g = clean(await get(m.gold_url)).match(new RegExp(pat));
       out.push(g ? `🪙 Gold 22K: ₹${g[1]} per gram` : "🪙 gold rate: not found on the page today");
     } catch (e) { out.push("🪙 gold rate: not available today"); log("gold error:", e.message); }
   }
