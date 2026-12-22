@@ -50,6 +50,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 figure.shots{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}figure.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}figure.shots figcaption{grid-column:1/-1;font-size:14px;color:var(--mut)}figure.one{max-width:420px}
+dl.faq{margin:10px 0 0;display:grid;gap:10px}dl.faq dt{font-weight:700}dl.faq dd{margin:2px 0 0;color:var(--mut)}
 </style></head><body>
 
 <div class="strip"><a href="../" style="color:#fff;text-decoration:none">‹ AI Tech Vartha</a> · Free pack: SERVER</div>
@@ -89,6 +90,14 @@ figure.shots{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fi
   <div class="cell"><b class="k">TELEGRAM</b>The alerts come as Telegram messages from your own free bot (2 minutes to make, below).</div>
   <div class="cell"><b class="k">OPTIONAL: LAPTOP + CLAUDE</b>If you have Claude Code (paid Claude plan), Claude can do the whole setup over a USB cable. Without it, the phone-only steps work too.</div>
  </div>
+ <h3 style="margin-top:28px">Quick answers</h3>
+ <dl class="faq">
+  <dt>Can it replace a VPS?</dt><dd>For small things, yes: a bot, n8n, a small website (open it from outside with a free Cloudflare tunnel, see "For developers"). But if the power or home internet goes, it goes offline, and it's slower than a laptop. Fine for learning and personal use; for clients' sites a VPS is still better.</dd>
+  <dt>My phone's display is broken. Will it work?</dt><dd>You need to see the screen during setup, to install the apps and tap Allow. If touch still works, it's fine. After setup the screen isn't needed: the server runs with the screen off. A fully dead screen only works if USB debugging was already on, using a laptop and the free tool scrcpy.</dd>
+  <dt>Is it safe for the battery?</dt><dd>It stays on the charger, so take the case off and keep it airy, out of the sun. The heat guard warns you on Telegram and stops jobs if it gets hot. If the phone has a charge limit option (e.g. 80%), turn it on. A swollen battery = stop using it.</dd>
+  <dt>How much internet does it use?</dt><dd>Very little: each job reads a small web page now and then. Movies on the TV play over your home Wi-Fi, not the internet.</dd>
+  <dt>Does it cost anything? Do you see my data?</dt><dd>Free. No root, no reset. Everything runs on your phone and messages go straight from your phone to your own Telegram bot; nothing comes to us.</dd>
+ </dl>
 </div></section>
 
 <section class="band" id="setup"><div class="in">
@@ -100,10 +109,11 @@ figure.shots{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fi
    <p>Open Termux, paste this and press Enter. It installs Node.js, downloads the kit (<a href="kit/setup.sh">read it first</a> if you like) and starts the server.</p>
    <div class="box"><button type="button" data-copy="c1">Copy</button><pre id="c1">curl -fsSL https://aitechvartha-techie.github.io/ai-tech-vartha/server/kit/setup.sh | bash</pre></div></div></li>
   <li><div><h3>Make your Telegram bot</h3>
-   <p>In Telegram, open <b>@BotFather</b> → send <code>/newbot</code> → give it a name → it gives you a <b>token</b> (keep it secret). Send any message to your new bot. Then open this in a browser, with your token in place of TOKEN, and find <code>"chat":{"id":</code> — that number is your <b>chat id</b>:</p>
+   <p>In Telegram, open <b>@BotFather</b> → send <code>/newbot</code> → give it a name → then a username ending in <code>bot</code>. It gives you a <b>token</b> (the bot's password, keep it secret).</p>
    <figure class="shots"><img src="img/tg-1-newbot.jpg" width="720" height="508" loading="lazy" alt="Telegram chat with BotFather: /newbot, then a name, then it asks for a username ending in bot"><img src="img/tg-2-token.jpg" width="720" height="700" loading="lazy" alt="BotFather says Done and shows the bot link and its token (hidden here)"><figcaption>Make the bot in @BotFather: /newbot → a name → a username ending in <code>bot</code>. The long token it shows is the bot's password; never post it anywhere.</figcaption></figure>
-   <div class="box"><button type="button" data-copy="c2">Copy</button><pre id="c2">https://api.telegram.org/botTOKEN/getUpdates</pre></div>
-   <p>In Termux run <code>kutti edit</code>, put the token and chat id in the <code>"telegram"</code> line, save (Ctrl+O, Enter, Ctrl+X). Test: <code>kutti send "hello"</code>.</p></div></li>
+   <p>Copy the token. Then in Termux run:</p>
+   <div class="box"><button type="button" data-copy="c2">Copy</button><pre id="c2">kutti telegram</pre></div>
+   <p>Paste the token and press Enter. It shows your bot's link: open it, tap <b>Start</b> and send <code>hi</code>. The kit finds your chat by itself, saves it and sends you <b>"✅ Kutti server is connected!"</b>. Done.</p></div></li>
   <li><div><h3>Keep it awake</h3>
    <p>Pull down the notification shade → Termux → <b>Acquire wakelock</b>. Settings → Apps → Termux → Battery → <b>Unrestricted / Don't optimise</b> (on Realme/Oppo/Vivo/Xiaomi also allow <b>Auto launch</b> and <b>background activity</b>). After a restart, just open Termux once: the server starts by itself.</p></div></li>
  </ol>
@@ -113,10 +123,21 @@ figure.shots{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fi
  <div class="box"><button type="button" data-copy="c3">Copy</button><pre id="c3">My old Android phone is connected over USB (adb). Turn it into a "kutti server" using the free kit at https://aitechvartha-techie.github.io/ai-tech-vartha/server/
 1. Check adb sees the phone. Install Termux and Termux:API from the SAME source (F-Droid or the official Termux GitHub releases; verify the sha256 checksums). Ask me before each install and tell me when to tap Install on the phone.
 2. In Termux, run the kit's setup.sh. Don't root, reset or delete anything on the phone.
-3. Help me make a Telegram bot and put the token + chat id in ~/kutti/config.json. Never print my token back to me in chat.
+3. Help me make a Telegram bot in @BotFather, then have me run "kutti telegram" in Termux and paste the token myself. Never ask me to paste the token in chat.
 4. Ask which jobs I want (PSC alert, pages to watch, price drops, morning gold rate + rain for my town, reminders, internet-down report, heat guard, movies page) and set them in config.json.
 5. Test each job with "kutti test &lt;job&gt;" and send me a test message.
 6. Show me how to keep it awake (wakelock, battery settings) and what to do after a restart.</pre></div>
+
+ <h3 style="margin-top:30px" id="problems">Something not working?</h3>
+ <ul class="notes">
+  <li><b>The setup command stopped halfway:</b> run the same command again. It's safe: it picks up where it stopped and keeps your settings.</li>
+  <li><b>"Unable to locate package" or download errors:</b> run <code>termux-change-repo</code>, pick another mirror, then run the setup again.</li>
+  <li><b>"Can't read the battery" (heat guard):</b> Termux and Termux:API must come from the <b>same place</b> (both F-Droid, or both GitHub). A Play Store Termux won't work with an F-Droid Termux:API. Open the Termux:API app once after installing.</li>
+  <li><b>No Telegram messages:</b> run <code>kutti telegram</code> again (did you tap Start in your bot?), then <code>kutti send "hi"</code>. If the token was revoked, get a new one with <code>/token</code> in @BotFather.</li>
+  <li><b>Jobs stop after a while or when the screen is off:</b> redo "Keep it awake" above (wakelock + battery Unrestricted + Auto launch). Check with <code>kutti status</code> and <code>kutti logs</code>.</li>
+  <li><b>Nothing runs after the phone restarts:</b> open Termux once; the server starts by itself.</li>
+  <li><b>Get the newest kit:</b> run the setup command again. Your settings and bot stay as they are.</li>
+ </ul>
 </div></section>
 
 <section class="band pale" id="jobs"><div class="in">

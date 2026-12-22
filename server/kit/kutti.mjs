@@ -3,6 +3,7 @@
 //   node kutti.mjs            run all jobs that are "on" in config.json, forever
 //   node kutti.mjs test <job> run one job once and print what it would send (psc, watch, price, morning, reminders, net, heat)
 //   node kutti.mjs send "hi"  send a test Telegram message
+//   node kutti.mjs telegram   connect your Telegram bot: paste the token, send "hi" to the bot, chat id is found and saved
 // Messages go to Telegram when config.telegram has a bot token + chat id; otherwise they are only printed/logged.
 import fs from "node:fs";
 import net from "node:net";
@@ -181,6 +182,38 @@ if (cmd === "test") {
   TEST = true;
   if (!JOBS[arg]) { console.log("jobs:", Object.keys(JOBS).join(", ")); process.exit(1); }
   await run(arg);
+} else if (cmd === "telegram") {
+  const api = async (token, method, q = "") => {
+    for (let i = 1; i <= 3; i++) {
+      try { return await (await fetch(`https://api.telegram.org/bot${token}/${method}${q}`, { signal: AbortSignal.timeout(40000) })).json(); }
+      catch (e) { if (i === 3) throw e; await new Promise((ok) => setTimeout(ok, 5000)); }
+    }
+  };
+  let token = (arg || "").trim();
+  if (!token && !process.stdin.isTTY) token = fs.readFileSync(0, "utf8").trim(); // piped in
+  if (!token) {
+    const rl = (await import("node:readline/promises")).createInterface({ input: process.stdin, output: process.stdout });
+    token = (await rl.question("Paste your bot token from @BotFather (long-press → Paste), then Enter:\n> ")).trim();
+    rl.close();
+  }
+  if (!/^\d+:[\w-]{30,}$/.test(token)) { console.log("✗ That doesn't look like a bot token (it looks like 1234567890:AAH...). Copy it again from @BotFather."); process.exit(1); }
+  let me;
+  try { me = await api(token, "getMe"); } catch (e) { console.log("✗ Can't reach Telegram:", e.message, "\n  Check the internet and try again."); process.exit(1); }
+  if (!me.ok) { console.log("✗ Telegram says this token is wrong or revoked. Copy it again from @BotFather (or /token there)."); process.exit(1); }
+  console.log(`✓ Bot found: @${me.result.username}\n\nNow in Telegram open  https://t.me/${me.result.username}  → tap START → send  hi\nWaiting for your message (up to 3 minutes)…`);
+  let chat = null; const until = Date.now() + 180000;
+  while (!chat && Date.now() < until) {
+    let u; try { u = await api(token, "getUpdates", "?timeout=25"); } catch { continue; }
+    if (u && !u.ok && u.error_code === 409) { console.log("✗ This bot is already connected to a webhook/other program. Make a new bot in @BotFather for the kutti server."); process.exit(1); }
+    const msgs = (u?.result || []).map((x) => x.message).filter((m) => m?.chat?.type === "private");
+    if (msgs.length) chat = msgs[msgs.length - 1].chat;
+  }
+  if (!chat) { console.log("✗ No message came in 3 minutes. Send  hi  to your bot, then run  kutti telegram  again."); process.exit(1); }
+  cfg.telegram = { token, chat: String(chat.id) };
+  fs.writeFileSync(CFG_FILE, JSON.stringify(cfg, null, 2) + "\n");
+  console.log(`✓ Got your chat (${chat.first_name || "you"}). Saved in config.json.`);
+  await send("✅ Kutti server is connected! Alerts will come here.");
+  console.log("✓ Test message sent. Check Telegram.");
 } else if (cmd === "send") {
   await send(arg || "Hello from your kutti server 👋");
 } else {

@@ -28,7 +28,7 @@ echo "4/4 Starting…"
 kutti start
 echo
 echo "Done! Next:"
-echo "  • Telegram: put your bot token + chat id in ~/kutti/config.json   (nano ~/kutti/config.json)"
+echo "  • Telegram: run  kutti telegram  and paste your bot token from @BotFather"
 echo "  • Test:     kutti test psc   |   kutti send \"hello\""
 echo "  • Movies:   copy videos into ~/media, open http://<phone-ip>:8090 on the TV"
 echo "  • Keep it alive: Termux notification → 'Acquire wakelock'; Settings → Battery → Termux → no restrictions"

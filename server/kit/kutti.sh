@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# kutti: control the kutti server.  kutti start | stop | restart | status | logs | test <job> | send "text" | edit | ip
+# kutti: control the kutti server.  kutti start | stop | restart | status | logs | test <job> | send "text" | telegram | edit | ip
 D=~/kutti
 alive() { p=$(cat "$D/$1.pid" 2>/dev/null) && [ -n "$p" ] && kill -0 "$p" 2>/dev/null; }
 start1() { # name, command...
@@ -20,7 +20,8 @@ case "$1" in
   logs)    tail -n "${2:-30}" "$D/kutti.log" ;;
   test)    cd "$D" && node kutti.mjs test "$2" ;;
   send)    cd "$D" && node kutti.mjs send "$2" ;;
+  telegram) cd "$D" && node kutti.mjs telegram "$2" && { alive jobs && "$0" restart; true; } ;;
   edit)    ${EDITOR:-nano} "$D/config.json" && "$0" restart ;;
   ip)      ip ;;
-  *) echo "kutti start | stop | restart | status | logs [n] | test <psc|watch|price|morning|reminders|net|heat> | send \"text\" | edit | ip" ;;
+  *) echo "kutti start | stop | restart | status | logs [n] | test <psc|watch|price|morning|reminders|net|heat> | send \"text\" | telegram | edit | ip" ;;
 esac
