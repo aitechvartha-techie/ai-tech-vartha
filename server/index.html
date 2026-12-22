@@ -49,6 +49,7 @@ ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:8px;max-width:68ch
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+figure.shots{margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}figure.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}figure.shots figcaption{grid-column:1/-1;font-size:14px;color:var(--mut)}figure.one{max-width:420px}
 </style></head><body>
 
 <div class="strip"><a href="../" style="color:#fff;text-decoration:none">‹ AI Tech Vartha</a> · Free pack: SERVER</div>
@@ -100,6 +101,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
    <div class="box"><button type="button" data-copy="c1">Copy</button><pre id="c1">curl -fsSL https://aitechvartha-techie.github.io/ai-tech-vartha/server/kit/setup.sh | bash</pre></div></div></li>
   <li><div><h3>Make your Telegram bot</h3>
    <p>In Telegram, open <b>@BotFather</b> → send <code>/newbot</code> → give it a name → it gives you a <b>token</b> (keep it secret). Send any message to your new bot. Then open this in a browser, with your token in place of TOKEN, and find <code>"chat":{"id":</code> — that number is your <b>chat id</b>:</p>
+   <figure class="shots"><img src="img/tg-1-newbot.jpg" width="720" height="508" loading="lazy" alt="Telegram chat with BotFather: /newbot, then a name, then it asks for a username ending in bot"><img src="img/tg-2-token.jpg" width="720" height="700" loading="lazy" alt="BotFather says Done and shows the bot link and its token (hidden here)"><figcaption>Make the bot in @BotFather: /newbot → a name → a username ending in <code>bot</code>. The long token it shows is the bot's password; never post it anywhere.</figcaption></figure>
    <div class="box"><button type="button" data-copy="c2">Copy</button><pre id="c2">https://api.telegram.org/botTOKEN/getUpdates</pre></div>
    <p>In Termux run <code>kutti edit</code>, put the token and chat id in the <code>"telegram"</code> line, save (Ctrl+O, Enter, Ctrl+X). Test: <code>kutti send "hello"</code>.</p></div></li>
   <li><div><h3>Keep it awake</h3>
@@ -119,6 +121,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 
 <section class="band pale" id="jobs"><div class="in">
  <h2>What your kutti server can do</h2>
+ <figure class="shots one"><img src="img/tg-3-messages.jpg" width="720" height="878" loading="lazy" alt="Telegram messages from the kutti server: Kerala PSC new notice, good morning with Kochi weather and gold rate, price drop, home internet was down, phone getting warm, bill reminder"><figcaption>Real messages from the kit in Telegram. PSC, morning and reminder came from the real jobs; price drop, internet and heat are examples of what those look like.</figcaption></figure>
  <p>Each job below has: what it does, the message you get, how to switch it on, what you can change, how to test it, and its limits. All settings are in one file. Open it with <code>kutti edit</code>, change, save (Ctrl+O, Enter, Ctrl+X), and the server restarts with the new settings. Everything marked <span class="tested">tested</span> ran on our own small old phone before this page went up.</p>
  <nav class="toc" aria-label="Jobs"><a href="#j-psc">PSC alert</a><a href="#j-watch">Results / any page</a><a href="#j-price">Price drop</a><a href="#j-morning">Gold + rain</a><a href="#j-rem">Bill reminders</a><a href="#j-net">Internet-down report</a><a href="#j-heat">Heat guard</a><a href="#j-movies">Movies on TV</a></nav>
 
