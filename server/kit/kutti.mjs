@@ -25,13 +25,21 @@ function log(...a) {
 async function send(text) {
   const { token, chat } = cfg.telegram || {};
   if (TEST || !token || !chat) { log("MESSAGE (not sent" + (TEST ? ", test" : ", no Telegram set") + "):\n" + text); return; }
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
-    });
-    if (!r.ok) log("Telegram error", r.status, (await r.text()).slice(0, 200)); else log("sent:", text.split("\n")[0]);
-  } catch (e) { log("Telegram failed:", e.message); }
+  // up to 4 tries (a short network blip must not lose an alert); a 4xx from Telegram (wrong token/chat) is not retried
+  for (let i = 1; i <= 4; i++) {
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (r.ok) { log("sent:", text.split("\n")[0]); return; }
+      log("Telegram error", r.status, (await r.text()).slice(0, 200));
+      if (r.status < 500 && r.status !== 429) return;
+    } catch (e) { log(`Telegram failed (try ${i}/4):`, e.message); }
+    if (i < 4) await new Promise((ok) => setTimeout(ok, i * 15000));
+  }
+  log("Telegram: gave up on this message");
 }
 
 async function get(url) {
