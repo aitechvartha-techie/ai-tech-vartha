@@ -19,6 +19,7 @@ ol{padding-left:20px;margin:6px 0}li{margin:5px 0}
 small{color:#667386}
 a{color:#0a6fa8}
 .feat{margin-top:28px;text-align:left}
+.vid{margin-top:26px;text-align:center}.vid h2{margin:0 0 12px}
 .feat>h2{font-size:21px;margin:0 0 4px;text-align:center;color:#0b1a2e}
 .f{background:#ffffff;border:1px solid #d6e4ec;border-radius:16px;padding:14px 14px 12px;margin-top:14px;box-shadow:0 1px 3px #0b1a2e0d}
 .f h3{margin:0 0 4px;font-size:17px;color:#0b1a2e}
@@ -78,6 +79,11 @@ main{position:relative;overflow-wrap:anywhere}
 <div class="apkbox">
 <a id="chrome" class="apk" href="#" style="display:none" data-i18n="chrome">Open in Chrome</a> <a href="#" id="copy" class="apk" data-i18n="copy">Copy link</a>
 </div>
+<section class="vid"><h2 data-i18n="watch">🎬 Buying a used car? Watch this first</h2>
+<video controls playsinline preload="metadata" poster="video/used-car-poster.jpg" style="width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#0b1a2e;box-shadow:0 6px 20px #0b1a2e33;display:block;margin:0 auto"><source src="video/used-car.mp4" type="video/mp4"></video>
+<div class="en" style="text-align:center;margin-top:6px" data-i18n="watchNote">Video in Malayalam · demo car and demo reports · AI voice</div>
+<div style="text-align:center;font-size:10px;color:#6b7a8c;margin-top:4px">3D cars: “Generic passenger car pack” by Comrade1280, “Kiri '86” by Daniel Zhabotinsky, “Ksrtc bus” by Meshmill · CC BY 4.0, sketchfab.com, modified</div>
+</section>
 <section class="feat">
 <h2 data-i18n="features">What does Ente Vandi do?</h2>
 <div class="en" style="text-align:center" data-i18n="demo">Real app screenshots using a demo car</div>
@@ -163,6 +169,8 @@ const messages = {
     "guide": "Now available for everyone",
     "free": "Android only · Free",
     "countries": "Available on Google Play in India and 40 more countries.",
+    "watch": "🎬 Buying a used car? Watch this first",
+    "watchNote": "Video in Malayalam · demo car and demo reports · AI voice",
     "features": "What does Ente Vandi do?",
     "demo": "Real app screenshots using a demo car",
     "engine": "🔧 Check engine light on?",
@@ -295,6 +303,8 @@ const messages = {
     "guide": "ഇപ്പോൾ എല്ലാവർക്കും ലഭ്യം",
     "free": "Android മാത്രം · സൗജന്യം",
     "countries": "ഇന്ത്യ ഉൾപ്പെടെ 41 രാജ്യങ്ങളിൽ Google Play-യിൽ ലഭ്യം.",
+    "watch": "🎬 Used car വാങ്ങാൻ പോകുവാണോ? ആദ്യം ഇതൊന്ന് കാണൂ",
+    "watchNote": "ഡെമോ കാർ, ഡെമോ റിപ്പോർട്ടുകൾ · AI ശബ്ദം",
     "features": "Ente Vandi കൊണ്ട് എന്തൊക്കെ ചെയ്യാം?",
     "demo": "ഡെമോ കാർ ഉപയോഗിച്ച് ആപ്പിൽ നിന്നെടുത്ത ചിത്രങ്ങൾ",
     "engine": "🔧 ചെക്ക് എൻജിൻ ലൈറ്റ് കത്തിയോ?",
@@ -427,6 +437,8 @@ const messages = {
     "guide": "अब सभी के लिए उपलब्ध",
     "free": "सिर्फ़ Android · मुफ़्त",
     "countries": "भारत समेत 41 देशों में Google Play पर उपलब्ध।",
+    "watch": "🎬 पुरानी कार खरीदने जा रहे हैं? पहले यह देखें",
+    "watchNote": "वीडियो मलयालम में · डेमो कार और डेमो रिपोर्ट · AI आवाज़",
     "features": "Ente Vandi क्या करता है?",
     "demo": "डेमो कार के साथ ऐप के असली स्क्रीनशॉट",
     "engine": "🔧 चेक इंजन लाइट जल रही है?",
@@ -559,6 +571,8 @@ const messages = {
     "guide": "இப்போது அனைவருக்கும் கிடைக்கிறது",
     "free": "Android மட்டும் · இலவசம்",
     "countries": "இந்தியா உட்பட 41 நாடுகளில் Google Play-ல் கிடைக்கிறது.",
+    "watch": "🎬 பழைய கார் வாங்கப் போகிறீர்களா? முதலில் இதைப் பாருங்கள்",
+    "watchNote": "வீடியோ மலையாளத்தில் · டெமோ கார், டெமோ அறிக்கைகள் · AI குரல்",
     "features": "Ente Vandi என்ன செய்யும்?",
     "demo": "மாதிரி காருடன் எடுத்த செயலியின் திரைப் படங்கள்",
     "engine": "🔧 எஞ்சின் எச்சரிக்கை விளக்கு எரிகிறதா?",
@@ -691,6 +705,8 @@ const messages = {
     "guide": "ఇప్పుడు అందరికీ అందుబాటులో ఉంది",
     "free": "Android మాత్రమే · ఉచితం",
     "countries": "భారత్‌తో సహా 41 దేశాల్లో Google Playలో అందుబాటులో ఉంది.",
+    "watch": "🎬 పాత కారు కొనబోతున్నారా? ముందు ఇది చూడండి",
+    "watchNote": "వీడియో మలయాళంలో · డెమో కారు, డెమో రిపోర్టులు · AI వాయిస్",
     "features": "Ente Vandi ఏం చేస్తుంది?",
     "demo": "నమూనా కారుతో యాప్‌లో తీసిన స్క్రీన్‌షాట్లు",
     "engine": "🔧 చెక్ ఇంజిన్ లైట్ వెలిగిందా?",
@@ -823,6 +839,8 @@ const messages = {
     "guide": "ಈಗ ಎಲ್ಲರಿಗೂ ಲಭ್ಯ",
     "free": "Android ಮಾತ್ರ · ಉಚಿತ",
     "countries": "ಭಾರತ ಸೇರಿದಂತೆ 41 ದೇಶಗಳಲ್ಲಿ Google Play ನಲ್ಲಿ ಲಭ್ಯ.",
+    "watch": "🎬 ಹಳೆಯ ಕಾರು ಖರೀದಿಸುತ್ತೀರಾ? ಮೊದಲು ಇದನ್ನು ನೋಡಿ",
+    "watchNote": "ವೀಡಿಯೊ ಮಲಯಾಳಂನಲ್ಲಿ · ಡೆಮೊ ಕಾರು, ಡೆಮೊ ವರದಿಗಳು · AI ಧ್ವನಿ",
     "features": "Ente Vandi ಏನು ಮಾಡುತ್ತದೆ?",
     "demo": "ಮಾದರಿ ಕಾರಿನೊಂದಿಗೆ ತೆಗೆದ ಆ್ಯಪ್ ಚಿತ್ರಗಳು",
     "engine": "🔧 ಚೆಕ್ ಎಂಜಿನ್ ದೀಪ ಉರಿಯುತ್ತಿದೆಯೇ?",
@@ -955,6 +973,8 @@ const messages = {
     "guide": "आता सर्वांसाठी उपलब्ध",
     "free": "फक्त Android · मोफत",
     "countries": "भारतासह 41 देशांमध्ये Google Play वर उपलब्ध.",
+    "watch": "🎬 जुनी गाडी घेताय? आधी हे पाहा",
+    "watchNote": "व्हिडिओ मल्याळममध्ये · डेमो गाडी आणि डेमो रिपोर्ट · AI आवाज",
     "features": "Ente Vandi काय करतं?",
     "demo": "नमुना गाडी वापरून घेतलेले ॲपचे स्क्रीनशॉट",
     "engine": "🔧 चेक इंजिन दिवा लागलाय?",
@@ -1087,6 +1107,8 @@ const messages = {
     "guide": "এখন সবার জন্য উপলব্ধ",
     "free": "শুধু Android · বিনামূল্যে",
     "countries": "ভারতসহ 41টি দেশে Google Play-তে পাওয়া যাচ্ছে।",
+    "watch": "🎬 পুরনো গাড়ি কিনছেন? আগে এটা দেখুন",
+    "watchNote": "ভিডিও মালয়ালমে · ডেমো গাড়ি ও ডেমো রিপোর্ট · AI কণ্ঠ",
     "features": "Ente Vandi কী করে?",
     "demo": "নমুনা গাড়ি দিয়ে তোলা অ্যাপের আসল স্ক্রিনশট",
     "engine": "🔧 চেক ইঞ্জিন আলো জ্বলছে?",
@@ -1219,6 +1241,8 @@ const messages = {
     "guide": "હવે બધા માટે ઉપલબ્ધ",
     "free": "ફક્ત Android · મફત",
     "countries": "ભારત સહિત 41 દેશોમાં Google Play પર ઉપલબ્ધ.",
+    "watch": "🎬 જૂની કાર ખરીદો છો? પહેલાં આ જુઓ",
+    "watchNote": "વીડિયો મલયાલમમાં · ડેમો કાર અને ડેમો રિપોર્ટ · AI અવાજ",
     "features": "Ente Vandi શું કરે છે?",
     "demo": "નમૂનાની કાર સાથે લીધેલા ઍપના સાચા સ્ક્રીનશૉટ",
     "engine": "🔧 ચેક એન્જિન લાઇટ ચાલુ છે?",
@@ -1351,6 +1375,8 @@ const messages = {
     "guide": "Ya disponible para todos",
     "free": "Solo Android · Gratis",
     "countries": "Disponible en Google Play en India y otros 40 países.",
+    "watch": "🎬 ¿Vas a comprar un coche usado? Mira esto primero",
+    "watchNote": "Vídeo en malayalam · coche y informes de demostración · voz de AI",
     "features": "¿Qué hace Ente Vandi?",
     "demo": "Capturas reales de la app con un coche de prueba",
     "engine": "🔧 ¿Se encendió la luz del motor?",
@@ -1483,6 +1509,8 @@ const messages = {
     "guide": "Já disponível para todos",
     "free": "Só Android · Grátis",
     "countries": "Disponível no Google Play na Índia e em mais 40 países.",
+    "watch": "🎬 Vai comprar um carro usado? Veja isto primeiro",
+    "watchNote": "Vídeo em malaiala · carro e relatórios de demonstração · voz de AI",
     "features": "O que o Ente Vandi faz?",
     "demo": "Telas reais do app com um carro de demonstração",
     "engine": "🔧 A luz do motor acendeu?",
