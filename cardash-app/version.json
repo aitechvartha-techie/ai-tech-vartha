@@ -1,13 +1,14 @@
 {
-  "latest": "0.1.20",
-  "minSupported": "0.1.0",
-  "apkUrl": "https://aitechvartha-techie.github.io/ai-tech-vartha/ente-vandi/join.html",
-  "notesMl": "പുതിയ version: Group trip (കൂട്ടുകാരുമായി ഒരുമിച്ച് യാത്ര, map, alerts, bill split), Advanced diagnostics + PDF report, ഓരോ കാറിന്റെയും history, മെച്ചപ്പെട്ട AI reports.",
-  "notesEn": "New version: group trips (ride together: map, alerts, split bills), Advanced diagnostics + PDF reports, history per car, better AI reports.",
+  "latest": "0.1.29",
+  "minSupported": "0.1.21",
+  "apkUrl": "https://play.google.com/store/apps/details?id=in.aitechvartha.cardash",
+  "notesMl": "Ente Vandi ഇപ്പോൾ Google Play Store-ൽ എല്ലാവർക്കും ലഭ്യമാണ്. ഈ APK version ഇനി പ്രവർത്തിക്കില്ല. താഴത്തെ button അമർത്തി Play Store-ൽ നിന്ന് install ചെയ്യൂ. Install ആകുന്നില്ലെങ്കിൽ ആദ്യം ഈ app uninstall ചെയ്യൂ.",
+  "notesEn": "Ente Vandi is now on the Google Play Store for everyone. This APK version no longer works. Tap the button below to install it from the Play Store. If it won't install, uninstall this app first.",
   "betaEndsOn": "",
   "playInvite": {
-    "url": "https://aitechvartha-techie.github.io/ai-tech-vartha/ente-vandi/join.html",
-    "noteMl": "Play Store testing open ആയി! ആദ്യത്തെ 2,000 പേർക്ക് join ചെയ്യാം. Play Store version-ന് updates തനിയെ കിട്ടും.",
-    "noteEn": "Play Store testing is open! The first 2,000 people can join. The Play Store version updates by itself."
-  }
+    "url": "https://play.google.com/store/apps/details?id=in.aitechvartha.cardash",
+    "noteMl": "Ente Vandi ഇപ്പോൾ Google Play Store-ൽ ഉണ്ട്. Play Store version-ന് updates തനിയെ കിട്ടും.",
+    "noteEn": "Ente Vandi is now on the Google Play Store. The Play Store version updates by itself."
+  },
+  "playUrl": "https://play.google.com/store/apps/details?id=in.aitechvartha.cardash"
 }
