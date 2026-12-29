@@ -54,6 +54,8 @@ main{display:flex;flex-direction:column}
 .cta{display:block;margin-top:14px;padding:12px;border-radius:12px;background:var(--brand2);color:#06202e;font-weight:700;text-align:center;text-decoration:none}
 .gn{margin:10px 0 0;color:#9fb3c6;font-size:12.5px;text-align:center}
 html[lang=ml] .car{order:-1}
+.ev{background:var(--card);color:var(--ink);border:1px solid var(--line)}.ev .gd{color:var(--mute)}.ev .tile{color:var(--ink)}.ev .gh img{border-radius:10px}
+
 summary{cursor:pointer;margin:28px 0 10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-weight:700}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 html[lang=en] .mlonly{display:none!important}
@@ -81,15 +83,15 @@ html[lang=en] .mlonly{display:none!important}
     <a class="cta" href="https://gizmake.pages.dev/"><span data-t="gizGo"></span> ›</a>
     <p class="gn" data-t="gizN"></p>
   </section>
-  <section class="car">
-  <h2 data-t="car"></h2>
-  <div class="list">
-    <a class="app" href="ente-vandi/">
-      <span class="ico">🚗</span>
-      <span class="txt"><span class="t"><span data-t="evT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="evD"></span></span>
-      <span class="go">›</span>
-    </a>
-  </div>
+  <section class="giz ev car">
+    <div class="gh"><img src="assets/ente-vandi-icon.png" alt="" width="40" height="40"><b data-t="evT"></b></div>
+    <p class="gd" data-t="evD"></p>
+    <div class="tiles">
+      <a class="tile" href="ente-vandi/"><img src="assets/ev-health.jpg" alt="" width="360" height="486"><span data-t="evA"></span></a>
+      <a class="tile" href="ente-vandi/"><img src="assets/ev-used.jpg" alt="" width="360" height="486"><span data-t="evB"></span></a>
+      <a class="tile" href="ente-vandi/#game"><img src="assets/ev-game.jpg" alt="" width="360" height="486"><span data-t="evC"></span></a>
+    </div>
+    <a class="cta" href="ente-vandi/"><span data-t="evGo"></span> ›</a>
   </section>
   <section class="ai">
   <h2 data-t="ai"></h2>
@@ -119,6 +121,11 @@ html[lang=en] .mlonly{display:none!important}
   <section class="games">
   <h2 data-t="games"></h2>
   <div class="list">
+    <a class="app" href="ente-vandi/#game">
+      <span class="ico">🐘</span>
+      <span class="txt"><span class="t"><span data-t="munT"></span></span><span class="d" data-t="munD"></span></span>
+      <span class="go">›</span>
+    </a>
     <a class="app" href="kochi/">
       <span class="ico">✈️</span>
       <span class="txt"><span class="t"><span data-t="kochiT"></span></span><span class="d" data-t="kochiD"></span></span>
@@ -211,7 +218,9 @@ const T = {
     sub: 'ഫ്രീ ആപ്പുകളും ടൂളുകളും ഗാഡ്ജറ്റുകളും',
     gizD: 'സ്വന്തമായി ഉണ്ടാക്കാവുന്ന ഗാഡ്ജറ്റുകൾ (English)', gHide: 'Game Hider', gRem: 'Reel Remote', gDoor: 'Door Camera',
     gizGo: 'Gizmake തുറക്കൂ', gizN: 'Guide ഫ്രീ ആണ്. Steps-ഉം code-ഉം കാണാൻ Google login വേണം.',
-    car: 'കാർ', ai: 'AI', games: 'ഗെയിമുകൾ', tools: 'ടൂളുകൾ', packs: 'ഫ്രീ പാക്കുകൾ', new: 'പുതിയത്',
+    evA: 'കാർ health', evB: 'Used car check', evC: 'Munnar 3D game', evGo: 'Ente Vandi കാണൂ',
+    munT: 'Munnar hill drive', munD: 'ആന road കടക്കുമ്പോൾ horn അടിക്കല്ലേ! Ente Vandi app-ന്റെ ഉള്ളിലെ 3D game',
+    ai: 'AI', games: 'ഗെയിമുകൾ', tools: 'ടൂളുകൾ', packs: 'ഫ്രീ പാക്കുകൾ', new: 'പുതിയത്',
     evT: 'Ente Vandi', evD: 'കാറിന്റെ engine പ്രശ്നം മലയാളത്തിൽ, AI car reports, used car scan. Android, Play Store-ൽ',
     fuT: 'AI നമ്മുടെ ഭാവിയെ എങ്ങനെ മാറ്റും?', fuD: 'AI-ക്ക് ഒരു limit വേണോ? 3D-യിൽ രണ്ട് ഭാവി കാണൂ, വോട്ട് ചെയ്യൂ, പേരില്ലാതെ അഭിപ്രായം എഴുതൂ',
     kochiT: 'Kochi: No Take Off (game)', kochiD: 'Jet അടിച്ചുമാറ്റി villain രക്ഷപ്പെടുന്നു. പൊങ്ങുന്നതിന് മുന്നേ ഇടിച്ചു വീഴ്ത്താമോ? Leaderboard-ഉം ഉണ്ട്',
@@ -237,7 +246,9 @@ const T = {
     sub: 'AI + gadgets you can build',
     gizD: 'Build your own gadgets, step by step', gHide: 'Game Hider', gRem: 'Reel Remote', gDoor: 'Door Camera',
     gizGo: 'Open Gizmake', gizN: 'Guides are free. Log in with Google to see the steps and code.',
-    car: 'Car', ai: 'Try AI', games: 'Games', tools: 'Tools', packs: 'Free AI packs', new: 'New',
+    evA: 'Car health', evB: 'Used-car check', evC: 'Munnar 3D game', evGo: 'See Ente Vandi',
+    munT: 'Munnar hill drive', munD: 'An elephant is crossing. Don’t honk! A 3D game inside the Ente Vandi app',
+    ai: 'Try AI', games: 'Games', tools: 'Tools', packs: 'Free AI packs', new: 'New',
     evT: 'Ente Vandi: car health app', evD: 'See what your car is telling you, get AI car reports and check a used car. Android',
     fuT: 'How will AI change our future?', fuD: 'Does AI need a limit? See two futures in 3D, vote and write your opinion without your name',
     kochiT: 'Kochi: No Take Off (game)', kochiD: 'A villain is escaping in a stolen jet. Bring it down before it lifts off. With a leaderboard',

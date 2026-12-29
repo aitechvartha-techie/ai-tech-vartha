@@ -25,6 +25,11 @@ a{color:#0a6fa8}
 .f p{margin:0 0 4px}
 .shots{display:flex;gap:10px;overflow-x:auto;margin-top:10px;scroll-snap-type:x mandatory}
 .shots img{width:46%;min-width:150px;border-radius:12px;border:1px solid #d5dde8;scroll-snap-align:start}
+.shots img{width:62%;min-width:200px;max-width:300px;border-radius:18px;border:4px solid #0b1a2e;box-sizing:border-box;box-shadow:0 6px 16px #0b1a2e2e}
+.shots{padding-bottom:12px}
+.art{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 12px}.art.hero{border-radius:22px;margin:0 0 16px;box-shadow:0 8px 24px #0b1a2e2b}
+.game{background:#123524;border-color:#123524;color:#eaf5ec;scroll-margin-top:12px}.game h3{color:#fff}
+.game .shots img{border-color:#0a2116}.game .en{color:#b9d3c0}.game .cr{font-size:11.5px;color:#9dbba6;margin-top:6px}
 .play{background:linear-gradient(180deg,#2cc8f2,#0a9fd6);color:#fff;box-shadow:0 6px 18px #0a9fd645;font-size:19px}
 .play .en2{display:block;font-size:13px;font-weight:600;color:#e3f7ff;margin-top:3px}
 .apkbox{margin:16px 0 4px;font-size:13.5px;color:#667386;line-height:1.7}
@@ -70,6 +75,7 @@ main{position:relative;overflow-wrap:anywhere}
 <img class="icon" src="img/icon.png" data-i18n="icon" alt="Ente Vandi icon">
 <h1 data-i18n="brand"><span>Ente</span> Vandi</h1>
 <p class="sub" data-i18n="subtitle">AI car health · Now on Google Play</p>
+<img class="art hero" src="img/a-road.jpg" alt="" width="960" height="660">
 <div class="warn" id="inapp" data-i18n="warning"><b>Play Store may not open inside Instagram or other apps.</b> Tap “Open in Chrome” below or use ⋮ at the top to open in an external browser.</div>
 <div class="ios" id="ios" data-i18n="ios">📱 <b>Android only for now.</b> You can’t install it on an iPhone yet. We’ll announce the iPhone release on our <a href="https://www.instagram.com/channel/S4d_b0wu9y2vaFDt/">Instagram channel</a>.</div>
 <a class="btn play" href="https://play.google.com/store/apps/details?id=in.aitechvartha.cardash"><span data-i18n="install">▶ Install from Google Play</span><span class="en2" data-i18n="guide">Now available for everyone</span></a>
@@ -81,9 +87,10 @@ main{position:relative;overflow-wrap:anywhere}
 <section class="feat">
 <h2 data-i18n="features">What does Ente Vandi do?</h2>
 <div class="en" style="text-align:center" data-i18n="demo">Real app screenshots using a demo car</div>
-<div class="f"><h3 data-i18n="engine">🔧 Check engine light on?</h3>
+<div class="f"><img class="art" src="img/a-health.jpg" alt="" width="900" height="675" loading="lazy">
+<h3 data-i18n="engine">🔧 Check engine light on?</h3>
 <p data-i18n="codes">Get a simple explanation of your car’s error codes in your language, how serious they are, likely causes (cheapest fixes first) and estimated repair costs.</p>
-<div class="shots"><img src="img/f-h1.jpg" data-i18n="healthAlt" alt="Car health screen with a check engine warning and 1 code" loading="lazy"><img src="img/f-h4.jpg" data-i18n="codeAlt" alt="P0420 explained in your language" loading="lazy"></div></div>
+<div class="shots"><img src="img/n-health.jpg" data-i18n="healthAlt" alt="Car health screen with a check engine warning and 1 code" loading="lazy"><img src="img/n-code.jpg" data-i18n="codeAlt" alt="P0420 explained in your language" loading="lazy"></div></div>
 <div class="f ai"><h3 data-i18n="reports">🤖 AI car reports · 36 reports in 11 languages</h3>
 <p data-i18n="request">Ente Vandi turns scan codes, live readings, km and car model into a report request. It’s free with your own AI app account.</p>
 <div class="how">
@@ -104,35 +111,46 @@ main{position:relative;overflow-wrap:anywhere}
 <li data-i18n="estimate">Estimated local repair costs</li><li data-i18n="first">What to check first</li><li data-i18n="message">A message for your mechanic</li>
 </ul>
 <p class="langs" data-i18n="languages">Report languages · മലയാളം · English · हिन्दी · தமிழ் · ಕನ್ನಡ · తెలుగు · मराठी · বাংলা · ગુજરાતી · Español · Português (Brasil)</p>
-<div class="shots"><img src="img/f-h2.jpg" data-i18n="chooseAlt" alt="Choose an AI report" loading="lazy"><img src="img/f-r1.jpg" data-i18n="statusAlt" alt="Sample report showing advice and status" loading="lazy"><img src="img/f-r2.jpg" data-i18n="causeAlt" alt="Sample causes, costs and message for the mechanic" loading="lazy"></div>
+<div class="shots"><img src="img/n-ai.jpg" data-i18n="chooseAlt" alt="Choose an AI report" loading="lazy"><img src="img/n-sample.jpg" data-i18n="statusAlt" alt="Sample report showing advice and status" loading="lazy"><img src="img/f-r2.jpg" data-i18n="causeAlt" alt="Sample causes, costs and message for the mechanic" loading="lazy"></div>
 <div class="en" style="margin-top:8px" data-i18n="caution">⚠️ AI can be wrong. Use this as guidance and get a mechanic’s diagnosis. The examples are fictional.</div>
 </div>
-<div class="f"><h3 data-i18n="scan">🔍 Scan before buying a used car</h3>
+<div class="f"><img class="art" src="img/a-used.jpg" alt="" width="900" height="675" loading="lazy">
+<h3 data-i18n="scan">🔍 Scan before buying a used car</h3>
 <p data-i18n="score">Did the seller clear codes to hide a fault? Get a score and questions to ask based on permanent codes, readiness tests, km since codes were cleared and the VIN.</p>
-<div class="shots"><img src="img/f-u1.jpg" data-i18n="scoreAlt" alt="Used car score of 40 with warnings" loading="lazy"><img src="img/f-u4.jpg" data-i18n="ecuAlt" alt="Engine computer checklist" loading="lazy"></div></div>
+<div class="shots"><img src="img/n-used.jpg" data-i18n="scoreAlt" alt="Used car score of 40 with warnings" loading="lazy"><img src="img/n-checks.jpg" data-i18n="ecuAlt" alt="Engine computer checklist" loading="lazy"></div></div>
+<div class="f game" id="game"><img class="art" src="img/a-game.jpg" alt="" width="900" height="675" loading="lazy">
+<h3 data-i18n="game">🐘 Munnar hill drive: a 3D game inside the app</h3>
+<p data-i18n="gameD"></p>
+<div class="shots"><img src="img/g-elephant.jpg" data-i18n="gameAlt" alt="Scenes from the Munnar hill drive game" loading="lazy"><img src="img/g-drive.jpg" alt="" loading="lazy"><img src="img/g-tea.jpg" alt="" loading="lazy"><img src="img/g-falls.jpg" alt="" loading="lazy"></div>
+<div class="en" data-i18n="gameSafe"></div>
+<div class="cr">3D vehicles: “Generic passenger car pack” by Comrade1280, “Kiri ’86” by Daniel Zhabotinsky, “Ksrtc bus” by Meshmill · CC BY 4.0, sketchfab.com, modified</div></div>
 <div class="f"><h3 data-i18n="details">📊 Details for mechanics</h3>
 <p data-i18n="sensors">Freeze frame, fuel trims, live graphs, all sensors, km and engine hours since codes were cleared.</p>
-<div class="shots"><img src="img/f-h6.jpg" data-i18n="detailsAlt" alt="Advanced details" loading="lazy"><img src="img/f-g1.jpg" data-i18n="graphs" alt="Live graphs" loading="lazy"></div></div>
+<div class="shots"><img src="img/f-h6.jpg" data-i18n="detailsAlt" alt="Advanced details" loading="lazy"><img src="img/n-graphs.jpg" data-i18n="graphs" alt="Live graphs" loading="lazy"></div></div>
 <div class="f"><h3 data-i18n="dashboard">🚗 Live dashboard and trips</h3>
 <p data-i18n="live">See speed, RPM, coolant, battery and km/l. Even without an adapter you get GPS speed and trip distance in km.</p>
-<div class="shots"><img src="img/f-d1.jpg" data-i18n="speed" alt="Speedometer" loading="lazy"><img src="img/f-d2.jpg" data-i18n="tiles" alt="Live engine readings" loading="lazy"></div></div>
+<div class="shots"><img src="img/n-speed.jpg" data-i18n="speed" alt="Speedometer" loading="lazy"><img src="img/n-tiles.jpg" data-i18n="tiles" alt="Live engine readings" loading="lazy"></div></div>
 <div class="f"><h3 data-i18n="camera">🎥 Dashcam</h3>
 <p data-i18n="record">Records in the background and saves a clip on impact. Videos stay on your phone and are never uploaded.</p>
 <div class="shots"><img src="img/f-c2.jpg" data-i18n="recordAlt" alt="Dashcam recording" loading="lazy"></div></div>
 <div class="f"><h3 data-i18n="expenses">💰 Expenses and reminders</h3>
 <p data-i18n="track">Track fuel, service, tolls, washes and mileage. Get oil change, insurance and PUC reminders and Parivahan shortcuts for PUC, e-Challan and Vahan.</p>
-<div class="shots"><img src="img/f-e6.jpg" data-i18n="expensesAlt" alt="Expense summary" loading="lazy"><img src="img/f-e7.jpg" data-i18n="reminders" alt="Reminders and Parivahan shortcuts" loading="lazy"></div></div>
+<div class="shots"><img src="img/f-e6.jpg" data-i18n="expensesAlt" alt="Expense summary" loading="lazy"><img src="img/n-rem.jpg" data-i18n="reminders" alt="Reminders and Parivahan shortcuts" loading="lazy"></div></div>
 </section>
 <div class="card"><h2 data-i18n="connect">Connect the scanner</h2>
 <ol><li data-i18n="plug">Plug the adapter into the OBD port below the steering wheel and start the engine.</li><li data-i18n="pair">Pair <b>OBDII / OBD2</b> in your phone’s Bluetooth settings (PIN 1234 / 0000) or select “Find a BLE adapter” in the app.</li><li data-i18n="find">Ente Vandi → <b>Connect adapter</b></li></ol>
 <div class="en" data-i18n="compatibility">Works best with cars from around 2012 onwards. Some older cars won’t connect.</div>
 <p style="margin:10px 0 0" data-i18n="read">🔒 Ente Vandi <b>only reads data</b>. It never changes your car, clears codes or programs anything.</p>
 </div>
-<p style="margin-top:18px"><small><a href="https://play.google.com/store/apps/details?id=in.aitechvartha.cardash" data-i18n="beta">Google Play</a> · <a href="../cardash-app/privacy.html" data-i18n="privacy">Privacy</a> · <a href="../cardash-app/terms.html" data-i18n="terms">Terms</a> · <a href="../" data-i18n="apps">AI Tech Vartha apps</a></small></p>
+<p style="margin-top:18px"><small><a href="https://play.google.com/store/apps/details?id=in.aitechvartha.cardash" data-i18n="beta">Google Play</a> · <a href="../cardash-app/privacy.html" data-i18n="privacy">Privacy</a> · <a href="../cardash-app/terms.html" data-i18n="terms">Terms</a> · <a href="../" data-i18n="apps">AI Tech Vartha apps</a><br>Illustrations made with AI (Gemini). App and game screens are real.</small></p>
 </main>
 <script>
 const messages = {
   "en": {
+    "game": "🐘 Munnar hill drive: a 3D game inside the app",
+    "gameD": "Drive from Neriamangalam bridge up to Vattavada, past waterfalls and tea gardens. When the elephant crosses the road, wait. Don’t honk!",
+    "gameAlt": "Scenes from the Munnar hill drive game",
+    "gameSafe": "Open it from the Community tab. Play only when parked.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -259,6 +277,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "ml": {
+    "game": "🐘 Munnar hill drive: ആപ്പിനുള്ളിൽ ഒരു 3D ഗെയിം",
+    "gameD": "നേര്യമംഗലം പാലം മുതൽ വട്ടവട വരെ, വെള്ളച്ചാട്ടങ്ങളും തേയിലത്തോട്ടങ്ങളും കണ്ട് ഓടിക്കാം. ആന റോഡ് കടക്കുമ്പോൾ കാത്തുനിൽക്കണം. ഹോൺ അടിക്കല്ലേ!",
+    "gameAlt": "Munnar hill drive ഗെയിമിലെ ദൃശ്യങ്ങൾ",
+    "gameSafe": "Community ടാബിൽ നിന്ന് തുറക്കാം. വണ്ടി പാർക്ക് ചെയ്തിട്ട് മാത്രം കളിക്കൂ.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -385,6 +407,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "hi": {
+    "game": "🐘 मुन्नार हिल ड्राइव: ऐप के अंदर एक 3D गेम",
+    "gameD": "नेरियामंगलम पुल से वट्टवडा तक ड्राइव करें, झरनों और चाय के बागानों के बीच से। जब हाथी सड़क पार करे, तो रुकें। हॉर्न न बजाएं!",
+    "gameAlt": "मुन्नार हिल ड्राइव गेम के दृश्य",
+    "gameSafe": "इसे Community टैब से खोलें। सिर्फ गाड़ी पार्क होने पर ही खेलें।",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -511,6 +537,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "ta": {
+    "game": "🐘 மூணார் ஹில் டிரைவ்: ஆப்பிற்குள் ஒரு 3D கேம்",
+    "gameD": "நேரியமங்கலம் பாலத்திலிருந்து வட்டவடா வரை, அருவிகள் மற்றும் தேயிலைத் தோட்டங்களைத் தாண்டி ஓட்டுங்கள். யானை சாலையைக் கடக்கும்போது காத்திருங்கள். ஹாரன் அடிக்காதீர்கள்!",
+    "gameAlt": "மூணார் ஹில் டிரைவ் கேமின் காட்சிகள்",
+    "gameSafe": "Community டேபில் இருந்து திறக்கவும். வண்டியை பார்க் செய்த பிறகு மட்டும் விளையாடுங்கள்.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -637,6 +667,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "te": {
+    "game": "🐘 మున్నార్ హిల్ డ్రైవ్: యాప్‌లోనే ఒక 3D గేమ్",
+    "gameD": "నేరియమంగళం బ్రిడ్జి నుండి వట్టవడ వరకు, జలపాతాలు మరియు టీ తోటల మీదుగా డ్రైవ్ చేయండి. ఏనుగు రోడ్డు దాటుతున్నప్పుడు ఆగండి. హారన్ కొట్టకండి!",
+    "gameAlt": "మున్నార్ హిల్ డ్రైవ్ గేమ్ దృశ్యాలు",
+    "gameSafe": "Community ట్యాబ్ నుండి దీన్ని తెరవండి. కారు పార్క్ చేసినప్పుడు మాత్రమే ఆడండి.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -763,6 +797,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "kn": {
+    "game": "🐘 ಮುನ್ನಾರ್ ಹಿಲ್ ಡ್ರೈವ್: ಆ್ಯಪ್ ಒಳಗೇ ಒಂದು 3D ಗೇಮ್",
+    "gameD": "ನೇರಿಯಮಂಗಲಂ ಸೇತುವೆಯಿಂದ ವಟ್ಟವಡದವರೆಗೆ, ಜಲಪಾತಗಳು ಮತ್ತು ಟೀ ತೋಟಗಳ ನಡುವೆ ಡ್ರೈವ್ ಮಾಡಿ. ಆನೆ ರಸ್ತೆ ದಾಟುವಾಗ ಕಾಯಿರಿ. ಹಾರ್ನ್ ಮಾಡಬೇಡಿ!",
+    "gameAlt": "ಮುನ್ನಾರ್ ಹಿಲ್ ಡ್ರೈವ್ ಗೇಮ್‌ನ ದೃಶ್ಯಗಳು",
+    "gameSafe": "Community ಟ್ಯಾಬ್‌ನಿಂದ ಇದನ್ನು ತೆರೆಯಿರಿ. ಗಾಡಿ ಪಾರ್ಕ್ ಮಾಡಿದಾಗ ಮಾತ್ರ ಆಡಿ.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -889,6 +927,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "mr": {
+    "game": "🐘 मुन्नार हिल ड्राइव्ह: अ‍ॅपमधील एक 3D गेम",
+    "gameD": "नेरियामंगलम पुलापासून वट्टवडापर्यंत, धबधबे आणि चहाच्या मळ्यांमधून ड्राइव्ह करा. हत्ती रस्ता ओलांडत असताना थांबा. हॉर्न वाजवू नका!",
+    "gameAlt": "मुन्नार हिल ड्राइव्ह गेमची दृश्ये",
+    "gameSafe": "Community टॅबमधून हा गेम उघडा. गाडी पार्क केलेली असतानाच खेळा.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -1015,6 +1057,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "bn": {
+    "game": "🐘 মুন্নার হিল ড্রাইভ: অ্যাপের ভেতরেই একটি 3D গেম",
+    "gameD": "নেরিয়ামঙ্গলম ব্রিজ থেকে ভাট্টাভাডা পর্যন্ত ড্রাইভ করুন, জলপ্রপাত আর চা বাগানের পাশ দিয়ে। হাতি রাস্তা পার হলে অপেক্ষা করুন। হর্ন দেবেন না!",
+    "gameAlt": "মুন্নার হিল ড্রাইভ গেমের দৃশ্য",
+    "gameSafe": "Community ট্যাব থেকে এটি খুলুন। শুধু গাড়ি পার্ক করা অবস্থায় খেলুন।",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -1141,6 +1187,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "gu": {
+    "game": "🐘 મુન્નાર હિલ ડ્રાઇવ: એપની અંદર એક 3D ગેમ",
+    "gameD": "નેરિયામંગલમ બ્રિજથી વટ્ટાવડા સુધી, ધોધ અને ચાના બગીચાઓ પાસેથી ડ્રાઇવ કરો. જ્યારે હાથી રસ્તો ઓળંગે ત્યારે રાહ જુઓ. હોર્ન ન વગાડશો!",
+    "gameAlt": "મુન્નાર હિલ ડ્રાઇવ ગેમના દ્રશ્યો",
+    "gameSafe": "તેને Community ટૅબમાંથી ખોલો. ફક્ત ગાડી પાર્ક કરેલી હોય ત્યારે જ રમો.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -1267,6 +1317,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "es": {
+    "game": "🐘 Munnar hill drive: un juego 3D dentro de la app",
+    "gameD": "Conduce desde el puente de Neriamangalam hasta Vattavada, pasando por cascadas y plantaciones de té. Cuando el elefante cruce la carretera, espera. ¡No toques la bocina!",
+    "gameAlt": "Escenas del juego Munnar hill drive",
+    "gameSafe": "Ábrelo desde la pestaña Community. Juega solo cuando estés estacionado.",
     "one": "1",
     "two": "2",
     "three": "3",
@@ -1393,6 +1447,10 @@ const messages = {
     "brand": "<span>Ente</span> Vandi"
   },
   "pt": {
+    "game": "🐘 Munnar hill drive: um jogo 3D dentro do app",
+    "gameD": "Dirija da ponte de Neriamangalam até Vattavada, passando por cachoeiras e plantações de chá. Quando o elefante atravessar a estrada, espere. Não buzine!",
+    "gameAlt": "Cenas do jogo Munnar hill drive",
+    "gameSafe": "Abra pela aba Community. Jogue apenas quando estiver estacionado.",
     "one": "1",
     "two": "2",
     "three": "3",
