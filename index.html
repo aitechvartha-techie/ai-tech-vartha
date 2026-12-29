@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Tech Vartha Apps</title>
+<title>AI Tech Vartha: free apps, AI tools and gadgets</title>
 <meta name="description" content="AI Tech Vartha-യുടെ ഫ്രീ ആപ്പുകളും ടൂളുകളും. Free apps and tools from AI Tech Vartha.">
 <meta property="og:title" content="AI Tech Vartha · ഫ്രീ ആപ്പുകൾ">
 <meta property="og:description" content="ഫ്രീ ആണ്, ലോഗിൻ വേണ്ട. Free, no login.">
-<meta property="og:image" content="assets/logo.png">
+<meta property="og:image" content="https://aitechvartha-techie.github.io/ai-tech-vartha/assets/logo.png">
 <link rel="icon" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <meta name="theme-color" content="#e7f0f5">
@@ -44,6 +44,19 @@ footer{margin-top:30px;text-align:center}
 .soc a:hover{border-color:var(--brand);color:var(--brand)}
 .soc svg{width:20px;height:20px;fill:currentColor}
 .fine{color:var(--mute);font-size:12px;margin-top:14px}
+main{display:flex;flex-direction:column}
+.giz{background:#0b1a2e;color:#fff;border-radius:22px;padding:18px 16px 14px;margin-top:22px}
+.gh{display:flex;align-items:center;gap:10px;font-size:22px}
+.gd{margin:2px 0 14px;color:#c3d3e2;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{color:#fff;text-decoration:none;font-size:13px;font-weight:600;text-align:center;line-height:1.3}
+.tile img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:6px}
+.cta{display:block;margin-top:14px;padding:12px;border-radius:12px;background:var(--brand2);color:#06202e;font-weight:700;text-align:center;text-decoration:none}
+.gn{margin:10px 0 0;color:#9fb3c6;font-size:12.5px;text-align:center}
+html[lang=ml] .car{order:-1}
+summary{cursor:pointer;margin:28px 0 10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-weight:700}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+html[lang=en] .mlonly{display:none!important}
 </style>
 </head>
 <body>
@@ -56,51 +69,74 @@ footer{margin-top:30px;text-align:center}
   </header>
 
 
-  <h2 data-t="apps"></h2>
+  <main>
+  <section class="giz">
+    <div class="gh"><b>Gizmake</b><span class="badge" data-t="new"></span></div>
+    <p class="gd" data-t="gizD"></p>
+    <div class="tiles">
+      <a class="tile" href="https://gizmake.pages.dev/#/project/game-hider"><img src="assets/giz-game-hider.jpg" alt="" width="360" height="486"><span data-t="gHide"></span></a>
+      <a class="tile" href="https://gizmake.pages.dev/#/project/reel-remote"><img src="assets/giz-reel-remote.jpg" alt="" width="360" height="486"><span data-t="gRem"></span></a>
+      <a class="tile" href="https://gizmake.pages.dev/#/project/door-camera"><img src="assets/giz-door-camera.jpg" alt="" width="360" height="486"><span data-t="gDoor"></span></a>
+    </div>
+    <a class="cta" href="https://gizmake.pages.dev/"><span data-t="gizGo"></span> ›</a>
+    <p class="gn" data-t="gizN"></p>
+  </section>
+  <section class="car">
+  <h2 data-t="car"></h2>
   <div class="list">
     <a class="app" href="ente-vandi/">
       <span class="ico">🚗</span>
       <span class="txt"><span class="t"><span data-t="evT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="evD"></span></span>
       <span class="go">›</span>
     </a>
-    <a class="app" href="https://aitv-voice.cardash-backend.workers.dev/">
-      <span class="ico">🤖</span>
-      <span class="txt"><span class="t"><span data-t="fuT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="fuD"></span></span>
+  </div>
+  </section>
+  <section class="ai">
+  <h2 data-t="ai"></h2>
+  <div class="list">
+    <a class="app" href="phone-check/">
+      <span class="ico">📱</span>
+      <span class="txt"><span class="t"><span data-t="pcT"></span></span><span class="d" data-t="pcD"></span></span>
       <span class="go">›</span>
     </a>
     <a class="app" href="server/">
       <span class="ico">🖥️</span>
-      <span class="txt"><span class="t"><span data-t="svT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="svD"></span></span>
-      <span class="go">›</span>
-    </a>
-    <a class="app" href="kochi/">
-      <span class="ico">✈️</span>
-      <span class="txt"><span class="t"><span data-t="kochiT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="kochiD"></span></span>
-      <span class="go">›</span>
-    </a>
-    <a class="app" href="phone-check/">
-      <span class="ico">📱</span>
-      <span class="txt"><span class="t"><span data-t="pcT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="pcD"></span></span>
-      <span class="go">›</span>
-    </a>
-    <a class="app" href="kuri/">
-      <span class="ico">🪙</span>
-      <span class="txt"><span class="t" data-t="kuriT"></span><span class="d" data-t="kuriD"></span></span>
-      <span class="go">›</span>
-    </a>
-    <a class="app" href="starship/">
-      <span class="ico">🚀</span>
-      <span class="txt"><span class="t"><span data-t="shipT"></span><span class="badge" data-t="new"></span></span><span class="d" data-t="shipD"></span></span>
-      <span class="go">›</span>
-    </a>
-    <a class="app" href="https://aitechvartha-pdf.pages.dev">
-      <span class="ico">📄</span>
-      <span class="txt"><span class="t" data-t="pdfT"></span><span class="d" data-t="pdfD"></span></span>
+      <span class="txt"><span class="t"><span data-t="svT"></span></span><span class="d" data-t="svD"></span></span>
       <span class="go">›</span>
     </a>
     <a class="app" href="https://aitechvartha-cartoon.pages.dev">
       <span class="ico">🎬</span>
       <span class="txt"><span class="t" data-t="toonT"></span><span class="d" data-t="toonD"></span></span>
+      <span class="go">›</span>
+    </a>
+    <a class="app" href="https://aitv-voice.cardash-backend.workers.dev/">
+      <span class="ico">🤖</span>
+      <span class="txt"><span class="t"><span data-t="fuT"></span></span><span class="d" data-t="fuD"></span></span>
+      <span class="go">›</span>
+    </a>
+  </div>
+  </section>
+  <section class="games">
+  <h2 data-t="games"></h2>
+  <div class="list">
+    <a class="app" href="kochi/">
+      <span class="ico">✈️</span>
+      <span class="txt"><span class="t"><span data-t="kochiT"></span></span><span class="d" data-t="kochiD"></span></span>
+      <span class="go">›</span>
+    </a>
+    <a class="app" href="starship/">
+      <span class="ico">🚀</span>
+      <span class="txt"><span class="t"><span data-t="shipT"></span></span><span class="d" data-t="shipD"></span></span>
+      <span class="go">›</span>
+    </a>
+  </div>
+  </section>
+  <section class="tools">
+  <h2 data-t="tools"></h2>
+  <div class="list">
+    <a class="app" href="https://aitechvartha-pdf.pages.dev">
+      <span class="ico">📄</span>
+      <span class="txt"><span class="t" data-t="pdfT"></span><span class="d" data-t="pdfD"></span></span>
       <span class="go">›</span>
     </a>
     <a class="app" href="https://aitechvartha-techie.github.io/album-picker/">
@@ -113,9 +149,15 @@ footer{margin-top:30px;text-align:center}
       <span class="txt"><span class="t" data-t="bgmT"></span><span class="d" data-t="bgmD"></span></span>
       <span class="go">›</span>
     </a>
+    <a class="app" href="kuri/">
+      <span class="ico">🪙</span>
+      <span class="txt"><span class="t" data-t="kuriT"></span><span class="d" data-t="kuriD"></span></span>
+      <span class="go">›</span>
+    </a>
   </div>
-
-  <h2 data-t="packs"></h2>
+  </section>
+  <details class="packs">
+  <summary><span data-t="packs"></span></summary>
   <div class="list">
     <a class="app" href="https://github.com/aitechvartha-techie/ai-tech-vartha/tree/main/unclaimed">
       <span class="ico">💰</span>
@@ -148,15 +190,17 @@ footer{margin-top:30px;text-align:center}
       <span class="go">›</span>
     </a>
   </div>
+  </details>
+  </main>
 
   <p class="note" data-t="note"></p>
 
   <footer>
     <div data-t="follow"></div>
     <div class="soc">
-      <a href="https://www.instagram.com/ai_tech_vartha/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
-      <a href="https://www.youtube.com/@aitechvartha" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
-      <a href="https://www.facebook.com/1419285704602314" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg></a>
+      <a data-en="https://www.instagram.com/aitechvartha.english/" href="https://www.instagram.com/ai_tech_vartha/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-9.6a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
+      <a data-en="https://www.youtube.com/@aitechvartha.english" href="https://www.youtube.com/@aitechvartha" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+      <a class="mlonly" href="https://www.facebook.com/1419285704602314" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg></a>
     </div>
     <p class="fine" data-t="fine"></p>
   </footer>
@@ -164,10 +208,11 @@ footer{margin-top:30px;text-align:center}
 <script>
 const T = {
   ml: {
-    sub: 'ഫ്രീ ആപ്പുകളും ടൂളുകളും · ലോഗിൻ വേണ്ട',
-    
-    apps: 'ആപ്പുകൾ', packs: 'ഫ്രീ പാക്കുകൾ', new: 'പുതിയത്',
-    evT: 'Ente Vandi (beta)', evD: 'കാറിന്റെ engine പ്രശ്നം മലയാളത്തിൽ, AI car reports, used car scan. Play Store beta (Android)',
+    sub: 'ഫ്രീ ആപ്പുകളും ടൂളുകളും ഗാഡ്ജറ്റുകളും',
+    gizD: 'സ്വന്തമായി ഉണ്ടാക്കാവുന്ന ഗാഡ്ജറ്റുകൾ (English)', gHide: 'Game Hider', gRem: 'Reel Remote', gDoor: 'Door Camera',
+    gizGo: 'Gizmake തുറക്കൂ', gizN: 'Guide ഫ്രീ ആണ്. Steps-ഉം code-ഉം കാണാൻ Google login വേണം.',
+    car: 'കാർ', ai: 'AI', games: 'ഗെയിമുകൾ', tools: 'ടൂളുകൾ', packs: 'ഫ്രീ പാക്കുകൾ', new: 'പുതിയത്',
+    evT: 'Ente Vandi', evD: 'കാറിന്റെ engine പ്രശ്നം മലയാളത്തിൽ, AI car reports, used car scan. Android, Play Store-ൽ',
     fuT: 'AI നമ്മുടെ ഭാവിയെ എങ്ങനെ മാറ്റും?', fuD: 'AI-ക്ക് ഒരു limit വേണോ? 3D-യിൽ രണ്ട് ഭാവി കാണൂ, വോട്ട് ചെയ്യൂ, പേരില്ലാതെ അഭിപ്രായം എഴുതൂ',
     kochiT: 'Kochi: No Take Off (game)', kochiD: 'Jet അടിച്ചുമാറ്റി villain രക്ഷപ്പെടുന്നു. പൊങ്ങുന്നതിന് മുന്നേ ഇടിച്ചു വീഴ്ത്താമോ? Leaderboard-ഉം ഉണ്ട്',
     shipT: 'Starship-നെ പിടിക്കാമോ? (game)', shipD: 'SpaceX Starship Flight 15 എങ്ങനെ നടന്നു എന്ന് കണ്ട്, അവസാനം ആ catch നിങ്ങൾ തന്നെ ചെയ്യൂ',
@@ -186,17 +231,18 @@ const T = {
     loopT: 'ലൂപ്പ് പാക്ക്', loopD: 'AI ജോലി പകുതിയിൽ നിർത്താതെ മുഴുവൻ ചെയ്യിക്കാൻ',
     note: 'പുതിയ ആപ്പുകൾ വരുമ്പോൾ ഇവിടെ ചേർക്കും.',
     follow: 'പുതിയ AI ടൂളുകൾക്ക് follow ചെയ്യൂ',
-    fine: 'എല്ലാം ഫ്രീ. സാമ്പത്തിക/നിയമ ഉപദേശമല്ല; കണക്കുകൾ ഏകദേശമാണ്.'
+    fine: 'എല്ലാം ഫ്രീ. ഗാഡ്ജറ്റ് പാർട്സ് വാങ്ങണം. സാമ്പത്തിക/നിയമ ഉപദേശമല്ല; കണക്കുകൾ ഏകദേശമാണ്.'
   },
   en: {
-    sub: 'Free apps and tools · no login',
-    
-    apps: 'Apps', packs: 'Free packs', new: 'New',
-    evT: 'Ente Vandi (beta)', evD: 'Car health in Malayalam, AI car reports, used-car scan. Play Store beta (Android)',
+    sub: 'AI + gadgets you can build',
+    gizD: 'Build your own gadgets, step by step', gHide: 'Game Hider', gRem: 'Reel Remote', gDoor: 'Door Camera',
+    gizGo: 'Open Gizmake', gizN: 'Guides are free. Log in with Google to see the steps and code.',
+    car: 'Car', ai: 'Try AI', games: 'Games', tools: 'Tools', packs: 'Free AI packs', new: 'New',
+    evT: 'Ente Vandi: car health app', evD: 'See what your car is telling you, get AI car reports and check a used car. Android',
     fuT: 'How will AI change our future?', fuD: 'Does AI need a limit? See two futures in 3D, vote and write your opinion without your name',
     kochiT: 'Kochi: No Take Off (game)', kochiD: 'A villain is escaping in a stolen jet. Bring it down before it lifts off. With a leaderboard',
     shipT: 'Catch the Starship (game)', shipD: 'Watch how SpaceX Starship Flight 15 happened, then make the catch yourself',
-    svT: 'Old phone → kutti server', svD: 'PSC alerts, price drops, gold rate + rain, bill reminders, internet-down report, movies on TV. No root, free',
+    svT: 'Turn an old phone into a mini server', svD: 'Price drops, gold rate + rain, bill reminders, internet-down report, movies on TV. No root, free',
     pcT: 'Old phone slow?', pcD: 'Let Claude check it: RAM, background apps, hidden junk. Plus steps you can do without a computer',
     kuriT: 'Kuri Calculator', kuriD: 'Which month should you take your chitty? See in rupees if it beats a loan or an FD',
     pdfT: 'PDF Tools', pdfD: 'Merge, split and compress PDFs. Your files never leave your device',
@@ -211,14 +257,17 @@ const T = {
     loopT: 'LOOP pack', loopD: 'Make AI finish the whole job instead of stopping halfway',
     note: 'New apps get added here.',
     follow: 'Follow for new AI tools',
-    fine: 'All free. Not financial or legal advice; numbers are estimates.'
+    fine: 'All free to use. Gadget parts cost extra. Not financial or legal advice; numbers are estimates.'
   }
 };
 let L = 'ml';
 try { L = localStorage.getItem('atv-lang') || 'ml'; } catch (e) {}
+const q = new URLSearchParams(location.search).get('lang'); // ?lang=en = link for the English channel
+if (q === 'en' || q === 'ml') L = q;
 function apply(){
   document.documentElement.lang = L;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[L][el.dataset.t]; });
+  document.querySelectorAll('[data-en]').forEach(a => { a.dataset.ml = a.dataset.ml || a.href; a.href = L === 'en' ? a.dataset.en : a.dataset.ml; });
   document.getElementById('lang').textContent = L === 'ml' ? 'English' : 'മലയാളം';
 }
 document.getElementById('lang').onclick = () => {
