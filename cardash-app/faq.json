@@ -1,0 +1,282 @@
+{
+ "version": 5,
+ "updated": "2026-12-26",
+ "items": [
+  {
+   "id": "obd",
+   "top": true,
+   "q": {
+    "en": "Which OBD adapter should I use?",
+    "ml": "ഏത് OBD adapter ആണ് ഉപയോഗിക്കേണ്ടത്?",
+    "hi": "मुझे कौन सा OBD अडैप्टर इस्तेमाल करना चाहिए?",
+    "ta": "எந்த OBD அடாப்டரைப் பயன்படுத்த வேண்டும்?",
+    "te": "నేను ఏ OBD అడాప్టర్ వాడాలి?",
+    "kn": "ನಾನು ಯಾವ OBD ಅಡಾಪ್ಟರ್ ಬಳಸಬೇಕು?",
+    "mr": "मी कोणता OBD अ‍ॅडॅप्टर वापरावा?",
+    "bn": "আমার কোন OBD অ্যাডাপ্টার ব্যবহার করা উচিত?",
+    "gu": "મારે કયું OBD ઍડૅપ્ટર વાપરવું જોઈએ?",
+    "es": "¿Qué adaptador OBD debo usar?",
+    "pt": "Qual adaptador OBD devo usar?"
+   },
+   "a": {
+    "en": "Ente Vandi works with ELM327 OBD-II adapters: Bluetooth, BLE or Wi-Fi. Bluetooth is the easiest to set up. Buy from a seller with good reviews. Branded scanners that work only with their own app will not work with Ente Vandi. We test the app with a Bluetooth ELM327 V1.5 adapter. What to check: it fits the port firmly, does not get hot, has an on-off switch or goes to sleep by itself, and the seller accepts returns. Ente Vandi does not make, sell or guarantee any adapter; warranty and returns are through the seller. The video explains this.",
+    "ml": "Ente Vandi ELM327 OBD-II adapters-ൽ work ചെയ്യും: Bluetooth, BLE, Wi-Fi. Setup ചെയ്യാൻ ഏറ്റവും എളുപ്പം Bluetooth ആണ്. നല്ല reviews ഉള്ള seller-ൽ നിന്ന് വാങ്ങൂ. സ്വന്തം app-ൽ മാത്രം പ്രവർത്തിക്കുന്ന branded scanners Ente Vandi-യിൽ work ചെയ്യില്ല. ഞങ്ങൾ app test ചെയ്യുന്നത് ഒരു Bluetooth ELM327 V1.5 adapter-ൽ ആണ്. ശ്രദ്ധിക്കേണ്ടത്: port-ൽ നന്നായി ഉറച്ചിരിക്കണം, ചൂടാകരുത്, on-off switch ഉള്ളതോ തനിയെ sleep ആകുന്നതോ നല്ലത്, return എടുക്കുന്ന seller ആയിരിക്കണം. Ente Vandi ഒരു adapter-ഉം ഉണ്ടാക്കുകയോ വിൽക്കുകയോ guarantee ചെയ്യുകയോ ഇല്ല; warranty-ഉം return-ഉം seller വഴിയാണ്. Video-യിൽ ഇത് വിശദമായി ഉണ്ട്.",
+    "hi": "Ente Vandi तीन तरह के ELM327 OBD-II अडैप्टर के साथ काम करता है: Bluetooth, BLE या Wi-Fi। Bluetooth का सेटअप सबसे आसान है। ऐसे विक्रेता से खरीदें जिसे अच्छी रेटिंग और समीक्षाएँ मिली हों। जो ब्रांडेड स्कैनर सिर्फ़ अपने ही app के साथ चलते हैं, वे Ente Vandi के साथ काम नहीं करेंगे। हम Bluetooth ELM327 V1.5 अडैप्टर से app की जाँच करते हैं। क्या देखें: पोर्ट में मज़बूती से फिट हो, गरम न हो, on-off स्विच हो या अपने-आप sleep हो जाए, और विक्रेता रिटर्न लेता हो। Ente Vandi कोई adapter नहीं बनाता, बेचता या उसकी गारंटी नहीं देता; वारंटी और रिटर्न विक्रेता के ज़रिए होते हैं। वीडियो में यह समझाया गया है।",
+    "ta": "Ente Vandi, Bluetooth, BLE அல்லது Wi-Fi வகை ELM327 OBD-II அடாப்டர்களுடன் வேலை செய்யும். இதில் Bluetooth அமைப்பதுதான் மிகவும் எளிது. வாங்கியவர்கள் நல்ல விமர்சனங்கள் கொடுத்த விற்பனையாளரிடம் வாங்குங்கள். அந்தந்த நிறுவனத்தின் சொந்த app உடன் மட்டுமே வேலை செய்யும் பிராண்டட் ஸ்கேனர்கள் Ente Vandi உடன் வேலை செய்யாது. Bluetooth ELM327 V1.5 அடாப்டரைப் பயன்படுத்தி இந்த app எப்படி வேலை செய்கிறது என்று சோதிக்கிறோம். கவனிக்க வேண்டியவை: port-இல் உறுதியாகப் பொருந்த வேண்டும், சூடாகக் கூடாது, on-off சுவிட்ச் இருக்க வேண்டும் அல்லது தானாக sleep ஆக வேண்டும், விற்பவர் return ஏற்க வேண்டும். Ente Vandi எந்த adapter-ஐயும் தயாரிப்பதோ விற்பதோ உத்தரவாதம் தருவதோ இல்லை; warranty, return விற்பவர் மூலம். வீடியோவில் இது விளக்கப்பட்டுள்ளது.",
+    "te": "Ente Vandi, Bluetooth, BLE లేదా Wi-Fi రకం ELM327 OBD-II అడాప్టర్లతో పనిచేస్తుంది. వీటిలో Bluetooth సెటప్ చేయడం అన్నిటికంటే సులభం. మంచి రివ్యూలు ఉన్న అమ్మకందారుడి దగ్గర కొనండి. తమ సొంత app తో మాత్రమే పనిచేసే బ్రాండెడ్ స్కానర్లు Ente Vandi తో పనిచేయవు. మేము Bluetooth ELM327 V1.5 అడాప్టర్‌తో ఈ app ను పరీక్షిస్తాం. చూడాల్సినవి: port‌లో గట్టిగా సరిపోవాలి, వేడెక్కకూడదు, on-off స్విచ్ ఉండాలి లేదా దానంతట అదే sleep అవ్వాలి, అమ్మేవారు return తీసుకోవాలి. Ente Vandi ఏ adapter‌నీ తయారు చేయదు, అమ్మదు, గ్యారంటీ ఇవ్వదు; warranty, return అమ్మేవారి ద్వారానే. వీడియోలో ఇది వివరించాం.",
+    "kn": "Ente Vandi, Bluetooth, BLE ಅಥವಾ Wi-Fi ಮಾದರಿಯ ELM327 OBD-II ಅಡಾಪ್ಟರ್‌ಗಳ ಜೊತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಇವುಗಳಲ್ಲಿ Bluetooth ಸೆಟಪ್ ಮಾಡುವುದು ಅತ್ಯಂತ ಸುಲಭ. ಖರೀದಿಸಿದವರಿಂದ ಒಳ್ಳೆಯ ವಿಮರ್ಶೆ ಪಡೆದ ಮಾರಾಟಗಾರರಿಂದ ಕೊಳ್ಳಿ. ತಮ್ಮದೇ app ಜೊತೆ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುವ ಬ್ರ್ಯಾಂಡೆಡ್ ಸ್ಕ್ಯಾನರ್‌ಗಳು Ente Vandi ಜೊತೆ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ನಾವು Bluetooth ELM327 V1.5 ಅಡಾಪ್ಟರ್ ಬಳಸಿ ಈ app ಅನ್ನು ಪರೀಕ್ಷಿಸುತ್ತೇವೆ. ಗಮನಿಸಬೇಕಾದವು: port‌ಗೆ ಗಟ್ಟಿಯಾಗಿ ಕೂರಬೇಕು, ಬಿಸಿಯಾಗಬಾರದು, on-off ಸ್ವಿಚ್ ಇರಬೇಕು ಅಥವಾ ತಾನಾಗಿ sleep ಆಗಬೇಕು, ಮಾರಾಟಗಾರ return ಸ್ವೀಕರಿಸಬೇಕು. Ente Vandi ಯಾವುದೇ adapter ತಯಾರಿಸುವುದಿಲ್ಲ, ಮಾರುವುದಿಲ್ಲ, ಗ್ಯಾರಂಟಿ ನೀಡುವುದಿಲ್ಲ; warranty ಮತ್ತು return ಮಾರಾಟಗಾರರ ಮೂಲಕ. ವೀಡಿಯೊದಲ್ಲಿ ಇದನ್ನು ವಿವರಿಸಲಾಗಿದೆ.",
+    "mr": "Ente Vandi हे Bluetooth, BLE किंवा Wi-Fi प्रकारच्या ELM327 OBD-II अ‍ॅडॅप्टरसोबत काम करते. यांपैकी Bluetooth चा सेटअप करणे सर्वात सोपे आहे. ग्राहकांनी चांगले रिव्ह्यू दिलेल्या विक्रेत्याकडून खरेदी करा. फक्त स्वतःच्या app सोबत चालणारे ब्रँडेड स्कॅनर Ente Vandi सोबत चालणार नाहीत. आम्ही Bluetooth ELM327 V1.5 अ‍ॅडॅप्टर वापरून या app ची चाचणी करतो. काय तपासावे: port मध्ये घट्ट बसावा, गरम होऊ नये, on-off स्विच असावा किंवा आपोआप sleep व्हावा, आणि विक्रेता return स्वीकारत असावा. Ente Vandi कोणताही adapter बनवत, विकत किंवा त्याची हमी देत नाही; warranty आणि return विक्रेत्यामार्फत. व्हिडिओमध्ये हे समजावले आहे.",
+    "bn": "Ente Vandi, Bluetooth, BLE বা Wi-Fi ধরনের ELM327 OBD-II অ্যাডাপ্টারের সঙ্গে কাজ করে। এর মধ্যে Bluetooth সেট আপ করা সবচেয়ে সহজ। যে বিক্রেতার রিভিউ ভালো, তাঁর কাছ থেকে কিনুন। যেসব ব্র্যান্ডের স্ক্যানার শুধু তাদের নিজস্ব app দিয়ে চলে, সেগুলো Ente Vandi দিয়ে চলবে না। আমরা Bluetooth ELM327 V1.5 অ্যাডাপ্টার দিয়ে এই app পরীক্ষা করি। যা দেখবেন: port-এ শক্ত করে বসবে, গরম হবে না, on-off সুইচ থাকবে বা নিজে থেকে sleep হবে, আর বিক্রেতা return নেবেন। Ente Vandi কোনো adapter তৈরি, বিক্রি বা গ্যারান্টি করে না; warranty ও return বিক্রেতার মাধ্যমে। ভিডিওতে এটি বোঝানো হয়েছে।",
+    "gu": "Ente Vandi Bluetooth, BLE અથવા Wi-Fi પ્રકારનાં ELM327 OBD-II ઍડૅપ્ટર સાથે કામ કરે છે. આમાંથી Bluetooth સેટ કરવું સૌથી સહેલું છે. જે વેચનારને સારા રિવ્યૂ મળ્યા હોય તેની પાસેથી ખરીદો. ફક્ત પોતાની બ્રાન્ડની app સાથે ચાલતાં બ્રાન્ડેડ સ્કૅનર Ente Vandi સાથે નહીં ચાલે. અમે Bluetooth ELM327 V1.5 ઍડૅપ્ટરથી આ app ચકાસીએ છીએ. શું તપાસવું: port માં મજબૂત રીતે બેસે, ગરમ ન થાય, on-off સ્વિચ હોય અથવા જાતે sleep થાય, અને વેચનાર return સ્વીકારે. Ente Vandi કોઈ adapter બનાવતું, વેચતું કે તેની ગેરંટી આપતું નથી; warranty અને return વેચનાર મારફતે. વિડિયોમાં આ સમજાવ્યું છે.",
+    "es": "Ente Vandi funciona con adaptadores ELM327 OBD-II de tipo Bluetooth, BLE o Wi-Fi. Los de tipo Bluetooth son los más fáciles de configurar. Compra el adaptador a un vendedor con buenas reseñas. Los escáneres de marca que solo funcionan con la app de su fabricante no funcionan con Ente Vandi. Probamos la app con un adaptador Bluetooth ELM327 V1.5. Qué revisar: que encaje firme en el puerto, que no se caliente, que tenga interruptor de encendido o se apague solo, y que el vendedor acepte devoluciones. Ente Vandi no fabrica, vende ni garantiza ningún adaptador; la garantía y las devoluciones son con el vendedor. El video lo explica.",
+    "pt": "O Ente Vandi funciona com adaptadores ELM327 OBD-II do tipo Bluetooth, BLE ou Wi-Fi. Os modelos Bluetooth são os mais fáceis de configurar. Compre de um vendedor com boas avaliações. Scanners de marca que só funcionam com o app do fabricante não funcionam com o Ente Vandi. Testamos o app com um adaptador Bluetooth ELM327 V1.5. O que verificar: encaixa firme na porta, não esquenta, tem botão liga-desliga ou entra em repouso sozinho, e o vendedor aceita devolução. O Ente Vandi não fabrica, vende nem garante nenhum adaptador; garantia e devolução são com o vendedor. O vídeo explica isso."
+   },
+   "video": {
+    "en": "FC_f1cbK6i0",
+    "ml": "cGKzFG5fztk"
+   }
+  },
+  {
+   "id": "car",
+   "top": true,
+   "q": {
+    "en": "Will my car work?",
+    "ml": "എന്റെ കാറിൽ work ചെയ്യുമോ?",
+    "hi": "क्या Ente Vandi मेरी कार के साथ चलेगा?",
+    "ta": "Ente Vandi என் காரில் வேலை செய்யுமா?",
+    "te": "Ente Vandi నా కారుతో పనిచేస్తుందా?",
+    "kn": "Ente Vandi ನನ್ನ ಕಾರಿನ ಜೊತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆಯೇ?",
+    "mr": "Ente Vandi माझ्या गाडीसोबत चालेल का?",
+    "bn": "আমার গাড়িতে কি Ente Vandi কাজ করবে?",
+    "gu": "શું Ente Vandi મારી કાર સાથે કામ કરશે?",
+    "es": "¿Ente Vandi funciona con mi auto?",
+    "pt": "O Ente Vandi funciona com o meu carro?"
+   },
+   "a": {
+    "en": "Most petrol cars from about 2008 and diesel cars from about 2010 support OBD-II. Some very old cars do not answer any OBD scanner. You can try the demo car first.",
+    "ml": "ഏകദേശം 2008 മുതലുള്ള മിക്ക petrol കാറുകളും 2010 മുതലുള്ള diesel കാറുകളും OBD-II support ചെയ്യും. വളരെ പഴയ ചില കാറുകൾ ഒരു OBD scanner-നും മറുപടി തരില്ല. ആദ്യം demo car നോക്കാം.",
+    "hi": "लगभग 2008 से बनी ज़्यादातर पेट्रोल कारों और लगभग 2010 से बनी ज़्यादातर डीज़ल कारों में OBD-II सपोर्ट होता है। कुछ बहुत पुरानी कारें किसी भी OBD स्कैनर को जवाब नहीं देतीं। आप पहले डेमो कार आज़मा सकते हैं।",
+    "ta": "சுமார் 2008 முதல் தயாரிக்கப்பட்ட பெரும்பாலான பெட்ரோல் கார்களிலும், சுமார் 2010 முதல் தயாரிக்கப்பட்ட பெரும்பாலான டீசல் கார்களிலும் OBD-II வசதி உள்ளது. மிகவும் பழைய கார்கள் சில, எந்த OBD ஸ்கேனருக்கும் பதில் அளிக்காது. முதலில் டெமோ காரை முயன்று பார்க்கலாம்.",
+    "te": "సుమారు 2008 నుంచి తయారైన పెట్రోల్ కార్లలో, సుమారు 2010 నుంచి తయారైన డీజిల్ కార్లలో చాలా వరకు OBD-II సదుపాయం ఉంటుంది. కొన్ని బాగా పాత కార్లు ఏ OBD స్కానర్‌కూ స్పందించవు. మీరు ముందుగా డెమో కారుతో ప్రయత్నించవచ్చు.",
+    "kn": "ಸುಮಾರು 2008ರಿಂದ ತಯಾರಾದ ಹೆಚ್ಚಿನ ಪೆಟ್ರೋಲ್ ಕಾರುಗಳು ಮತ್ತು ಸುಮಾರು 2010ರಿಂದ ತಯಾರಾದ ಹೆಚ್ಚಿನ ಡೀಸೆಲ್ ಕಾರುಗಳು OBD-II ಅನ್ನು ಬೆಂಬಲಿಸುತ್ತವೆ. ಕೆಲವು ಬಹಳ ಹಳೆಯ ಕಾರುಗಳು ಯಾವ OBD ಸ್ಕ್ಯಾನರ್‌ಗೂ ಪ್ರತಿಕ್ರಿಯಿಸುವುದಿಲ್ಲ. ಮೊದಲು ಡೆಮೋ ಕಾರನ್ನು ಬಳಸಿ ನೋಡಬಹುದು.",
+    "mr": "साधारण 2008 पासून बनलेल्या बहुतेक पेट्रोल गाड्यांमध्ये आणि साधारण 2010 पासून बनलेल्या बहुतेक डिझेल गाड्यांमध्ये OBD-II ची सुविधा असते. काही खूप जुन्या गाड्या कोणत्याही OBD स्कॅनरला प्रतिसाद देत नाहीत. आधी डेमो गाडी वापरून पाहू शकता.",
+    "bn": "আনুমানিক 2008 সাল থেকে তৈরি বেশিরভাগ পেট্রোল গাড়ি আর আনুমানিক 2010 সাল থেকে তৈরি বেশিরভাগ ডিজেল গাড়ি OBD-II সমর্থন করে। কিছু খুব পুরোনো গাড়ি কোনো OBD স্ক্যানারেই সাড়া দেয় না। চাইলে আগে ডেমো গাড়ি দিয়ে দেখে নিতে পারেন।",
+    "gu": "આશરે 2008થી બનેલી મોટા ભાગની પેટ્રોલ કાર અને આશરે 2010થી બનેલી મોટા ભાગની ડીઝલ કારમાં OBD-II ની સુવિધા હોય છે. કેટલીક બહુ જૂની કાર કોઈ પણ OBD સ્કૅનરને જવાબ આપતી નથી. તમે પહેલાં ડેમો કાર અજમાવી શકો છો.",
+    "es": "La mayoría de los autos de gasolina fabricados a partir de 2008 y de los autos diésel fabricados a partir de 2010 son compatibles con OBD-II. Los años son aproximados. Algunos autos muy antiguos no responden a ningún escáner OBD. Puedes probar primero con el auto de demostración.",
+    "pt": "A maioria dos carros a gasolina fabricados a partir de 2008 e dos carros a diesel fabricados a partir de 2010 é compatível com OBD-II. Esses anos são aproximados. Alguns carros muito antigos não respondem a nenhum scanner OBD. Você pode testar primeiro com o carro de demonstração."
+   }
+  },
+  {
+   "id": "port",
+   "q": {
+    "en": "Where is the OBD port in my car?",
+    "ml": "കാറിൽ OBD port എവിടെയാണ്?",
+    "hi": "मेरी कार में OBD पोर्ट कहाँ है?",
+    "ta": "என் காரில் OBD போர்ட் எங்கே இருக்கிறது?",
+    "te": "నా కారులో OBD పోర్ట్ ఎక్కడ ఉంటుంది?",
+    "kn": "ನನ್ನ ಕಾರಿನಲ್ಲಿ OBD ಪೋರ್ಟ್ ಎಲ್ಲಿದೆ?",
+    "mr": "माझ्या गाडीत OBD पोर्ट कुठे आहे?",
+    "bn": "আমার গাড়িতে OBD পোর্ট কোথায়?",
+    "gu": "મારી કારમાં OBD પોર્ટ ક્યાં છે?",
+    "es": "¿Dónde está el puerto OBD de mi auto?",
+    "pt": "Onde fica a entrada OBD do meu carro?"
+   },
+   "a": {
+    "en": "Under the steering wheel, usually near the driver's knee. It is a 16-pin socket. In some cars it is behind a small cover.",
+    "ml": "Steering wheel-ന്റെ താഴെ, സാധാരണ driver-ന്റെ കാൽമുട്ടിന് അടുത്ത്. 16 pin ഉള്ള ഒരു socket ആണ്. ചില കാറുകളിൽ ഒരു ചെറിയ cover-ന് പിന്നിൽ ആയിരിക്കും.",
+    "hi": "स्टीयरिंग व्हील के नीचे, आम तौर पर ड्राइवर के घुटने के पास। यह 16 पिन वाला सॉकेट है। कुछ कारों में यह एक छोटे से ढक्कन के पीछे होता है।",
+    "ta": "ஸ்டீயரிங் வீலுக்குக் கீழே, பொதுவாக ஓட்டுநரின் முழங்காலுக்கு அருகில் இருக்கும். இது 16 பின்கள் கொண்ட சாக்கெட். சில கார்களில் இது ஒரு சிறிய மூடிக்குப் பின்னால் இருக்கும்.",
+    "te": "స్టీరింగ్ వీల్ కింద, సాధారణంగా డ్రైవర్ మోకాలి దగ్గర ఉంటుంది. ఇది 16 పిన్నుల సాకెట్. కొన్ని కార్లలో ఇది ఒక చిన్న మూత వెనుక ఉంటుంది.",
+    "kn": "ಸ್ಟೀರಿಂಗ್ ಚಕ್ರದ ಕೆಳಗೆ, ಸಾಮಾನ್ಯವಾಗಿ ಚಾಲಕರ ಮೊಣಕಾಲಿನ ಹತ್ತಿರ ಇರುತ್ತದೆ. ಇದು 16 ಪಿನ್‌ಗಳ ಸಾಕೆಟ್. ಕೆಲವು ಕಾರುಗಳಲ್ಲಿ ಇದು ಚಿಕ್ಕ ಮುಚ್ಚಳದ ಹಿಂದೆ ಇರುತ್ತದೆ.",
+    "mr": "स्टिअरिंगच्या खाली, सहसा ड्रायव्हरच्या गुडघ्याजवळ असतो. हे 16 पिनचे सॉकेट आहे. काही गाड्यांमध्ये ते एका छोट्या झाकणामागे असते.",
+    "bn": "স্টিয়ারিং হুইলের নিচে, সাধারণত চালকের হাঁটুর কাছে থাকে। এটি 16 পিনের একটি সকেট। কিছু গাড়িতে এটি একটি ছোট ঢাকনার আড়ালে থাকে।",
+    "gu": "સ્ટિયરિંગ વ્હીલની નીચે, સામાન્ય રીતે ડ્રાઇવરના ઘૂંટણ પાસે હોય છે. તે 16 પિનનું સૉકેટ છે. કેટલીક કારમાં તે નાના ઢાંકણની પાછળ હોય છે.",
+    "es": "Está debajo del volante, generalmente cerca de la rodilla del conductor. Es un conector de 16 pines. En algunos autos está detrás de una tapa pequeña.",
+    "pt": "Fica embaixo do volante, geralmente perto do joelho do motorista. É uma tomada de 16 pinos. Em alguns carros, fica atrás de uma tampinha."
+   }
+  },
+  {
+   "id": "safe",
+   "top": true,
+   "q": {
+    "en": "Is it safe? Can the app damage my car?",
+    "ml": "Safe ആണോ? App കാറിന് കുഴപ്പം ഉണ്ടാക്കുമോ?",
+    "hi": "क्या इसे इस्तेमाल करना सुरक्षित है? क्या app से मेरी कार को नुकसान हो सकता है?",
+    "ta": "இதைப் பயன்படுத்துவது பாதுகாப்பானதா? இந்த app என் காருக்குச் சேதம் ஏற்படுத்துமா?",
+    "te": "దీన్ని వాడటం సురక్షితమేనా? ఈ app వల్ల నా కారు దెబ్బతింటుందా?",
+    "kn": "ಇದನ್ನು ಬಳಸುವುದು ಸುರಕ್ಷಿತವೇ? ಈ app ನಿಂದ ನನ್ನ ಕಾರಿಗೆ ಹಾನಿಯಾಗಬಹುದೇ?",
+    "mr": "हे वापरणे सुरक्षित आहे का? या app मुळे माझ्या गाडीचे नुकसान होऊ शकते का?",
+    "bn": "এটা ব্যবহার করা কি নিরাপদ? এই app কি আমার গাড়ির ক্ষতি করতে পারে?",
+    "gu": "શું તેનો ઉપયોગ સુરક્ષિત છે? શું આ app મારી કારને નુકસાન કરી શકે?",
+    "es": "¿Es seguro usar la app? ¿Puede dañar mi auto?",
+    "pt": "É seguro usar o app? Ele pode danificar meu carro?"
+   },
+   "a": {
+    "en": "The app only reads from the car. It cannot clear fault codes or change any setting in the car.",
+    "ml": "App കാറിൽ നിന്ന് വിവരങ്ങൾ വായിക്കുക മാത്രമേ ചെയ്യൂ. Fault codes clear ചെയ്യാനോ കാറിലെ ഒരു setting മാറ്റാനോ കഴിയില്ല.",
+    "hi": "यह app कार से सिर्फ़ जानकारी पढ़ता है। यह न तो खराबी के कोड मिटा सकता है, न ही कार की कोई सेटिंग बदल सकता है।",
+    "ta": "இந்த app காரிலிருந்து தகவல்களைப் படிக்க மட்டுமே செய்யும். கோளாறு குறியீடுகளை அழிக்கவோ, காரின் எந்த அமைப்பையும் மாற்றவோ இதனால் முடியாது.",
+    "te": "ఈ app కారు నుంచి సమాచారాన్ని చదవడం మాత్రమే చేస్తుంది. ఇది లోపాలను సూచించే కోడ్‌లను తొలగించలేదు, కారులోని ఏ సెట్టింగ్‌నూ మార్చలేదు.",
+    "kn": "ಈ app ಕಾರಿನ ಮಾಹಿತಿಯನ್ನು ಓದುತ್ತದೆ ಅಷ್ಟೇ. ಇದರಿಂದ ದೋಷದ ಕೋಡ್‌ಗಳನ್ನು ಅಳಿಸಲು ಅಥವಾ ಕಾರಿನ ಯಾವುದೇ ಸೆಟ್ಟಿಂಗ್ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "mr": "हे app फक्त गाडीतील माहिती वाचते. ते बिघाडाचे कोड मिटवू शकत नाही किंवा गाडीतील कोणतीही सेटिंग बदलू शकत नाही.",
+    "bn": "এই app শুধু গাড়ি থেকে তথ্য পড়ে। এটি ত্রুটির কোড মুছতে বা গাড়ির কোনো সেটিং বদলাতে পারে না।",
+    "gu": "આ app કારમાંથી ફક્ત માહિતી વાંચે છે. તે ખામીના કોડ ભૂંસી શકતી નથી કે કારનું કોઈ પણ સેટિંગ બદલી શકતી નથી.",
+    "es": "La app solo lee los datos del auto. No puede borrar códigos de falla ni cambiar ningún ajuste del auto.",
+    "pt": "O app só lê os dados do carro. Ele não consegue apagar códigos de falha nem alterar nenhuma configuração do carro."
+   }
+  },
+  {
+   "id": "battery",
+   "q": {
+    "en": "Will the adapter drain my car battery?",
+    "ml": "Adapter കാറിന്റെ battery തീർക്കുമോ?",
+    "hi": "क्या अडैप्टर से मेरी कार की बैटरी खाली हो जाएगी?",
+    "ta": "அடாப்டரால் என் கார் பேட்டரியின் சார்ஜ் தீர்ந்துவிடுமா?",
+    "te": "అడాప్టర్ వల్ల నా కారు బ్యాటరీ ఛార్జ్ అయిపోతుందా?",
+    "kn": "ಅಡಾಪ್ಟರ್‌ನಿಂದ ನನ್ನ ಕಾರಿನ ಬ್ಯಾಟರಿ ಚಾರ್ಜ್ ಖಾಲಿಯಾಗುತ್ತದೆಯೇ?",
+    "mr": "अ‍ॅडॅप्टरमुळे माझ्या गाडीची बॅटरी उतरेल का?",
+    "bn": "অ্যাডাপ্টারের জন্য কি আমার গাড়ির ব্যাটারির চার্জ ফুরিয়ে যাবে?",
+    "gu": "શું ઍડૅપ્ટરથી મારી કારની બૅટરી ઊતરી જશે?",
+    "es": "¿El adaptador descargará la batería de mi auto?",
+    "pt": "O adaptador vai descarregar a bateria do meu carro?"
+   },
+   "a": {
+    "en": "Some adapters draw a little power even when the car is off. Unplug the adapter if the car will be parked for two days or more. The app reminds you to unplug.",
+    "ml": "ചില adapters കാർ off ആയിരിക്കുമ്പോഴും കുറച്ച് power എടുക്കും. രണ്ട് ദിവസമോ അതിൽ കൂടുതലോ കാർ ഓടിക്കുന്നില്ലെങ്കിൽ adapter ഊരി വെക്കൂ. App ഓർമ്മിപ്പിക്കും.",
+    "hi": "कुछ अडैप्टर कार बंद होने पर भी बैटरी से थोड़ी बिजली लेते हैं। अगर कार दो दिन या उससे ज़्यादा समय तक खड़ी रहेगी, तो अडैप्टर निकाल दें। यह app आपको अडैप्टर निकालने की याद दिलाता है।",
+    "ta": "கார் அணைக்கப்பட்டிருந்தாலும் சில அடாப்டர்கள் பேட்டரியிலிருந்து சிறிது மின்சாரத்தை எடுத்துக்கொள்ளும். காரை இரண்டு நாட்கள் அல்லது அதற்கு மேல் நிறுத்தி வைக்கப் போகிறீர்கள் என்றால் அடாப்டரைக் கழற்றி விடுங்கள். அடாப்டரைக் கழற்ற இந்த app உங்களுக்கு நினைவூட்டும்.",
+    "te": "కారు ఆఫ్‌లో ఉన్నా కొన్ని అడాప్టర్లు బ్యాటరీ నుంచి కొద్దిగా కరెంట్ తీసుకుంటాయి. కారును రెండు రోజులు లేదా అంతకంటే ఎక్కువ రోజులు పార్క్ చేసి ఉంచితే అడాప్టర్‌ను తీసేయండి. అడాప్టర్‌ను తీసేయమని ఈ app మీకు గుర్తు చేస్తుంది.",
+    "kn": "ಕಾರು ಆಫ್ ಆಗಿದ್ದರೂ ಕೆಲವು ಅಡಾಪ್ಟರ್‌ಗಳು ಬ್ಯಾಟರಿಯಿಂದ ಸ್ವಲ್ಪ ವಿದ್ಯುತ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. ಕಾರನ್ನು ಎರಡು ದಿನ ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಕಾಲ ನಿಲ್ಲಿಸಲಿದ್ದರೆ ಅಡಾಪ್ಟರ್ ತೆಗೆದಿಡಿ. ಅಡಾಪ್ಟರ್ ತೆಗೆಯಲು ಈ app ನಿಮಗೆ ನೆನಪಿಸುತ್ತದೆ.",
+    "mr": "गाडी बंद असतानाही काही अ‍ॅडॅप्टर बॅटरीतली थोडी वीज वापरतात. गाडी दोन दिवस किंवा त्याहून जास्त काळ उभी राहणार असेल तर अ‍ॅडॅप्टर काढून ठेवा. हे app तुम्हाला अ‍ॅडॅप्टर काढण्याची आठवण करून देते.",
+    "bn": "গাড়ি বন্ধ থাকলেও কিছু অ্যাডাপ্টার ব্যাটারি থেকে অল্প বিদ্যুৎ নেয়। গাড়ি দুদিন বা তার বেশি সময় দাঁড়িয়ে থাকলে অ্যাডাপ্টার খুলে রাখুন। এই app আপনাকে অ্যাডাপ্টার খোলার কথা মনে করিয়ে দেয়।",
+    "gu": "કાર બંધ હોય ત્યારે પણ કેટલાંક ઍડૅપ્ટર બૅટરીમાંથી થોડી વીજળી વાપરે છે. કાર બે દિવસ કે તેથી વધુ સમય માટે ઊભી રાખવાની હોય તો ઍડૅપ્ટર કાઢી લો. ઍડૅપ્ટર કાઢવાનું આ app તમને યાદ અપાવે છે.",
+    "es": "Algunos adaptadores consumen un poco de energía incluso cuando el auto está apagado. Desconecta el adaptador si vas a dejar el auto estacionado dos días o más. La app te recuerda que lo desconectes.",
+    "pt": "Alguns adaptadores consomem um pouco de energia mesmo com o carro desligado. Desconecte o adaptador se o carro for ficar estacionado por dois dias ou mais. O app lembra você de desconectá-lo."
+   }
+  },
+  {
+   "id": "connect",
+   "q": {
+    "en": "It is not connecting. What should I do?",
+    "ml": "Connect ആകുന്നില്ല. എന്ത് ചെയ്യണം?",
+    "hi": "कनेक्ट नहीं हो रहा है। क्या करूँ?",
+    "ta": "இணைக்க முடியவில்லை. என்ன செய்வது?",
+    "te": "కనెక్ట్ కావడం లేదు. ఏం చేయాలి?",
+    "kn": "ಕನೆಕ್ಟ್ ಆಗುತ್ತಿಲ್ಲ. ಏನು ಮಾಡಲಿ?",
+    "mr": "कनेक्ट होत नाहीये. काय करू?",
+    "bn": "কানেক্ট হচ্ছে না। কী করব?",
+    "gu": "કનેક્ટ થતું નથી. શું કરું?",
+    "es": "No se conecta. ¿Qué hago?",
+    "pt": "Não está conectando. O que faço?"
+   },
+   "a": {
+    "en": "Turn the ignition on or start the engine, pick the right adapter type (Bluetooth, BLE or Wi-Fi), close other OBD apps, then unplug the adapter and plug it back in. The connect guide video shows every step.",
+    "ml": "Ignition on ആക്കുക അല്ലെങ്കിൽ engine start ചെയ്യുക, ശരിയായ adapter type (Bluetooth, BLE, Wi-Fi) തിരഞ്ഞെടുക്കുക, മറ്റ് OBD apps close ചെയ്യുക, എന്നിട്ട് adapter ഊരി വീണ്ടും കുത്തുക. Connect guide video-യിൽ എല്ലാ steps-ഉം ഉണ്ട്.",
+    "hi": "इग्निशन चालू करें या इंजन स्टार्ट करें। अडैप्टर का सही प्रकार (Bluetooth, BLE या Wi-Fi) चुनें और बाकी सभी OBD app बंद करें। फिर अडैप्टर निकालकर दोबारा लगाएँ। कनेक्ट करने के वीडियो में हर कदम दिखाया गया है।",
+    "ta": "இக்னிஷனை ஆன் செய்யுங்கள் அல்லது இன்ஜினை ஸ்டார்ட் செய்யுங்கள். சரியான அடாப்டர் வகையைத் தேர்ந்தெடுங்கள் (Bluetooth, BLE அல்லது Wi-Fi). மற்ற OBD app அனைத்தையும் மூடுங்கள். பிறகு அடாப்டரைக் கழற்றி மீண்டும் பொருத்துங்கள். இணைப்பது எப்படி என்பதை வீடியோவில் படிப்படியாகக் காட்டியுள்ளோம்.",
+    "te": "ఇగ్నిషన్ ఆన్ చేయండి లేదా ఇంజిన్ స్టార్ట్ చేయండి. సరైన అడాప్టర్ రకాన్ని ఎంచుకోండి (Bluetooth, BLE లేదా Wi-Fi). మిగతా OBD app లన్నీ మూసేయండి. తర్వాత అడాప్టర్‌ను తీసి మళ్లీ పెట్టండి. ఎలా కనెక్ట్ చేయాలో వీడియోలో ప్రతి దశా చూపించాం.",
+    "kn": "ಇಗ್ನಿಷನ್ ಆನ್ ಮಾಡಿ ಅಥವಾ ಎಂಜಿನ್ ಸ್ಟಾರ್ಟ್ ಮಾಡಿ. ಸರಿಯಾದ ಅಡಾಪ್ಟರ್ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ (Bluetooth, BLE ಅಥವಾ Wi-Fi). ಬೇರೆ OBD app ಗಳನ್ನು ಮುಚ್ಚಿ. ನಂತರ ಅಡಾಪ್ಟರ್ ತೆಗೆದು ಮತ್ತೆ ಜೋಡಿಸಿ. ಹೇಗೆ ಕನೆಕ್ಟ್ ಮಾಡಬೇಕು ಎನ್ನುವುದನ್ನು ವೀಡಿಯೊದಲ್ಲಿ ಹಂತ ಹಂತವಾಗಿ ತೋರಿಸಲಾಗಿದೆ.",
+    "mr": "इग्निशन चालू करा किंवा इंजिन सुरू करा. अ‍ॅडॅप्टरचा योग्य प्रकार (Bluetooth, BLE किंवा Wi-Fi) निवडा आणि इतर सर्व OBD app बंद करा. मग अ‍ॅडॅप्टर काढून पुन्हा जोडा. कनेक्ट कसे करायचे ते व्हिडिओमध्ये टप्प्याटप्प्याने दाखवले आहे.",
+    "bn": "ইগনিশন অন করুন বা ইঞ্জিন চালু করুন। অ্যাডাপ্টারের সঠিক ধরনটি বেছে নিন (Bluetooth, BLE বা Wi-Fi)। অন্য সব OBD app বন্ধ করুন। তারপর অ্যাডাপ্টার খুলে আবার লাগান। কীভাবে কানেক্ট করবেন, ভিডিওতে তার প্রতিটি ধাপ দেখানো আছে।",
+    "gu": "ઇગ્નિશન ચાલુ કરો અથવા એન્જિન શરૂ કરો. ઍડૅપ્ટરનો સાચો પ્રકાર (Bluetooth, BLE અથવા Wi-Fi) પસંદ કરો અને બીજી બધી OBD app બંધ કરો. પછી ઍડૅપ્ટર કાઢીને ફરી લગાવો. કનેક્ટ કેવી રીતે કરવું તેનો દરેક તબક્કો વિડિયોમાં બતાવ્યો છે.",
+    "es": "Activa el encendido o arranca el motor. Elige el tipo de adaptador correcto (Bluetooth, BLE o Wi-Fi) y cierra cualquier otra app de OBD. Luego desconecta el adaptador y vuelve a conectarlo. El video de conexión muestra todos los pasos.",
+    "pt": "Ligue a ignição ou dê a partida no motor. Escolha o tipo certo de adaptador (Bluetooth, BLE ou Wi-Fi) e feche qualquer outro app de OBD. Depois, desconecte o adaptador e conecte de novo. O vídeo de conexão mostra o passo a passo."
+   },
+   "video": {
+    "en": "9ejKupfLObA",
+    "ml": "UtGNe__HQ_Q"
+   }
+  },
+  {
+   "id": "ai",
+   "q": {
+    "en": "How do the AI reports work?",
+    "ml": "AI reports എങ്ങനെയാണ് work ചെയ്യുന്നത്?",
+    "hi": "AI रिपोर्ट कैसे काम करती हैं?",
+    "ta": "AI அறிக்கைகள் எப்படி வேலை செய்கின்றன?",
+    "te": "AI రిపోర్టులు ఎలా పనిచేస్తాయి?",
+    "kn": "AI ವರದಿಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ?",
+    "mr": "AI रिपोर्ट कसे काम करतात?",
+    "bn": "AI রিপোর্ট কীভাবে কাজ করে?",
+    "gu": "AI રિપોર્ટ કેવી રીતે કામ કરે છે?",
+    "es": "¿Cómo funcionan los informes de IA?",
+    "pt": "Como funcionam os relatórios de IA?"
+   },
+   "a": {
+    "en": "Pick a report and the app opens it in your own Claude, ChatGPT or Gemini app with your car's readings. You only need your own account in that AI app.",
+    "ml": "ഒരു report തിരഞ്ഞെടുത്താൽ app അത് നിങ്ങളുടെ Claude, ChatGPT അല്ലെങ്കിൽ Gemini app-ൽ കാറിന്റെ readings സഹിതം തുറക്കും. ആ AI app-ൽ നിങ്ങളുടെ account മതി.",
+    "hi": "कोई रिपोर्ट चुनें। यह app आपकी कार की रीडिंग के साथ उस रिपोर्ट को आपके अपने Claude, ChatGPT या Gemini app में खोल देता है। आपको बस उस AI app में अपना खाता चाहिए।",
+    "ta": "ஓர் அறிக்கையைத் தேர்வு செய்யுங்கள். உங்கள் காரின் அளவீடுகளுடன் அந்த அறிக்கையை உங்கள் சொந்த Claude, ChatGPT அல்லது Gemini app இல் இந்த app திறக்கும். அந்த AI app இல் உங்களுக்குச் சொந்தமாக ஒரு கணக்கு இருந்தால் போதும்.",
+    "te": "ఒక రిపోర్ట్ ఎంచుకోండి. ఈ app మీ కారు రీడింగ్‌లతో పాటు ఆ రిపోర్ట్‌ను మీరు వాడే Claude, ChatGPT లేదా Gemini app లో తెరుస్తుంది. ఆ AI app లో మీకంటూ ఒక ఖాతా ఉంటే చాలు.",
+    "kn": "ಒಂದು ವರದಿಯನ್ನು ಆರಿಸಿ. ಈ app ನಿಮ್ಮ ಕಾರಿನ ರೀಡಿಂಗ್‌ಗಳ ಜೊತೆಗೆ ಆ ವರದಿಯನ್ನು ನೀವು ಬಳಸುವ Claude, ChatGPT ಅಥವಾ Gemini app ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ಆ AI app ನಲ್ಲಿ ನಿಮ್ಮದೇ ಖಾತೆ ಇದ್ದರೆ ಸಾಕು.",
+    "mr": "एक रिपोर्ट निवडा. हे app तुमच्या गाडीच्या रीडिंगसह तो रिपोर्ट तुमच्या स्वतःच्या Claude, ChatGPT किंवा Gemini app मध्ये उघडते. त्या AI app मध्ये तुमचे स्वतःचे खाते असले की झाले.",
+    "bn": "একটি রিপোর্ট বেছে নিন। এই app আপনার গাড়ির রিডিংসহ রিপোর্টটি আপনার নিজের Claude, ChatGPT বা Gemini app-এ খুলে দেয়। শুধু সেই AI app-এ আপনার নিজের একটি অ্যাকাউন্ট থাকলেই হবে।",
+    "gu": "એક રિપોર્ટ પસંદ કરો. આ app તમારી કારનાં રીડિંગ સાથે એ રિપોર્ટ તમારી પોતાની Claude, ChatGPT અથવા Gemini app માં ખોલે છે. એ AI app માં તમારું પોતાનું ખાતું હોય એટલું પૂરતું છે.",
+    "es": "Elige un informe y la app lo abrirá con las lecturas de tu auto en tu propia app de Claude, ChatGPT o Gemini. Solo necesitas tu propia cuenta en esa app de IA.",
+    "pt": "Escolha um relatório e o app vai abri-lo com as leituras do seu carro no seu próprio app do Claude, do ChatGPT ou do Gemini. Você só precisa ter sua própria conta nesse app de IA."
+   }
+  },
+  {
+   "id": "demo",
+   "q": {
+    "en": "Can I try the app without an adapter?",
+    "ml": "Adapter ഇല്ലാതെ app നോക്കാമോ?",
+    "hi": "क्या मैं अडैप्टर के बिना app आज़मा सकता हूँ?",
+    "ta": "அடாப்டர் இல்லாமல் இந்த app எப்படி வேலை செய்கிறது என்று பார்க்கலாமா?",
+    "te": "అడాప్టర్ లేకుండా ఈ app వాడి చూడవచ్చా?",
+    "kn": "ಅಡಾಪ್ಟರ್ ಇಲ್ಲದೆ ಈ app ಅನ್ನು ಬಳಸಿ ನೋಡಬಹುದೇ?",
+    "mr": "अ‍ॅडॅप्टरशिवाय हे app वापरून पाहता येईल का?",
+    "bn": "অ্যাডাপ্টার ছাড়া কি এই app ব্যবহার করে দেখতে পারি?",
+    "gu": "શું હું ઍડૅપ્ટર વગર આ app અજમાવી શકું?",
+    "es": "¿Puedo probar la app sin un adaptador?",
+    "pt": "Posso testar o app sem um adaptador?"
+   },
+   "a": {
+    "en": "Yes. Try the demo car: it shows every screen with a made-up car, including the health check, used-car scan and AI reports.",
+    "ml": "നോക്കാം. Demo car തിരഞ്ഞെടുക്കൂ: health check, used car scan, AI reports ഉൾപ്പെടെ എല്ലാ screens-ഉം ഒരു demo കാർ വെച്ച് കാണാം.",
+    "hi": "हाँ। डेमो कार आज़माएँ। इसमें एक काल्पनिक कार के साथ हर स्क्रीन दिखाई जाती है, जिसमें कार की हालत की जाँच, सेकंड हैंड कार का स्कैन और AI रिपोर्ट भी शामिल हैं।",
+    "ta": "ஆம். டெமோ காரை முயன்று பாருங்கள். ஒரு கற்பனைக் காரைப் பயன்படுத்தி எல்லாத் திரைகளையும் பார்க்கலாம். காரின் நிலைச் சோதனை, செகண்ட் ஹேண்ட் கார் ஸ்கேன், AI அறிக்கைகள் ஆகியவையும் இதில் அடங்கும்.",
+    "te": "అవును. డెమో కారును వాడి చూడండి. ఒక ఊహాజనిత కారుతో ప్రతి స్క్రీన్ ఎలా ఉంటుందో చూపిస్తుంది. కారు కండిషన్ చెక్, సెకండ్ హ్యాండ్ కారు స్కాన్, AI రిపోర్టులు కూడా ఇందులో ఉంటాయి.",
+    "kn": "ಹೌದು. ಡೆಮೋ ಕಾರನ್ನು ಬಳಸಿ ನೋಡಿ. ಒಂದು ಕಾಲ್ಪನಿಕ ಕಾರಿನ ಮೂಲಕ ಪ್ರತಿಯೊಂದು ಪರದೆಯನ್ನೂ ನೋಡಬಹುದು. ಕಾರಿನ ಸ್ಥಿತಿ ಪರಿಶೀಲನೆ, ಸೆಕೆಂಡ್ ಹ್ಯಾಂಡ್ ಕಾರಿನ ಸ್ಕ್ಯಾನ್ ಮತ್ತು AI ವರದಿಗಳೂ ಇದರಲ್ಲಿ ಸೇರಿವೆ.",
+    "mr": "हो. डेमो गाडी वापरून पाहा. यात एका काल्पनिक गाडीच्या मदतीने प्रत्येक स्क्रीन पाहता येते. गाडीच्या स्थितीची तपासणी, सेकंड हँड गाडीचे स्कॅन आणि AI रिपोर्टही यात दिसतात.",
+    "bn": "হ্যাঁ। ডেমো গাড়ি দিয়ে দেখে নিন। এতে একটি কাল্পনিক গাড়ি দিয়ে প্রতিটি স্ক্রিন দেখানো হয়। গাড়ির অবস্থা পরীক্ষা, সেকেন্ড হ্যান্ড গাড়ির স্ক্যান আর AI রিপোর্টও দেখতে পাবেন।",
+    "gu": "હા. ડેમો કાર અજમાવી જુઓ. તેમાં એક કાલ્પનિક કાર સાથે દરેક સ્ક્રીન જોવા મળે છે. કારની સ્થિતિની તપાસ, સેકન્ડ હૅન્ડ કારનું સ્કૅન અને AI રિપોર્ટ પણ જોઈ શકો છો.",
+    "es": "Sí. Prueba el auto de demostración. Te muestra todas las pantallas con un auto ficticio, incluida la revisión del estado del auto, el escaneo de autos usados y los informes de IA.",
+    "pt": "Sim. Experimente o carro de demonstração. Com esse carro fictício, você pode ver todas as telas, inclusive as de verificação do estado do carro, escaneamento de carros usados e relatórios de IA."
+   }
+  },
+  {
+   "id": "safetyvideo",
+   "q": {
+    "en": "How do I choose a good adapter and keep my car safe?",
+    "ml": "നല്ല adapter എങ്ങനെ തിരഞ്ഞെടുക്കാം, കാർ എങ്ങനെ safe ആക്കാം?",
+    "hi": "मैं अच्छा अडैप्टर कैसे चुनूँ और अपनी कार को सुरक्षित कैसे रखूँ?",
+    "ta": "நல்ல அடாப்டரைத் தேர்வு செய்து என் காரைப் பாதுகாப்பாக வைத்துக்கொள்வது எப்படி?",
+    "te": "మంచి అడాప్టర్‌ను ఎలా ఎంచుకోవాలి? నా కారును ఎలా సురక్షితంగా ఉంచుకోవాలి?",
+    "kn": "ಒಳ್ಳೆಯ ಅಡಾಪ್ಟರ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡುವುದು ಹೇಗೆ? ನನ್ನ ಕಾರನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡುವುದು ಹೇಗೆ?",
+    "mr": "चांगला अ‍ॅडॅप्टर कसा निवडू आणि माझी गाडी सुरक्षित कशी ठेवू?",
+    "bn": "কীভাবে ভালো অ্যাডাপ্টার বেছে নেব আর আমার গাড়ি নিরাপদ রাখব?",
+    "gu": "સારું ઍડૅપ્ટર કેવી રીતે પસંદ કરું અને મારી કાર સુરક્ષિત કેવી રીતે રાખું?",
+    "es": "¿Cómo elijo un buen adaptador y mantengo mi auto seguro?",
+    "pt": "Como escolher um bom adaptador e manter meu carro seguro?"
+   },
+   "a": {
+    "en": "This short video covers the battery, unplugging, choosing an adapter and what the app does with your car.",
+    "ml": "Battery, adapter ഊരി വെക്കൽ, adapter തിരഞ്ഞെടുക്കൽ, app കാറിൽ എന്ത് ചെയ്യുന്നു എന്നിവ ഈ ചെറിയ video-യിൽ ഉണ്ട്.",
+    "hi": "इस छोटे से वीडियो में बैटरी, अडैप्टर निकालने और चुनने के बारे में बताया गया है। इसमें यह भी बताया गया है कि यह app आपकी कार के साथ क्या करता है।",
+    "ta": "இந்தச் சிறிய வீடியோவில் பேட்டரி, அடாப்டரைக் கழற்றுவது, அடாப்டரைத் தேர்வு செய்வது ஆகியவற்றைப் பற்றி தெரிந்துகொள்ளலாம். உங்கள் காருடன் இந்த app என்ன செய்கிறது என்பதையும் தெரிந்துகொள்ளலாம்.",
+    "te": "ఈ చిన్న వీడియోలో బ్యాటరీ గురించి, అడాప్టర్‌ను తీసేయడం గురించి, అడాప్టర్‌ను ఎంచుకోవడం గురించి తెలుసుకోవచ్చు. ఈ app మీ కారుతో ఏం చేస్తుందో కూడా ఇందులో వివరిస్తాం.",
+    "kn": "ಈ ಚಿಕ್ಕ ವೀಡಿಯೊದಲ್ಲಿ ಬ್ಯಾಟರಿ, ಅಡಾಪ್ಟರ್ ತೆಗೆಯುವುದು ಮತ್ತು ಅಡಾಪ್ಟರ್ ಆಯ್ಕೆ ಮಾಡುವುದರ ಬಗ್ಗೆ ತಿಳಿಯಬಹುದು. ನಿಮ್ಮ ಕಾರಿನ ಜೊತೆ ಈ app ಏನು ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನೂ ತಿಳಿಯಬಹುದು.",
+    "mr": "या छोट्या व्हिडिओमध्ये बॅटरी, अ‍ॅडॅप्टर काढणे आणि अ‍ॅडॅप्टर निवडणे याबद्दल माहिती आहे. हे app तुमच्या गाडीसोबत काय करते तेही यात सांगितले आहे.",
+    "bn": "এই ছোট ভিডিওতে ব্যাটারি, অ্যাডাপ্টার খুলে রাখা আর অ্যাডাপ্টার বেছে নেওয়া নিয়ে বলা হয়েছে। আপনার গাড়ির সঙ্গে এই app কী করে, তা-ও এতে দেখানো হয়েছে।",
+    "gu": "આ ટૂંકા વિડિયોમાં બૅટરી વિશે, ઍડૅપ્ટર કાઢવા વિશે અને ઍડૅપ્ટર પસંદ કરવા વિશે વાત કરી છે. આ app તમારી કાર સાથે શું કરે છે તે પણ સમજાવ્યું છે.",
+    "es": "Este video corto habla de la batería, de cómo desconectar el adaptador, de cómo elegir uno y de lo que hace la app con tu auto.",
+    "pt": "Este vídeo curto fala sobre a bateria, como desconectar o adaptador, como escolher um adaptador e o que o app faz com o seu carro."
+   },
+   "video": {
+    "en": "Cqa1l9PvbGU",
+    "ml": "iuHUjHT_THg"
+   }
+  }
+ ]
+}
